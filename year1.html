@@ -1,0 +1,1574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Year 1 Mathematics | Brainy Bugs</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+
+:root {
+    --cream:#fffdf7;
+    --background:#faf8f0;
+    --sage:#dfeadd;
+    --mint:#edf4e9;
+    --pink:#f6e8e8;
+    --yellow:#faf1d8;
+    --green:#58745e;
+    --dark:#354b3b;
+    --text:#566258;
+    --muted:#89938a;
+    --border:#e7e6dd;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+html{scroll-behavior:smooth}
+
+body{
+    background:var(--background);
+    color:var(--text);
+    font-family:'DM Sans',sans-serif;
+    line-height:1.75;
+}
+
+header{
+    height:74px;
+    padding:0 7%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:var(--cream);
+    border-bottom:1px solid var(--border);
+    position:sticky;
+    top:0;
+    z-index:100;
+}
+
+.logo{
+    font-family:'Playfair Display',serif;
+    font-size:23px;
+    color:var(--green);
+    font-weight:bold;
+}
+
+header nav{
+    display:flex;
+    gap:25px;
+}
+
+header nav a{
+    text-decoration:none;
+    color:var(--dark);
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:1px;
+}
+
+.hero{
+    width:86%;
+    margin:35px auto;
+    padding:55px 7%;
+    background:var(--sage);
+    border-radius:25px;
+    position:relative;
+    overflow:hidden;
+}
+
+.hero:after{
+    content:"✿";
+    position:absolute;
+    right:8%;
+    top:8px;
+    font-size:125px;
+    color:rgba(255,255,255,.55);
+}
+
+.eyebrow{
+    text-transform:uppercase;
+    letter-spacing:3px;
+    color:#718875;
+    font-size:11px;
+    font-weight:700;
+}
+
+.hero h1{
+    font-family:'Playfair Display',serif;
+    font-size:clamp(36px,5vw,55px);
+    color:var(--dark);
+    margin:12px 0;
+}
+
+.hero p{
+    max-width:580px;
+    font-size:14px;
+    color:#68776a;
+}
+
+.hero-tag{
+    display:inline-block;
+    background:var(--cream);
+    padding:8px 17px;
+    border-radius:30px;
+    margin-top:20px;
+    font-size:12px;
+    font-weight:700;
+    color:var(--green);
+}
+
+.intro-cards{
+    width:86%;
+    margin:30px auto;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:17px;
+}
+
+.intro-card{
+    background:var(--cream);
+    border:1px solid var(--border);
+    border-radius:17px;
+    padding:20px;
+}
+
+.intro-card span{font-size:25px}
+
+.intro-card h3{
+    font-family:'Playfair Display',serif;
+    color:var(--green);
+    margin:8px 0 4px;
+}
+
+.intro-card p{
+    font-size:12px;
+    color:var(--muted);
+}
+
+.main-layout{
+    width:89%;
+    margin:45px auto;
+    display:grid;
+    grid-template-columns:245px minmax(0,1fr);
+    gap:30px;
+    align-items:start;
+}
+
+.sidebar{
+    background:var(--cream);
+    border:1px solid var(--border);
+    border-radius:22px;
+    padding:23px;
+    position:sticky;
+    top:95px;
+}
+
+.sidebar h2{
+    font-family:'Playfair Display',serif;
+    color:var(--green);
+    font-size:20px;
+    margin-bottom:18px;
+}
+
+.sidebar nav{display:block}
+
+.sidebar nav a{
+    display:block;
+    text-decoration:none;
+    color:#718276;
+    padding:10px 12px;
+    border-radius:10px;
+    font-size:13px;
+    font-weight:600;
+    margin:4px 0;
+}
+
+.sidebar nav a:hover{
+    background:var(--pink);
+    color:var(--dark);
+}
+
+.progress-area{
+    border-top:1px solid var(--border);
+    margin-top:20px;
+    padding-top:18px;
+}
+
+.progress-area p{
+    font-size:12px;
+    color:var(--muted);
+}
+
+.progress-track{
+    height:8px;
+    background:#edf0e8;
+    border-radius:20px;
+    margin:10px 0;
+    overflow:hidden;
+}
+
+.progress-fill{
+    height:100%;
+    width:0%;
+    background:var(--green);
+    transition:.3s;
+}
+
+#progressText{
+    font-size:12px;
+    font-weight:700;
+    color:var(--green);
+}
+
+.content{min-width:0}
+
+.section-heading{
+    background:var(--pink);
+    padding:24px;
+    border-radius:18px;
+    margin-bottom:20px;
+    scroll-margin-top:95px;
+}
+
+.section-heading h2{
+    font-family:'Playfair Display',serif;
+    font-size:25px;
+    color:var(--dark);
+}
+
+.section-heading p{
+    font-size:13px;
+    color:#81747a;
+}
+
+/* VIDEO LESSON DESIGN */
+
+.video-section{
+    background:var(--cream);
+    border:1px solid var(--border);
+    border-radius:18px;
+    padding:22px;
+    margin-bottom:22px;
+}
+
+.video-heading{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-bottom:15px;
+}
+
+.video-icon{
+    min-width:42px;
+    height:42px;
+    display:grid;
+    place-items:center;
+    background:var(--sage);
+    border-radius:13px;
+    font-size:20px;
+}
+
+.video-heading h3{
+    font-family:'Playfair Display',serif;
+    color:var(--green);
+    font-size:19px;
+}
+
+.video-heading p{
+    font-size:11px;
+    color:var(--muted);
+}
+
+.video-container{
+    position:relative;
+    width:100%;
+    aspect-ratio:16/9;
+    overflow:hidden;
+    border-radius:13px;
+    background:var(--sage);
+}
+
+.video-container iframe{
+    position:absolute;
+    width:100%;
+    height:100%;
+    inset:0;
+    border:0;
+}
+
+.video-description{
+    font-size:12px;
+    color:var(--muted);
+    margin-top:13px;
+}
+
+.video-label{
+    display:inline-block;
+    background:var(--mint);
+    color:var(--green);
+    border-radius:20px;
+    padding:5px 12px;
+    font-size:10px;
+    font-weight:700;
+    margin-top:12px;
+}
+
+.lesson{
+    background:var(--cream);
+    border:1px solid var(--border);
+    border-radius:17px;
+    margin-bottom:17px;
+    overflow:hidden;
+}
+
+.lesson summary{
+    list-style:none;
+    cursor:pointer;
+    padding:19px 21px;
+    display:flex;
+    align-items:center;
+    gap:14px;
+}
+
+.lesson summary::-webkit-details-marker{display:none}
+
+.lesson-number{
+    min-width:37px;
+    height:37px;
+    display:grid;
+    place-items:center;
+    border-radius:12px;
+    background:var(--sage);
+    color:var(--green);
+    font-size:12px;
+    font-weight:bold;
+}
+
+.lesson-title{flex:1}
+
+.lesson-title strong{
+    display:block;
+    color:var(--dark);
+    font-size:14px;
+}
+
+.lesson-title small{
+    color:var(--muted);
+    font-size:11px;
+}
+
+.arrow{color:var(--green)}
+
+.lesson[open] .arrow{transform:rotate(180deg)}
+
+.lesson-body{
+    border-top:1px solid var(--border);
+    padding:25px;
+}
+
+.lesson-body h3{
+    font-family:'Playfair Display',serif;
+    color:var(--green);
+    font-size:18px;
+    margin:20px 0 8px;
+}
+
+.lesson-body h3:first-child{margin-top:0}
+
+.lesson-body p,.lesson-body li{
+    font-size:13px;
+    line-height:1.9;
+}
+
+.lesson-body ul,.lesson-body ol{
+    padding-left:22px;
+    margin:8px 0 15px;
+}
+
+.example{
+    background:var(--mint);
+    border-left:4px solid #91aa91;
+    border-radius:10px;
+    padding:15px 18px;
+    margin:14px 0;
+    font-size:13px;
+}
+
+.example strong{color:var(--green)}
+
+.activity{
+    background:#fff0ee;
+    border-radius:12px;
+    padding:16px;
+    margin:15px 0;
+}
+
+.activity h4{
+    color:#a8757c;
+    margin-bottom:5px;
+    font-size:13px;
+}
+
+.practice{
+    background:var(--yellow);
+    border-radius:12px;
+    padding:17px;
+    margin:15px 0;
+}
+
+.practice h4{
+    color:#887340;
+    margin-bottom:8px;
+}
+
+.answer{margin-top:12px}
+
+.answer summary{
+    cursor:pointer;
+    color:var(--green);
+    font-size:12px;
+    font-weight:bold;
+    padding:7px 0;
+}
+
+.answer p{padding:5px 0}
+
+.complete-label{
+    display:flex;
+    align-items:center;
+    gap:9px;
+    color:var(--green);
+    font-size:12px;
+    font-weight:700;
+    margin-top:20px;
+}
+
+.complete-label input{
+    accent-color:var(--green);
+    width:16px;
+    height:16px;
+}
+
+.teacher-note{
+    background:var(--sage);
+    border-radius:15px;
+    padding:20px;
+    margin-top:25px;
+}
+
+.teacher-note h3{
+    font-family:'Playfair Display',serif;
+    color:var(--dark);
+    margin-bottom:7px;
+}
+
+.teacher-note p{font-size:13px}
+
+footer{
+    background:#e9eee5;
+    text-align:center;
+    padding:35px 15px;
+    margin-top:65px;
+    color:var(--green);
+}
+
+footer h2{
+    font-family:'Playfair Display',serif;
+    margin-bottom:5px;
+}
+
+footer p{font-size:12px}
+
+@media(max-width:850px){
+    .main-layout{grid-template-columns:1fr}
+    .sidebar{position:static}
+    .sidebar nav{
+        display:grid;
+        grid-template-columns:repeat(2,minmax(0,1fr));
+    }
+    .intro-cards{grid-template-columns:1fr}
+}
+
+@media(max-width:520px){
+    header{padding:0 5%}
+    header nav{gap:12px}
+    header nav a{font-size:10px}
+    .hero,.main-layout,.intro-cards{width:90%}
+    .lesson-body{padding:18px}
+    .sidebar nav{grid-template-columns:1fr}
+    .video-section{padding:16px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Brainy Bugs.</div>
+    <nav>
+        <a href="index.html">HOME</a>
+        <a href="index.html#about">ABOUT</a>
+        <a href="index.html#contact">CONTACT</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="eyebrow">Brainy Bugs Mathematics Library</div>
+    <h1>Hello, Year 1!</h1>
+    <p>
+        Every great mathematician starts somewhere.
+        Let's discover numbers, shapes, patterns and measurements
+        through playful activities and simple explanations.
+    </p>
+    <span class="hero-tag">Cambridge Primary Mathematics · Stage 1</span>
+</section>
+
+<section class="intro-cards">
+    <div class="intro-card">
+        <span>🔢</span>
+        <h3>Number</h3>
+        <p>Count, compare, add, subtract, double and discover halves.</p>
+    </div>
+    <div class="intro-card">
+        <span>🔷</span>
+        <h3>Geometry & Measure</h3>
+        <p>Explore shapes, position, time, length and capacity.</p>
+    </div>
+    <div class="intro-card">
+        <span>🌼</span>
+        <h3>Statistics</h3>
+        <p>Sort objects, collect information and talk about results.</p>
+    </div>
+</section>
+
+<div class="main-layout">
+
+<aside class="sidebar">
+    <h2>Year 1 Learning Guide</h2>
+
+    <nav>
+        <a href="#number">01 · Number</a>
+        <a href="#calculation">02 · Calculations</a>
+        <a href="#fractions">03 · Fractions</a>
+        <a href="#geometry">04 · Geometry</a>
+        <a href="#patterns">05 · Patterns</a>
+        <a href="#measurement">06 · Measurement</a>
+        <a href="#data">07 · Statistics</a>
+    </nav>
+
+    <div class="progress-area">
+        <p>Your learning progress</p>
+        <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div id="progressText">0 of 10 lessons completed</div>
+    </div>
+</aside>
+
+<main class="content">
+
+<div class="section-heading" id="number">
+    <h2>01. Numbers</h2>
+    <p>Counting, reading and understanding numbers.</p>
+</div>
+
+<div class="video-section">
+    <div class="video-heading">
+        <span class="video-icon">🔢</span>
+        <div>
+            <h3>Let's Learn Numbers!</h3>
+            <p>Video lesson · Counting and number recognition</p>
+        </div>
+    </div>
+    <div class="video-container">
+        <iframe src="https://www.youtube.com/embed/e0dJWfQHF8Y"
+            title="Year 1 Numbers"
+            loading="lazy"
+            allowfullscreen>
+        </iframe>
+    </div>
+    <p class="video-description">
+        Watch and practise counting, recognising and ordering numbers.
+    </p>
+    <span class="video-label">Watch before Lesson 01</span>
+</div>
+
+<details class="lesson">
+<summary>
+    <span class="lesson-number">01</span>
+    <span class="lesson-title">
+        <strong>Counting and Number Recognition</strong>
+        <small>Counting objects and recognising numbers</small>
+    </span>
+    <span class="arrow">⌄</span>
+</summary>
+<div class="lesson-body">
+
+<h3>Learning objectives</h3>
+<ul>
+    <li>Count objects accurately.</li>
+    <li>Recognise and read numbers.</li>
+    <li>Count forwards and backwards.</li>
+    <li>Match numbers to groups of objects.</li>
+</ul>
+
+<h3>1. What are numbers?</h3>
+<p>
+Numbers help us count and describe how many objects we have.
+We see numbers in our homes, schools, shops and everyday lives.
+</p>
+
+<div class="example">
+<strong>Example:</strong><br>
+🍎 🍎 🍎 = 3 apples<br>
+⭐ ⭐ ⭐ ⭐ = 4 stars
+</div>
+
+<h3>2. Counting objects</h3>
+<p>
+When counting, point to each object one at a time.
+Say one number for each object so that you do not count
+the same object twice.
+</p>
+
+<h3>3. Counting forwards</h3>
+<p>
+Counting forwards means saying numbers in order,
+starting with a number and moving to bigger numbers.
+</p>
+
+<div class="example">
+<strong>Example:</strong><br>
+1, 2, 3, 4, 5, 6, 7, 8, 9, 10
+</div>
+
+<h3>4. Counting backwards</h3>
+<p>
+Counting backwards means saying numbers in reverse order.
+</p>
+
+<div class="example">
+<strong>Example:</strong><br>
+10, 9, 8, 7, 6, 5, 4, 3, 2, 1
+</div>
+
+<div class="activity">
+<h4>Classroom activity</h4>
+Give learners counters or small classroom objects.
+Ask them to count each group and match it to a number card.
+</div>
+
+<div class="practice">
+<h4>Practice questions</h4>
+<ol>
+    <li>Count from 1 to 5.</li>
+    <li>How many fingers are on one hand?</li>
+    <li>Count these objects: 🍎 🍎 🍎. How many apples are there?</li>
+    <li>Count forwards from 6 to 10.</li>
+    <li>What number comes after 8?</li>
+    <li>What number comes before 5?</li>
+    <li>Count backwards from 10 to 1.</li>
+    <li>Write the numbers from 3 to 9 in order.</li>
+    <li>There are 4 red balls and 3 blue balls. How many balls are there altogether?</li>
+    <li>Explain how you can make sure you do not count an object twice.</li>
+</ol>
+
+<details class="answer">
+<summary>Show teacher answers</summary>
+<p>1. 1, 2, 3, 4, 5.</p>
+<p>2. Five fingers.</p>
+<p>3. 3 apples.</p>
+<p>4. 6, 7, 8, 9, 10.</p>
+<p>5. 9.</p>
+<p>6. 4.</p>
+<p>7. 10, 9, 8, 7, 6, 5, 4, 3, 2, 1.</p>
+<p>8. 3, 4, 5, 6, 7, 8, 9.</p>
+<p>9. 7 balls.</p>
+<p>10. Point to or move each object once while counting.</p>
+</details>
+</div>
+
+</div>
+</details>
+
+<div class="section-heading" id="calculation">
+    <h2>02. Calculations</h2>
+    <p>Explore addition and subtraction.</p>
+</div>
+
+<div class="video-section">
+    <div class="video-heading">
+        <span class="video-icon">➕</span>
+        <div>
+            <h3>Addition and Subtraction</h3>
+            <p>Video lesson · Simple calculations</p>
+        </div>
+    </div>
+    <div class="video-container">
+        <iframe src="https://www.youtube.com/embed/ug5W5c1p4gY"
+            title="Year 1 Addition and Subtraction"
+            loading="lazy"
+            allowfullscreen>
+        </iframe>
+    </div>
+    <p class="video-description">
+        Learn how to add groups together and take objects away.
+    </p>
+    <span class="video-label">Watch before Lesson 02</span>
+</div>
+
+<details class="lesson">
+<summary>
+    <span class="lesson-number">02</span>
+    <span class="lesson-title">
+        <strong>Adding and Subtracting</strong>
+        <small>Combining groups and finding what is left</small>
+    </span>
+    <span class="arrow">⌄</span>
+</summary>
+<div class="lesson-body">
+
+<h3>Learning objectives</h3>
+<ul>
+    <li>Understand addition as putting groups together.</li>
+    <li>Understand subtraction as taking away.</li>
+    <li>Use objects and pictures to solve simple calculations.</li>
+    <li>Recognise the plus and minus symbols.</li>
+</ul>
+
+<h3>1. What is addition?</h3>
+<p>
+Addition means putting two or more groups together
+to find the total amount.
+We use the plus sign (+) for addition.
+</p>
+
+<div class="example">
+<strong>Example:</strong><br>
+2 apples + 3 apples = 5 apples<br>
+2 + 3 = 5
+</div>
+
+<h3>2. What is subtraction?</h3>
+<p>
+Subtraction means taking away objects from a group
+to find how many are left.
+We use the minus sign (−) for subtraction.
+</p>
+
+<div class="example">
+<strong>Example:</strong><br>
+5 sweets − 2 sweets = 3 sweets<br>
+5 − 2 = 3
+</div>
+
+<h3>3. Using objects to calculate</h3>
+<p>
+Counters, blocks, fingers and drawings can help us
+understand addition and subtraction.
+</p>
+
+<div class="activity">
+<h4>Classroom activity</h4>
+Give learners 5 counters. Ask them to add 2 more,
+then take away 3. Let them count the result each time.
+</div>
+
+<div class="practice">
+<h4>Practice questions</h4>
+<ol>
+    <li>What is 1 + 1?</li>
+    <li>What is 3 − 1?</li>
+    <li>You have 2 oranges and get 1 more. How many oranges do you have?</li>
+</ol>
+<ol>
+    <li>What is 4 + 3?</li>
+    <li>What is 6 − 2?</li>
+    <li>There are 5 birds. 2 fly away. How many remain?</li>
+</ol>
+<ol>
+    <li>What is 5 + 4?</li>
+    <li>What is 9 − 3?</li>
+    <li>There are 4 red flowers and 5 yellow flowers. How many flowers are there altogether?</li>
+    <li>Make your own subtraction story using the calculation 8 − 2.</li>
+</ol>
+
+<details class="answer">
+<summary>Show teacher answers</summary>
+<p>1. 2.</p>
+<p>2. 2.</p>
+<p>3. 3 oranges.</p>
+<p>4. 7.</p>
+<p>5. 4.</p>
+<p>6. 3 birds.</p>
+<p>7. 9.</p>
+<p>8. 6.</p>
+<p>9. 9 flowers.</p>
+<p>10. Answers will vary; the answer should show 8 objects with 2 taken away, leaving 6.</p>
+</details>
+</div>
+
+</div>
+</details>
+
+<div class="section-heading" id="fractions">
+    <h2>03. Fractions</h2>
+    <p>Discover halves and sharing equally.</p>
+</div>
+
+<div class="video-section">
+    <div class="video-heading">
+        <span class="video-icon">½</span>
+        <div>
+            <h3>Let's Learn Fractions!</h3>
+            <p>Video lesson · Halves and equal parts</p>
+        </div>
+    </div>
+    <div class="video-container">
+        <iframe src="https://www.youtube.com/embed/5juto2ze8Lg"
+            title="Year 1 Fractions"
+            loading="lazy"
+            allowfullscreen>
+        </iframe>
+    </div>
+    <p class="video-description">
+        Discover how to split shapes and objects into equal parts.
+    </p>
+    <span class="video-label">Watch before Lesson 03</span>
+</div>
+
+<details class="lesson">
+<summary>
+    <span class="lesson-number">03</span>
+    <span class="lesson-title">
+        <strong>Understanding Halves</strong>
+        <small>Sharing equally and finding one half</small>
+    </span>
+    <span class="arrow">⌄</span>
+</summary>
+<div class="lesson-body">
+
+<h3>Learning objectives</h3>
+<ul>
+    <li>Understand that a half is one of two equal parts.</li>
+    <li>Recognise when a shape is divided into equal parts.</li>
+    <li>Share objects equally between two groups.</li>
+</ul>
+
+<h3>1. What is a half?</h3>
+<p>
+A half is one of two equal parts.
+When something is divided into two equal pieces,
+each piece is one half.
+</p>
+
+<div class="example">
+<strong>Example:</strong><br>
+If a sandwich is cut into two equal pieces,
+one piece is one half of the sandwich.
+</div>
+
+<h3>2. Equal and unequal parts</h3>
+<p>
+Equal parts are the same size.
+If a shape is split into two parts that are not the same size,
+the parts are not equal halves.
+</p>
+
+<h3>3. Finding half of a group</h3>
+<p>
+We can find half of a group by sharing the objects
+equally between two groups.
+</p>
+
+<div class="example">
+<strong>Example:</strong><br>
+Half of 6 counters is 3 counters because
+6 counters shared equally between 2 groups
+gives 3 in each group.
+</div>
+
+<div class="activity">
+<h4>Classroom activity</h4>
+Give learners paper circles. Ask them to fold each circle
+into two equal parts and colour one half.
+</div>
+
+<div class="practice">
+<h4>Practice questions</h4>
+<ol>
+    <li>How many equal parts make one whole when finding halves?</li>
+    <li>What do we call one of two equal parts?</li>
+    <li>Show one half of a paper circle by folding it into two equal parts.</li>
+</ol>
+<ol>
+    <li>What is half of 4?</li>
+    <li>What is half of 8?</li>
+    <li>If 6 sweets are shared equally between 2 children, how many does each child get?</li>
+</ol>
+<ol>
+    <li>What is half of 10?</li>
+    <li>Are two parts of different sizes equal halves? Explain.</li>
+    <li>Share 12 counters equally between 2 groups. How many are in each group?</li>
+    <li>Draw a shape and show how you would divide it into two equal halves.</li>
+</ol>
+
+<details class="answer">
+<summary>Show teacher answers</summary>
+<p>1. Two.</p>
+<p>2. One half.</p>
+<p>3. The circle should be folded into two equal parts.</p>
+<p>4. 2.</p>
+<p>5. 4.</p>
+<p>6. 3 sweets each.</p>
+<p>7. 5.</p>
+<p>8. No. Equal halves must be the same size.</p>
+<p>9. 6 counters in each group.</p>
+<p>10. Answers will vary; the shape should be divided into two equal parts.</p>
+</details>
+</div>
+
+</div>
+</details>
+
+<div class="section-heading" id="geometry">
+    <h2>04. Geometry</h2>
+    <p>Recognise and describe 2D and 3D shapes.</p>
+</div>
+
+<div class="video-section">
+    <div class="video-heading">
+        <span class="video-icon">🔷</span>
+        <div>
+            <h3>Explore Shapes!</h3>
+            <p>Video lesson · 2D and 3D shapes</p>
+        </div>
+    </div>
+    <div class="video-container">
+        <iframe src="https://www.youtube.com/embed/TJhfl5vdxp4"
+            title="Year 1 Shapes"
+            loading="lazy"
+            allowfullscreen>
+        </iframe>
+    </div>
+    <p class="video-description">
+        Learn about circles, squares, triangles, cubes and spheres.
+    </p>
+    <span class="video-label">Watch before Lesson 04</span>
+</div>
+
+<details class="lesson">
+<summary>
+    <span class="lesson-number">04</span>
+    <span class="lesson-title">
+        <strong>2D and 3D Shapes</strong>
+        <small>Recognising shapes around us</small>
+    </span>
+    <span class="arrow">⌄</span>
+</summary>
+<div class="lesson-body">
+
+<h3>Learning objectives</h3>
+<ul>
+    <li>Recognise common 2D shapes.</li>
+    <li>Recognise common 3D shapes.</li>
+    <li>Describe simple features of shapes.</li>
+    <li>Find shapes in everyday objects.</li>
+</ul>
+
+<h3>1. What are 2D shapes?</h3>
+<p>
+2D shapes are flat shapes. They have length and width.
+We can draw them on a piece of paper.
+</p>
+
+<ul>
+    <li>Circle</li>
+    <li>Square</li>
+    <li>Triangle</li>
+    <li>Rectangle</li>
+</ul>
+
+<div class="example">
+<strong>Examples:</strong><br>
+A clock face can look like a circle.<br>
+A window can look like a rectangle.<br>
+A slice of some sandwiches can look like a triangle.
+</div>
+
+<h3>2. What are 3D shapes?</h3>
+<p>
+3D shapes are solid shapes. They have length, width and height.
+We can hold and explore many 3D objects.
+</p>
+
+<ul>
+    <li>Cube</li>
+    <li>Cuboid</li>
+    <li>Sphere</li>
+    <li>Cylinder</li>
+</ul>
+
+<div class="example">
+<strong>Examples:</strong><br>
+A ball is shaped like a sphere.<br>
+A dice is shaped like a cube.<br>
+A tin can is shaped like a cylinder.
+</div>
+
+<h3>3. Describing shapes</h3>
+<p>
+We can describe shapes by talking about their sides,
+corners and surfaces.
+</p>
+
+<div class="activity">
+<h4>Classroom activity</h4>
+Ask learners to find objects in the classroom
+that look like circles, rectangles, cubes or cylinders.
+Let them name and sort the objects.
+</div>
+
+<div class="practice">
+<h4>Practice questions</h4>
+<ol>
+    <li>Name a shape that is round.</li>
+    <li>How many sides does a triangle have?</li>
+    <li>Which 3D shape looks like a ball?</li>
+</ol>
+<ol>
+    <li>How many corners does a square have?</li>
+    <li>Name a 2D shape that has four sides.</li>
+    <li>Which 3D shape looks like a tin can?</li>
+</ol>
+<ol>
+    <li>How many sides and corners does a triangle have?</li>
+    <li>Explain one difference between a 2D shape and a 3D shape.</li>
+    <li>Name two objects that have the shape of a sphere.</li>
+    <li>Why is a dice an example of a cube?</li>
+</ol>
+
+<details class="answer">
+<summary>Show teacher answers</summary>
+<p>1. Circle.</p>
+<p>2. Three sides.</p>
+<p>3. Sphere.</p>
+<p>4. Four corners.</p>
+<p>5. Square, rectangle or another four-sided shape.</p>
+<p>6. Cylinder.</p>
+<p>7. Three sides and three corners.</p>
+<p>8. A 2D shape is flat; a 3D shape is solid and has length, width and height.</p>
+<p>9. A ball and a round bead (answers may vary).</p>
+<p>10. A dice has six equal square faces, like a cube.</p>
+</details>
+</div>
+
+</div>
+</details>
+
+<div class="section-heading" id="patterns">
+    <h2>05. Patterns</h2>
+    <p>Recognise, continue and create simple patterns.</p>
+</div>
+
+<div class="video-section">
+    <div class="video-heading">
+        <span class="video-icon">🎨</span>
+        <div>
+            <h3>Let's Discover Patterns!</h3>
+            <p>Video lesson · Repeating patterns</p>
+        </div>
+    </div>
+    <div class="video-container">
+        <iframe src="https://www.youtube.com/embed/MBjjxSx45-Q"
+            title="Year 1 Patterns"
+            loading="lazy"
+            allowfullscreen>
+        </iframe>
+    </div>
+    <p class="video-description">
+        Learn how to recognise and continue repeating patterns.
+    </p>
+    <span class="video-label">Watch before Lesson 05</span>
+</div>
+
+<details class="lesson">
+<summary>
+    <span class="lesson-number">05</span>
+    <span class="lesson-title">
+        <strong>Recognising and Creating Patterns</strong>
+        <small>Finding what repeats and what comes next</small>
+    </span>
+    <span class="arrow">⌄</span>
+</summary>
+<div class="lesson-body">
+
+<h3>Learning objectives</h3>
+<ul>
+    <li>Recognise repeating patterns.</li>
+    <li>Continue a simple pattern.</li>
+    <li>Identify what comes next.</li>
+    <li>Create a pattern using shapes, colours or objects.</li>
+</ul>
+
+<h3>1. What is a pattern?</h3>
+<p>
+A pattern is something that repeats in a particular order.
+Patterns can be made using colours, shapes, sounds or numbers.
+</p>
+
+<div class="example">
+<strong>Example:</strong><br>
+🔴 🔵 🔴 🔵 🔴 🔵<br>
+The red and blue colours repeat.
+</div>
+
+<h3>2. Continuing a pattern</h3>
+<p>
+To continue a pattern, look carefully at what repeats
+and decide what should come next.
+</p>
+
+<div class="example">
+<strong>Example:</strong><br>
+⭐ 🌙 ⭐ 🌙 ⭐ ___<br>
+The next shape is a moon.
+</div>
+
+<h3>3. Creating patterns</h3>
+<p>
+We can make our own patterns using counters,
+blocks, shapes, colours and numbers.
+</p>
+
+<div class="activity">
+<h4>Classroom activity</h4>
+Give learners two different coloured counters.
+Ask them to create a repeating pattern
+and explain what comes next.
+</div>
+
+<div class="practice">
+<h4>Practice questions · Differentiated</h4>
+<ol>
+    <li>What comes next? 🔴 🔵 🔴 🔵 ___</li>
+    <li>Continue: ⭐ ⭐ 🌙 ⭐ ⭐ ___</li>
+    <li>Which colour repeats in this pattern: red, blue, red, blue?</li>
+</ol>
+<ol>
+    <li>Continue: ▲ ● ▲ ● ▲ ___</li>
+    <li>What comes next? 1, 2, 1, 2, 1, ___</li>
+    <li>Create a repeating pattern using two shapes.</li>
+</ol>
+
+
+<ol>
+    <li>Continue the pattern: red, red, blue, red, red, blue, ___.</li>
+    <li>What are the next two numbers? 2, 4, 2, 4, ___, ___.</li>
+    <li>Describe the rule in this pattern: circle, square, square, circle, square, square.</li>
+    <li>Create your own pattern using three different shapes and explain its rule.</li>
+</ol>
+
+<details class="answer">
+<summary>Show teacher answers</summary>
+<p>1. Red.</p>
+<p>2. Moon.</p>
+<p>3. Red and blue repeat.</p>
+<p>4. Circle.</p>
+<p>5. 2.</p>
+<p>6. Answers will vary; the pattern should repeat two shapes.</p>
+<p>7. Red, red.</p>
+<p>8. 2, 4.</p>
+<p>9. One circle followed by two squares, then repeat.</p>
+<p>10. Answers will vary; the pattern should use three shapes and have a repeating rule.</p>
+</details>
+</div>
+
+</div>
+</details>
+
+<div class="section-heading" id="measurement">
+    <h2>06. Measurement</h2>
+    <p>Explore length, capacity and time.</p>
+</div>
+
+<div class="video-section">
+    <div class="video-heading">
+        <span class="video-icon">📏</span>
+        <div>
+            <h3>Let's Explore Measurement!</h3>
+            <p>Video lesson · Length, capacity and time</p>
+        </div>
+    </div>
+    <div class="video-container">
+        <iframe src="https://www.youtube.com/embed/6g_fjnW77Fs"
+            title="Year 1 Measurement"
+            loading="lazy"
+            allowfullscreen>
+        </iframe>
+    </div>
+    <p class="video-description">
+        Discover how to compare lengths, understand
+        capacity and learn about days and daily routines.
+    </p>
+    <span class="video-label">Watch before Lesson 09</span>
+</div>
+
+<details class="lesson">
+<summary>
+    <span class="lesson-number">09</span>
+    <span class="lesson-title">
+        <strong>Length, Capacity and Time</strong>
+        <small>Comparing objects and understanding everyday time</small>
+    </span>
+    <span class="arrow">⌄</span>
+</summary>
+<div class="lesson-body">
+
+<h3>Learning objectives</h3>
+<ul>
+    <li>Compare lengths using everyday language.</li>
+    <li>Compare the capacity of containers.</li>
+    <li>Explore measuring using uniform non-standard units.</li>
+    <li>Recognise days and familiar events in a daily routine.</li>
+    <li>Begin to read simple times using a clock.</li>
+</ul>
+
+<h3>1. Understanding length</h3>
+<p>
+Length tells us how long or short something is.
+We can compare two objects by looking at them
+or placing them side by side.
+</p>
+
+<ul>
+    <li>Longer and shorter.</li>
+    <li>Taller and shorter.</li>
+    <li>Wider and narrower.</li>
+</ul>
+
+<div class="example">
+<strong>Example:</strong><br>
+A ruler may be longer than a pencil.<br>
+A small book may be shorter than a large book.
+</div>
+
+<h3>2. Measuring with objects</h3>
+<p>
+Before using standard measuring units,
+learners can compare lengths using equal-sized objects.
+For example, use identical blocks to measure a book.
+</p>
+
+<div class="example">
+<strong>Example:</strong><br>
+A book is as long as 5 equal blocks placed in a row.
+Make sure there are no gaps or overlaps.
+</div>
+
+<h3>3. Understanding capacity</h3>
+<p>
+Capacity tells us how much a container can hold.
+We can compare containers by pouring liquid
+or using the same small measuring cup.
+</p>
+
+<div class="example">
+<strong>Example:</strong><br>
+A bucket usually holds more water than a small cup.
+</div>
+
+<h3>4. Understanding time</h3>
+<p>
+Time helps us organise our day.
+We use clocks and calendars to understand when
+activities happen.
+</p>
+
+<ul>
+    <li>Morning.</li>
+    <li>Afternoon.</li>
+    <li>Evening.</li>
+    <li>Night.</li>
+</ul>
+
+<h3>5. Days of the week</h3>
+<p>
+There are seven days in a week.
+</p>
+<div class="example">
+<strong>Days of the week:</strong><br>
+Monday, Tuesday, Wednesday, Thursday,
+Friday, Saturday and Sunday.
+</div>
+
+<h3>6. Daily routines</h3>
+<p>
+We can describe the order of events in our day.
+For example, we wake up in the morning,
+go to school during the day and sleep at night.
+</p>
+
+<div class="activity">
+<h4>Classroom activity</h4>
+Let learners compare two pencils and two containers.
+Ask which is longer and which container holds more.
+Then arrange picture cards showing a daily routine
+in the correct order.
+</div>
+
+<div class="practice">
+<h4>Practice questions</h4>
+<ol>
+    <li>Which is longer: a ruler or a small eraser?</li>
+    <li>Which may hold more water: a bucket or a cup?</li>
+    <li>How many days are in a week?</li>
+</ol>
+<ol>
+    <li>What day comes after Tuesday?</li>
+    <li>When do we usually sleep: morning or night?</li>
+    <li>Name the day that comes before Sunday.</li>
+</ol>
+<ol>
+    <li>Put these parts of the day in order: evening, morning, afternoon.</li>
+    <li>A book is as long as 6 equal blocks. How many blocks long is the book?</li>
+    <li>If today is Thursday, what day will it be tomorrow?</li>
+    <li>Explain how you could compare the capacity of two containers.</li>
+</ol>
+<details class="answer">
+<summary>Show teacher answers</summary>
+<p>1. A ruler.</p>
+<p>2. A bucket.</p>
+<p>3. Seven.</p>
+<p>4. Wednesday.</p>
+<p>5. Night.</p>
+<p>6. Saturday.</p>
+<p>7. Morning, afternoon, evening.</p>
+<p>8. 6 blocks.</p>
+<p>9. Friday.</p>
+<p>10. Use the same small cup to fill each container and compare how many cups each holds.</p>
+</details>
+</div>
+
+</div>
+</details>
+
+<!-- 06 STATISTICS -->
+
+<div class="section-heading" id="data">
+    <h2>06. Statistics</h2>
+    <p>Sort, describe and talk about information.</p>
+</div>
+
+<div class="video-section">
+    <div class="video-heading">
+        <span class="video-icon">📊</span>
+        <div>
+            <h3>Let's Explore Data!</h3>
+            <p>Video lesson · Sorting and statistics</p>
+        </div>
+    </div>
+
+    <div class="video-container">
+        <iframe
+            src="https://youtu.be/6g_fjnW77Fs?si=nXCdiDDO9Vce1-Ld"
+            title="Year 1 Sorting and Statistics"
+            loading="lazy"
+            allowfullscreen>
+        </iframe>
+    </div>
+
+    <p class="video-description">
+        Learn how to sort objects, collect information,
+        compare groups and understand simple data.
+    </p>
+    <span class="video-label">Watch before Lesson 10</span>
+</div>
+
+<details class="lesson">
+<summary>
+    <span class="lesson-number">10</span>
+    <span class="lesson-title">
+        <strong>Sorting and Describing Data</strong>
+        <small>Collecting information and comparing groups</small>
+    </span>
+    <span class="arrow">⌄</span>
+</summary>
+<div class="lesson-body">
+
+<h3>Learning objectives</h3>
+<ul>
+    <li>Sort objects into groups using a shared feature.</li>
+    <li>Collect simple information.</li>
+    <li>Describe data using familiar language.</li>
+    <li>Use more, less, most and least.</li>
+    <li>Discuss simple conclusions from collected information.</li>
+</ul>
+
+<h3>1. What is sorting?</h3>
+<p>
+Sorting means putting objects into groups.
+We can sort objects by colour, size, shape or type.
+</p>
+
+<div class="example">
+<strong>Example:</strong><br>
+Red objects go into one group.<br>
+Blue objects go into another group.
+</div>
+
+<h3>2. What is data?</h3>
+<p>
+Data is information we collect.
+We can collect information by asking questions
+and counting the answers.
+</p>
+
+<h3>3. More and less</h3>
+<p>
+We use more and less to compare groups.
+</p>
+
+<div class="example">
+<strong>Example:</strong><br>
+There are 5 red counters and 3 blue counters.<br>
+There are more red counters than blue counters.
+</div>
+
+<h3>4. Most and least</h3>
+<p>
+Most means the greatest amount.
+Least means the smallest amount.
+</p>
+
+<div class="example">
+<strong>Example:</strong><br>
+Apples: 5<br>
+Bananas: 2<br>
+Oranges: 4<br>
+Apples are the most popular.<br>
+Bananas are the least popular.
+</div>
+
+<h3>5. Describing information</h3>
+<p>
+After collecting information, we can talk about
+what we notice.
+We can ask:
+</p>
+<ul>
+    <li>Which group has the most?</li>
+    <li>Which group has the least?</li>
+    <li>Are any groups equal?</li>
+    <li>What do we notice about the results?</li>
+</ul>
+
+<div class="activity">
+<h4>Classroom activity</h4>
+Ask learners to choose their favourite fruit.
+Sort the answers into groups and count how many
+learners chose each fruit.
+Discuss which fruit was chosen most and least.
+</div>
+
+<div class="practice">
+<h4>Practice questions</h4>
+<ol>
+    <li>Which colour was chosen by the most learners: red (4), blue (6) or green (3)?</li>
+    <li>Which colour was chosen by the fewest learners?</li>
+    <li>How many learners chose red?</li>
+</ol>
+<ol>
+    <li>Are there more learners who chose blue or green?</li>
+    <li>How many learners chose red and green altogether?</li>
+    <li>How many learners chose a colour altogether?</li>
+</ol>
+<ol>
+    <li>How many more learners chose blue than green?</li>
+    <li>If 2 more learners choose red, how many will have chosen red?</li>
+    <li>How many learners chose either red or blue?</li>
+    <li>Write one sentence describing what the class data tells you.</li>
+</ol>
+<details class="answer">
+<summary>Show teacher answers</summary>
+<p>1. Blue.</p>
+<p>2. Green.</p>
+<p>3. 4 learners.</p>
+<p>4. Blue.</p>
+<p>5. 7 learners.</p>
+<p>6. 13 learners.</p>
+<p>7. 3 more learners.</p>
+<p>8. 6 learners.</p>
+<p>9. 10 learners.</p>
+<p>10. Answers will vary; for example, blue was the most popular colour.</p>
+</details>
+</div>
+
+</div>
+</details>
+
+<div class="teacher-note">
+    <h3>✧ A note for teachers</h3>
+    <p>
+    Year 1 learners benefit from practical and visual mathematics.
+    Use counters, number cards, blocks, paper shapes, classroom
+    objects and picture cards. Encourage learners to explain
+    what they notice and how they found an answer.
+    Introduce symbols alongside objects and pictures rather than
+    relying only on written calculations.
+    Adapt the teaching sequence to your school's official
+    Cambridge Stage 1 scheme of work.
+    </p>
+</div>
+
+</main>
+</div>
+
+<footer>
+    <h2>Brainy Bugs Math</h2>
+    <p>Little learners. Big ideas. Endless possibilities.</p>
+    <p style="margin-top:10px;">Year 1 · Cambridge Primary Mathematics</p>
+</footer>
+
+<script>
+/* LESSON PROGRESS TRACKER */
+
+const lessons = document.querySelectorAll('.lesson');
+const checkboxes = [];
+
+lessons.forEach((lesson) => {
+    const label = document.createElement('label');
+    label.className = 'complete-label';
+
+    const checkbox = document.createElement('input');
+    checkbox.type = 'checkbox';
+    checkbox.addEventListener('change', updateProgress);
+
+    label.appendChild(checkbox);
+    label.appendChild(
+        document.createTextNode('Mark this lesson as completed')
+    );
+
+    const body = lesson.querySelector('.lesson-body');
+
+    if (body) {
+        body.appendChild(label);
+        checkboxes.push(checkbox);
+    }
+});
+
+function updateProgress() {
+    const completed = checkboxes.filter(box => box.checked).length;
+    const total = checkboxes.length;
+    const percentage = total ? completed / total * 100 : 0;
+
+    document.getElementById('progressFill').style.width =
+        percentage + '%';
+
+    document.getElementById('progressText').textContent =
+        completed + ' of ' + total + ' lessons completed';
+}
+</script>
+
+</body>
+</html>

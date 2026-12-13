@@ -1,0 +1,537 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Homework | Brainy Bugs Math</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: #f8f7f1;
+    color: #34483d;
+}
+
+header {
+    background: white;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.03);
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: #456b55;
+    text-decoration: none;
+}
+
+.back-link {
+    text-decoration: none;
+    color: #55745e;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.container {
+    max-width: 1050px;
+    margin: auto;
+    padding: 40px 25px;
+}
+
+.page-heading {
+    margin-bottom: 30px;
+}
+
+.page-heading h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+    margin-bottom: 9px;
+}
+
+.page-heading p {
+    color: #89938b;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 17px;
+    margin-bottom: 30px;
+}
+
+.summary-card {
+    background: white;
+    padding: 20px;
+    border-radius: 17px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.03);
+}
+
+.summary-card span {
+    font-size: 24px;
+}
+
+.summary-card h2 {
+    font-size: 25px;
+    margin: 10px 0 4px;
+}
+
+.summary-card p {
+    color: #89938b;
+    font-size: 12px;
+}
+
+.filters {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+}
+
+.filter-btn {
+    border: 1px solid #e1e8df;
+    background: white;
+    color: #718477;
+    padding: 10px 17px;
+    border-radius: 30px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.filter-btn.active {
+    background: #557c60;
+    color: white;
+    border-color: #557c60;
+}
+
+.homework-list {
+    display: grid;
+    gap: 17px;
+}
+
+.homework-card {
+    background: white;
+    padding: 24px;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.03);
+}
+
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+.homework-card h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.homework-card p {
+    font-size: 13px;
+    color: #89938b;
+    line-height: 1.8;
+}
+
+.tag {
+    display: inline-block;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.pending {
+    background: #fff0d9;
+    color: #a87936;
+}
+
+.done {
+    background: #e6f3e8;
+    color: #588064;
+}
+
+.overdue {
+    background: #fce8e8;
+    color: #b75d5d;
+}
+
+.details {
+    border-top: 1px solid #edf0eb;
+    margin-top: 17px;
+    padding-top: 15px;
+}
+
+.details p {
+    margin-bottom: 5px;
+}
+
+.view-btn {
+    display: inline-block;
+    margin-top: 13px;
+    background: #e8f1e8;
+    color: #456b55;
+    text-decoration: none;
+    padding: 10px 17px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.view-btn:hover {
+    background: #dcebdd;
+}
+
+.empty-message {
+    display: none;
+    background: white;
+    padding: 35px;
+    text-align: center;
+    border-radius: 18px;
+    color: #89938b;
+}
+
+.empty-message h2 {
+    font-family: 'Playfair Display', serif;
+    color: #456b55;
+    margin-bottom: 8px;
+}
+
+#pageMessage {
+    display: none;
+    background: white;
+    padding: 20px;
+    border-radius: 14px;
+    margin-bottom: 20px;
+    color: #718477;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #9aa39b;
+    font-size: 12px;
+}
+
+@media(max-width: 650px) {
+    .summary {
+        grid-template-columns: 1fr;
+    }
+
+    .page-heading h1 {
+        font-size: 28px;
+    }
+
+    .card-top {
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="index.html" class="logo">Brainy Bugs Math</a>
+    <a href="student-dashboard.html" class="back-link">← Dashboard</a>
+</header>
+
+<div class="container">
+
+    <section class="page-heading">
+        <h1>My Homework 📝</h1>
+        <p>Here are your mathematics assignments. Stay organized and remember your deadlines!</p>
+    </section>
+
+    <div id="pageMessage"></div>
+
+    <section class="summary">
+
+        <div class="summary-card">
+            <span>📚</span>
+            <h2 id="totalCount">—</h2>
+            <p>Total Assignments</p>
+        </div>
+
+        <div class="summary-card">
+            <span>⏳</span>
+            <h2 id="pendingCount">—</h2>
+            <p>Pending Assignments</p>
+        </div>
+
+        <div class="summary-card">
+            <span>✅</span>
+            <h2 id="completedCount">—</h2>
+            <p>Completed Assignments</p>
+        </div>
+
+    </section>
+
+    <div class="filters">
+        <button class="filter-btn active" data-filter="all">All Homework</button>
+        <button class="filter-btn" data-filter="pending">Pending</button>
+        <button class="filter-btn" data-filter="completed">Completed</button>
+        <button class="filter-btn" data-filter="overdue">Overdue</button>
+    </div>
+
+    <section class="homework-list" id="homeworkList">
+        <div class="empty-message" style="display:block;">
+            Loading your homework...
+        </div>
+    </section>
+
+    <div class="empty-message" id="emptyMessage">
+        <h2>🌷 No homework found</h2>
+        <p>There are no assignments in this category right now.</p>
+    </div>
+
+</div>
+
+<footer>
+    © 2026 Brainy Bugs Math · Keep learning, keep growing ✨
+</footer>
+
+
+<script type="module">
+import { supabase } from "./supabase.js";
+
+const homeworkList = document.getElementById("homeworkList");
+const emptyMessage = document.getElementById("emptyMessage");
+const summaryCards = document.querySelectorAll(".summary-card h2");
+
+let allHomework = [];
+let currentFilter = "all";
+
+async function loadHomework() {
+    homeworkList.innerHTML = "<p>Loading your homework...</p>";
+    emptyMessage.style.display = "none";
+
+    try {
+        // Check logged-in student
+        const { data: authData, error: authError } =
+            await supabase.auth.getUser();
+
+        if (authError || !authData.user) {
+            window.location.href = "student-login.html";
+            return;
+        }
+
+        const student = authData.user;
+
+        // Get student profile
+        const { data: profile, error: profileError } =
+            await supabase
+                .from("profiles")
+                .select("full_name, role, approved, assigned_year")
+                .eq("id", student.id)
+                .single();
+
+        if (profileError || !profile ||
+            profile.role !== "student" ||
+            !profile.approved ||
+            !profile.assigned_year) {
+            homeworkList.innerHTML =
+                "<p>Your student profile could not be verified. Please contact your administrator.</p>";
+            return;
+        }
+
+        // Load assignments for this student's year
+        const { data: assignments, error: assignmentError } =
+            await supabase
+                .from("assignments")
+                .select("*")
+                .eq("year_level", profile.assigned_year)
+                .order("created_at", { ascending: false });
+
+        if (assignmentError) throw assignmentError;
+
+        // Load this student's submissions
+        const { data: submissions, error: submissionError } =
+            await supabase
+                .from("submissions")
+                .select("assignment_id, status, submitted_at")
+                .eq("student_id", student.id);
+
+        if (submissionError) throw submissionError;
+
+        const submissionMap = new Map(
+            (submissions || []).map(item => [
+                item.assignment_id,
+                item
+            ])
+        );
+
+        allHomework = (assignments || []).map(assignment => {
+            const submission = submissionMap.get(assignment.id);
+            const submitted = Boolean(submission);
+
+            const deadline = assignment.due_at
+                ? new Date(assignment.due_at)
+                : null;
+
+            const isOverdue =
+                !submitted && deadline && deadline < new Date();
+
+            return {
+                ...assignment,
+                submission,
+                status: submitted
+                    ? "completed"
+                    : isOverdue
+                        ? "overdue"
+                        : "pending"
+            };
+        });
+
+        updateSummary();
+        renderHomework();
+
+    } catch (error) {
+        console.error("Homework loading error:", error);
+        homeworkList.innerHTML =
+            "<p>Could not load homework. Please refresh the page or contact your administrator.</p>";
+    }
+}
+
+function updateSummary() {
+    const total = allHomework.length;
+    const pending = allHomework.filter(h => h.status === "pending").length;
+    const completed = allHomework.filter(h => h.status === "completed").length;
+
+    summaryCards[0].textContent = total;
+    summaryCards[1].textContent = pending;
+    summaryCards[2].textContent = completed;
+}
+
+function formatDate(dateValue) {
+    if (!dateValue) return "Not specified";
+
+    return new Date(dateValue).toLocaleDateString("en-GB", {
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+    });
+}
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[char]);
+}
+
+function renderHomework() {
+    const filtered = allHomework.filter(homework =>
+        currentFilter === "all" ||
+        homework.status === currentFilter
+    );
+
+    homeworkList.innerHTML = "";
+
+    if (filtered.length === 0) {
+        emptyMessage.style.display = "block";
+        return;
+    }
+
+    emptyMessage.style.display = "none";
+
+    filtered.forEach(homework => {
+        const statusLabel = {
+            pending: "Pending",
+            completed: "Completed",
+            overdue: "Overdue"
+        }[homework.status];
+
+        const statusClass = homework.status === "completed"
+            ? "done"
+            : homework.status;
+
+        const teacherName = homework.teacher_name
+            ? escapeHTML(homework.teacher_name)
+            : "Your Mathematics Teacher";
+
+        const card = document.createElement("div");
+        card.className = "homework-card";
+        card.dataset.status = homework.status;
+
+        card.innerHTML = `
+            <div class="card-top">
+                <div>
+                    <h2>📝 ${escapeHTML(homework.title)}</h2>
+                    <p>Mathematics · Year ${escapeHTML(homework.year_level)}</p>
+                </div>
+                <span class="tag ${statusClass}">${statusLabel}</span>
+            </div>
+
+            <div class="details">
+                <p><strong>Teacher:</strong> ${teacherName}</p>
+                <p><strong>Posted:</strong> ${formatDate(homework.created_at)}</p>
+                <p><strong>Deadline:</strong> ${formatDate(homework.due_at)}</p>
+                <p><strong>Instructions:</strong> ${escapeHTML(homework.instructions || "Follow your teacher's instructions.")}</p>
+
+                <a href="student-submit.html?id=${encodeURIComponent(homework.id)}"
+                   class="view-btn">
+                   ${homework.status === "completed"
+                       ? "View Homework →"
+                       : "View & Submit Homework →"}
+                </a>
+            </div>
+        `;
+
+        homeworkList.appendChild(card);
+    });
+}
+
+// Filter buttons
+document.querySelectorAll(".filter-btn").forEach(button => {
+    button.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(btn =>
+            btn.classList.remove("active")
+        );
+
+        button.classList.add("active");
+        currentFilter = button.textContent.trim() === "Pending"
+            ? "pending"
+            : button.textContent.trim() === "Completed"
+                ? "completed"
+                : button.textContent.trim() === "Overdue"
+                    ? "overdue"
+                    : "all";
+
+        renderHomework();
+    });
+});
+
+loadHomework();
+</script>
+
+</body>
+</html>
+

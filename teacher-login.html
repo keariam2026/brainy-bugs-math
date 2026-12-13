@@ -1,0 +1,414 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teacher Login | Brainy Bugs Math</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: #f8f7f1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    color: #34483d;
+}
+
+header {
+    padding: 22px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    font-weight: 700;
+    color: #456b55;
+    text-decoration: none;
+}
+
+.home-link {
+    text-decoration: none;
+    color: #55745e;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+main {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 35px 20px 60px;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 440px;
+    background: white;
+    padding: 42px 38px;
+    border-radius: 24px;
+    box-shadow: 0 12px 40px rgba(55, 77, 60, 0.08);
+}
+
+.icon {
+    width: 65px;
+    height: 65px;
+    border-radius: 20px;
+    background: #e8f1e8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    margin-bottom: 22px;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    margin-bottom: 10px;
+    color: #34483d;
+}
+
+.subtitle {
+    color: #849087;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 9px;
+    color: #506456;
+}
+
+.input-group {
+    margin-bottom: 21px;
+}
+
+input {
+    width: 100%;
+    padding: 14px 15px;
+    border: 1px solid #e1e8df;
+    border-radius: 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    outline: none;
+    background: #fcfdfb;
+    color: #34483d;
+}
+
+input:focus {
+    border-color: #85a98b;
+    box-shadow: 0 0 0 3px rgba(133, 169, 139, 0.13);
+}
+
+.password-wrapper {
+    position: relative;
+}
+
+.password-wrapper input {
+    padding-right: 65px;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: none;
+    color: #718477;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.login-button {
+    width: 100%;
+    padding: 15px;
+    background: #557c60;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: 0.2s;
+}
+
+.login-button:hover {
+    background: #42664c;
+    transform: translateY(-1px);
+}
+
+.login-button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.message {
+    display: none;
+    margin-top: 18px;
+    padding: 13px;
+    border-radius: 10px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.message.error {
+    display: block;
+    background: #fff4e5;
+    color: #91642e;
+}
+
+.message.success {
+    display: block;
+    background: #e8f1e8;
+    color: #42664c;
+}
+
+.help {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 13px;
+    color: #89938b;
+    line-height: 1.8;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #9aa39b;
+    font-size: 12px;
+}
+
+@media (max-width: 480px) {
+    .login-card {
+        padding: 32px 23px;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+
+    header {
+        padding: 20px 5%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="index.html" class="logo">Brainy Bugs Math</a>
+    <a href="index.html" class="home-link">← Back to Home</a>
+</header>
+
+<main>
+    <div class="login-card">
+
+        <div class="icon">👩‍🏫</div>
+
+        <h1>Welcome, Teacher!</h1>
+
+        <p class="subtitle">
+            Sign in to access your teacher dashboard,
+            post homework, and manage student assignments.
+        </p>
+
+        <form id="teacherLoginForm">
+
+            <div class="input-group">
+                <label for="email">Email Address</label>
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Enter your email address"
+                    autocomplete="username"
+                    required
+                >
+            </div>
+
+            <div class="input-group">
+                <label for="password">Password</label>
+
+                <div class="password-wrapper">
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        class="toggle-password"
+                        id="togglePassword"
+                    >
+                        SHOW
+                    </button>
+                </div>
+            </div>
+
+            <button type="submit" class="login-button" id="loginButton">
+                Sign In →
+            </button>
+
+            <div class="message" id="message" role="status" aria-live="polite"></div>
+
+        </form>
+
+        <div class="help">
+            Having trouble signing in?<br>
+            Please contact your Brainy Bugs administrator.
+        </div>
+
+    </div>
+</main>
+
+<footer>
+    © 2026 Brainy Bugs Math · Learning made fun ✨
+</footer>
+
+<script type="module">
+
+import { supabase } from "./supabase.js";
+
+const form = document.getElementById("teacherLoginForm");
+const emailInput = document.getElementById("email");
+const passwordInput = document.getElementById("password");
+const message = document.getElementById("message");
+const loginButton = document.getElementById("loginButton");
+const togglePassword = document.getElementById("togglePassword");
+
+// Show or hide password
+togglePassword.addEventListener("click", () => {
+    if (passwordInput.type === "password") {
+        passwordInput.type = "text";
+        togglePassword.textContent = "HIDE";
+    } else {
+        passwordInput.type = "password";
+        togglePassword.textContent = "SHOW";
+    }
+});
+
+// Display messages
+function showMessage(text, type) {
+    message.textContent = text;
+    message.className = "message " + type;
+}
+
+// Teacher login
+form.addEventListener("submit", async (event) => {
+
+    event.preventDefault();
+
+    const email = emailInput.value.trim();
+    const password = passwordInput.value;
+
+    loginButton.disabled = true;
+    loginButton.textContent = "Signing in...";
+
+    message.className = "message";
+    message.textContent = "";
+
+    try {
+
+        // Authenticate teacher
+        const { data, error } = await supabase.auth.signInWithPassword({
+            email: email,
+            password: password
+        });
+
+        if (error) {
+            throw error;
+        }
+
+        const user = data.user;
+
+        if (!user) {
+            throw new Error("Unable to identify your account.");
+        }
+
+        // Get teacher profile
+        const { data: profile, error: profileError } = await supabase
+            .from("profiles")
+            .select("id, full_name, role, approved, assigned_year")
+            .eq("id", user.id)
+            .single();
+
+        if (profileError || !profile) {
+
+            await supabase.auth.signOut();
+
+            throw new Error("Your teacher profile could not be found. Contact the administrator.");
+
+        }
+
+        // Check teacher role
+        if (profile.role !== "teacher") {
+
+            await supabase.auth.signOut();
+
+            throw new Error("This account is not registered as a teacher.");
+
+        }
+
+        // Check approval
+        if (profile.approved !== true) {
+
+            await supabase.auth.signOut();
+
+            throw new Error("Your teacher account is awaiting administrator approval.");
+
+        }
+
+        // Successful login
+        showMessage("Login successful! Redirecting...", "success");
+
+        loginButton.textContent = "Welcome!";
+
+        window.location.href = "teacher-dashboard.html";
+
+    } catch (error) {
+
+        console.error("Teacher login error:", error);
+
+        showMessage(
+            error.message || "Something went wrong. Please try again.",
+            "error"
+        );
+
+        loginButton.disabled = false;
+        loginButton.textContent = "Sign In →";
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,42 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Request Password Reset</title>
+</head>
+<body>
+  <h2>Admin Password Recovery</h2>
+  <p>Enter your administrator email to receive a new recovery link.</p>
+
+  <form id="recoveryForm">
+    <input id="email" type="email" placeholder="Admin email" required>
+    <button type="submit">Send recovery email</button>
+  </form>
+
+  <p id="message"></p>
+
+  <script type="module">
+    import { supabase } from "./supabase.js";
+
+    const form = document.getElementById("recoveryForm");
+    const message = document.getElementById("message");
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      message.textContent = "Sending...";
+
+      const email = document.getElementById("email").value.trim();
+
+      const { error } = await supabase.auth.resetPasswordForEmail(email, {
+        redirectTo: window.location.origin + "/reset-password.html"
+      });
+
+      message.textContent = error
+        ? "Error: " + error.message
+        : "Recovery email requested. Check your inbox.";
+    });
+  </script>
+</body>
+</html>

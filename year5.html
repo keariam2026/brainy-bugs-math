@@ -1,0 +1,1092 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Year 5 | Brainy Bugs Math</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --ink: #493d50;
+  --muted: #827689;
+  --pink: #f5dce5;
+  --lavender: #e9e0f5;
+  --yellow: #f8edc9;
+  --blue: #dceaf3;
+  --green: #e1eee4;
+  --paper: #fffaf5;
+  --white: #ffffff;
+  --accent: #a77b9a;
+  --border: #eee4e8;
+  --shadow: 0 12px 35px rgba(91, 66, 91, .08);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.75;
+}
+
+button { font: inherit; }
+
+.topbar {
+  background: rgba(255,250,245,.94);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  backdrop-filter: blur(12px);
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 23px;
+  font-weight: 700;
+  color: #765b79;
+  text-decoration: none;
+}
+
+.logo span { color: #c28ba5; }
+
+.top-links {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.top-links a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.top-links a:hover { color: var(--accent); }
+
+.hero {
+  padding: 75px 8% 65px;
+  text-align: center;
+  background:
+    radial-gradient(circle at 12% 25%, #f7e5ec 0, transparent 24%),
+    radial-gradient(circle at 88% 20%, #e8e0f3 0, transparent 25%),
+    linear-gradient(135deg, #fff8f2, #f9f0f3);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "✿";
+  position: absolute;
+  left: 7%;
+  top: 25px;
+  font-size: 55px;
+  color: #d9b5c7;
+  opacity: .55;
+}
+
+.hero::after {
+  content: "✧";
+  position: absolute;
+  right: 9%;
+  bottom: 20px;
+  font-size: 65px;
+  color: #c5addb;
+  opacity: .7;
+}
+
+.eyebrow {
+  color: #a77b9a;
+  letter-spacing: 3px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(38px, 6vw, 65px);
+  line-height: 1.15;
+  margin: 15px 0;
+  color: #59445e;
+}
+
+.hero h1 em {
+  color: #b57e9a;
+  font-style: italic;
+}
+
+.hero p {
+  max-width: 650px;
+  margin: 0 auto;
+  color: #7d7181;
+  font-size: 15px;
+}
+
+.hero-tag {
+  display: inline-block;
+  margin-top: 24px;
+  padding: 9px 18px;
+  border: 1px solid #ead5e0;
+  border-radius: 30px;
+  background: rgba(255,255,255,.65);
+  color: #8c6984;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.page-layout {
+  width: min(1200px, 90%);
+  margin: 45px auto;
+  display: grid;
+  grid-template-columns: 255px 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.sidebar {
+  position: sticky;
+  top: 90px;
+  background: white;
+  padding: 23px 18px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  max-height: calc(100vh - 115px);
+  overflow-y: auto;
+}
+
+.sidebar h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 19px;
+  margin-bottom: 15px;
+}
+
+.sidebar-label {
+  color: #b08ba5;
+  text-transform: uppercase;
+  letter-spacing: 1.6px;
+  font-size: 10px;
+  font-weight: 700;
+  margin: 18px 0 7px;
+}
+
+.nav-topic {
+  width: 100%;
+  display: block;
+  text-align: left;
+  border: 0;
+  background: transparent;
+  padding: 9px 10px;
+  border-radius: 10px;
+  color: #776c7d;
+  font-size: 12px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.nav-topic:hover,
+.nav-topic.active {
+  background: #f7eaf0;
+  color: #865f7d;
+  font-weight: 700;
+}
+
+.main-content { min-width: 0; }
+
+.intro-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 23px;
+  padding: 27px;
+  margin-bottom: 25px;
+  box-shadow: var(--shadow);
+}
+
+.intro-card h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 26px;
+  margin-bottom: 8px;
+}
+
+.intro-card p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.strand-heading {
+  padding: 20px 23px;
+  border-radius: 18px;
+  margin: 32px 0 17px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.strand-heading h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px;
+}
+
+.strand-heading p {
+  font-size: 12px;
+  color: #776b7d;
+}
+
+.number-heading { background: var(--pink); }
+.geometry-heading { background: var(--blue); }
+.statistics-heading { background: var(--yellow); }
+.thinking-heading { background: var(--green); }
+
+.topic-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 19px;
+  margin-bottom: 15px;
+  overflow: hidden;
+  box-shadow: 0 5px 18px rgba(80,60,80,.04);
+  scroll-margin-top: 95px;
+}
+
+.topic-top {
+  padding: 19px 21px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  cursor: pointer;
+}
+
+.topic-title {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.topic-icon {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: #f7eaf0;
+  font-size: 21px;
+  flex-shrink: 0;
+}
+
+.topic-title h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 19px;
+}
+
+.topic-title small {
+  display: block;
+  color: #a18d9e;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-top: 2px;
+}
+
+.toggle {
+  color: #a77b9a;
+  font-size: 23px;
+  transition: .2s;
+}
+
+.topic-card.open .toggle { transform: rotate(45deg); }
+
+.topic-body {
+  display: none;
+  border-top: 1px solid #f1e8ec;
+  padding: 23px;
+}
+
+.topic-card.open .topic-body { display: block; }
+
+.topic-body h4 {
+  color: #956f8b;
+  font-size: 14px;
+  margin: 20px 0 8px;
+}
+
+.topic-body h4:first-child { margin-top: 0; }
+
+.topic-body p,
+.topic-body li {
+  font-size: 13px;
+  color: #716779;
+}
+
+.topic-body ul,
+.topic-body ol {
+  padding-left: 21px;
+  margin: 8px 0;
+}
+
+.example {
+  background: #f8f1f6;
+  border-left: 4px solid #c69ab5;
+  padding: 15px 17px;
+  border-radius: 0 13px 13px 0;
+  margin: 13px 0;
+  font-size: 13px;
+  color: #645568;
+}
+
+.example strong { color: #805b78; }
+
+.teacher-tip {
+  background: #fff7df;
+  border-radius: 13px;
+  padding: 14px 16px;
+  margin: 15px 0;
+  color: #796b50;
+  font-size: 12px;
+}
+
+.activity {
+  background: #edf5ef;
+  border-radius: 13px;
+  padding: 14px 16px;
+  margin: 14px 0;
+  color: #5d7764;
+  font-size: 12px;
+}
+
+.question-list {
+  background: #fcf8fb;
+  padding: 17px 20px;
+  border-radius: 14px;
+  margin-top: 10px;
+}
+
+.question-list li { margin: 9px 0; }
+
+.answer-toggle {
+  border: 1px solid #d9bfd0;
+  background: white;
+  color: #946c87;
+  border-radius: 30px;
+  padding: 9px 16px;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 700;
+  margin-top: 13px;
+}
+
+.answers {
+  display: none;
+  background: #f0f6ef;
+  border-radius: 13px;
+  padding: 15px 18px;
+  margin-top: 12px;
+}
+
+.answers.show { display: block; }
+
+.answers p {
+  color: #5d7664;
+  margin: 6px 0;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 18px 0;
+}
+
+.action-btn {
+  border: 0;
+  border-radius: 30px;
+  padding: 11px 18px;
+  background: #eadce9;
+  color: #765b79;
+  font-weight: 700;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.action-btn:hover { background: #dfcadd; }
+
+.progress-box {
+  padding: 17px;
+  border-radius: 15px;
+  background: #f8f0f4;
+  margin-top: 15px;
+}
+
+.progress-track {
+  height: 8px;
+  background: #eadce5;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-top: 9px;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: #b88ba8;
+  transition: .3s;
+}
+
+.check-row {
+  display: flex;
+  gap: 9px;
+  align-items: flex-start;
+  margin: 9px 0;
+  color: #776c7d;
+  font-size: 12px;
+}
+
+.check-row input { accent-color: #ad83a0; margin-top: 5px; }
+
+.footer {
+  text-align: center;
+  padding: 45px 15px;
+  margin-top: 60px;
+  background: #f4e9ef;
+  color: #806c80;
+  font-size: 12px;
+}
+
+.footer strong {
+  font-family: 'Playfair Display', serif;
+  font-size: 21px;
+  display: block;
+  margin-bottom: 5px;
+}
+
+@media(max-width: 850px) {
+  .page-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    position: static;
+    max-height: none;
+  }
+
+  .topbar { padding: 13px 5%; }
+  .hero { padding: 60px 6%; }
+}
+
+@media(max-width: 520px) {
+  .top-links { gap: 10px; }
+  .top-links a { font-size: 11px; }
+  .topic-title h3 { font-size: 16px; }
+  .topic-body { padding: 17px; }
+  .strand-heading { align-items: flex-start; flex-direction: column; }
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+  <a class="logo" href="index.html">Brainy Bugs<span>.</span></a>
+  <nav class="top-links">
+    <a href="index.html">HOME</a>
+    <a href="index.html#about">ABOUT</a>
+    <a href="index.html#contact">CONTACT</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="eyebrow">Brainy Bugs Math · Cambridge Primary</div>
+  <h1>Year 5 <em>Mathematics</em></h1>
+  <p>
+    A little curiosity, a little creativity, and lots of mathematical thinking.
+    Explore your Cambridge Stage 5 learning journey.
+  </p>
+  <div class="hero-tag">✿ Cambridge Primary Mathematics · Stage 5 · 0096</div>
+</section>
+
+<div class="page-layout">
+
+<aside class="sidebar">
+  <h3>♡ Learning menu</h3>
+  <p class="sidebar-label">Number</p>
+  <div id="numberNav"></div>
+
+  <p class="sidebar-label">Geometry and Measure</p>
+  <div id="geometryNav"></div>
+
+  <p class="sidebar-label">Statistics and Probability</p>
+  <div id="statisticsNav"></div>
+
+  <p class="sidebar-label">Mathematical thinking</p>
+  <div id="thinkingNav"></div>
+</aside>
+
+<main class="main-content">
+
+<section class="intro-card">
+  <h2>Welcome to Year 5! 🌷</h2>
+  <p>
+    These learning notes are organised around the three Cambridge Primary
+    Mathematics strands. Each lesson contains learning intentions,
+    explanations, examples, classroom activities and practice questions.
+    Teachers can use the notes to introduce concepts, guide discussion
+    and support independent learning.
+  </p>
+
+  <div class="toolbar">
+    <button class="action-btn" onclick="window.print()">♡ Print notes</button>
+    <button class="action-btn" onclick="openAll()">Open all lessons</button>
+    <button class="action-btn" onclick="closeAll()">Close all lessons</button>
+  </div>
+
+  <div class="progress-box">
+    <strong style="font-size:13px">Your learning progress</strong>
+    <p style="font-size:11px;color:#88788a">Tick a lesson when you have studied it.</p>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <p id="progressText" style="font-size:11px;margin-top:7px">0 lessons completed</p>
+  </div>
+</section>
+
+<div class="strand-heading number-heading">
+  <div>
+    <h2>01 · Number</h2>
+    <p>Understanding numbers, calculations and relationships.</p>
+  </div>
+  <span>♡</span>
+</div>
+<div id="numberLessons"></div>
+
+<div class="strand-heading geometry-heading">
+  <div>
+    <h2>02 · Geometry and Measure</h2>
+    <p>Exploring shapes, space, time and measurement.</p>
+  </div>
+  <span>✧</span>
+</div>
+<div id="geometryLessons"></div>
+
+<div class="strand-heading statistics-heading">
+  <div>
+    <h2>03 · Statistics and Probability</h2>
+    <p>Collecting, representing and interpreting information.</p>
+  </div>
+  <span>☼</span>
+</div>
+<div id="statisticsLessons"></div>
+
+<div class="strand-heading thinking-heading">
+  <div>
+    <h2>04 · Thinking and Working Mathematically</h2>
+    <p>Explaining, investigating, reasoning and solving problems.</p>
+  </div>
+  <span>✿</span>
+</div>
+<div id="thinkingLessons"></div>
+
+</main>
+</div>
+
+<footer class="footer">
+  <strong>Brainy Bugs Math ✿</strong>
+  Learn something new. Think a little deeper. Keep growing.
+  <p style="margin-top:9px">Cambridge Primary Mathematics · Stage 5 learning resource</p>
+</footer>
+
+<script>
+const lessons = [
+
+{
+ strand:"number", icon:"🔢", title:"Counting and Number Sequences",
+ objective:"Count forwards and backwards in constant steps, including sequences that extend beyond zero. Recognise, describe and continue number patterns.",
+ explanation:[
+  ["What is a number sequence?","A number sequence is a list of numbers arranged according to a rule. The rule tells us how to move from one number to the next."],
+  ["Counting in equal steps","We can count forwards or backwards by adding or subtracting the same amount each time. The amount added or subtracted is called the step size."],
+  ["Sequences beyond zero","A sequence can continue below zero. These numbers are called negative numbers."],
+  ["Finding the rule","To discover a sequence rule, compare two neighbouring terms. Find the difference and check whether the same difference continues throughout the sequence."]
+ ],
+ examples:["4, 8, 12, 16, 20: add 4 each time.","35, 30, 25, 20, 15: subtract 5 each time.","-6, -3, 0, 3, 6: add 3 each time."],
+ activity:"Ask learners to create a sequence using a secret rule. Their partner must identify the rule and continue the pattern.",
+ questions:["Continue: 12, 18, 24, 30, __, __.","Continue backwards: 100, 90, 80, __, __.","Complete: -8, -4, 0, __, __.","Describe the rule: 7, 14, 21, 28, 35."],
+ answers:["36, 42","70, 60","4, 8","Add 7 each time."]
+},
+
+{
+ strand:"number", icon:"💷", title:"Money and Financial Mathematics",
+ objective:"Use money in practical situations, calculate totals and change, and solve problems involving prices and amounts.",
+ explanation:[
+  ["Understanding money","Money is used to pay for goods and services. Prices can be written using pounds and pence or the currency used in the local community."],
+  ["Adding amounts","Line up decimal points when adding money. Add the smaller units carefully and exchange when necessary."],
+  ["Finding change","Change is the amount returned after paying more than the price. Subtract the cost from the amount paid."],
+  ["Comparing prices","Compare prices to decide which item costs more or less. You can also calculate the difference between two prices."]
+ ],
+ examples:["£2.35 + £1.40 = £3.75.","£10.00 - £6.75 = £3.25 change.","Three notebooks costing £1.20 each cost 3 × £1.20 = £3.60."],
+ activity:"Create a classroom shop. Give each learner a budget and let them calculate the cost of a shopping list and the change they should receive.",
+ questions:["Add £3.45 and £2.30.","A toy costs £6.75. How much change is received from £10?","Four pencils cost £0.50 each. Find the total.","A book costs £4.80 and a ruler costs £1.25. Find the combined cost."],
+ answers:["£5.75","£3.25","£2.00","£6.05"]
+},
+
+{
+ strand:"number", icon:"🌿", title:"Integers and Negative Numbers",
+ objective:"Understand positive and negative numbers, compare them on a number line and calculate changes in temperature.",
+ explanation:[
+  ["What are integers?","Integers are whole numbers that include positive numbers, negative numbers and zero. Examples include -5, -2, 0, 3 and 8."],
+  ["The number line","Numbers increase as we move to the right and decrease as we move to the left. Negative numbers are located to the left of zero."],
+  ["Comparing integers","A number farther to the right on the number line is greater. Therefore, -2 is greater than -5."],
+  ["Temperature changes","Temperature can rise or fall. A rise means the temperature increases; a fall means it decreases."]
+ ],
+ examples:["-3 is greater than -7 because -3 is farther right.","A temperature rises from -4°C to 2°C. The increase is 6°C.","A temperature falls from 5°C to -2°C. The fall is 7°C."],
+ activity:"Draw a large number line on the classroom floor. Ask learners to stand on different integers and move according to temperature changes.",
+ questions:["Which is greater: -3 or -8?","Arrange -4, 2, 0, -1 in ascending order.","Temperature changes from -5°C to 4°C. Find the rise.","Temperature changes from 7°C to 1°C. Find the fall."],
+ answers:["-3","-4, -1, 0, 2","9°C","6°C"]
+},
+
+{
+ strand:"number", icon:"🏡", title:"Place Value and Ordering",
+ objective:"Understand the value of digits in five- and six-digit numbers, partition numbers up to one million and compare and order numbers.",
+ explanation:[
+  ["Understanding place value","The value of a digit depends on its position. In 462,315, the 4 represents 400,000, the 6 represents 60,000 and the 2 represents 2,000."],
+  ["Partitioning numbers","Partitioning means splitting a number into the values of its digits."],
+  ["Comparing numbers","Compare digits from left to right. The first position where two numbers differ tells us which number is greater."],
+  ["Ordering numbers","Ascending order means smallest to largest. Descending order means largest to smallest."]
+ ],
+ examples:["462,315 = 400,000 + 60,000 + 2,000 + 300 + 10 + 5.","583,200 > 578,900 because 83 thousand is greater than 78 thousand.","Ascending: 125,000; 240,000; 305,000."],
+ activity:"Give learners number cards. Ask them to form the largest and smallest possible six-digit numbers and explain their choices.",
+ questions:["What is the value of 7 in 374,205?","Partition 526,418.","Which is greater: 608,450 or 608,540?","Arrange 450,000; 405,000; 540,000 in ascending order."],
+ answers:["70,000","500,000 + 20,000 + 6,000 + 400 + 10 + 8","608,540","405,000; 450,000; 540,000"]
+},
+
+{
+ strand:"number", icon:"✨", title:"Rounding and Estimation",
+ objective:"Round four-digit numbers to the nearest 10, 100 or 1000, and round decimal numbers to the nearest whole number.",
+ explanation:[
+  ["Why do we round?","Rounding gives an approximate value that is easier to understand or calculate with."],
+  ["Rounding to the nearest 10","Look at the units digit. If it is 5 or more, round up. If it is 4 or less, round down."],
+  ["Rounding to the nearest 100","Look at the tens digit to decide whether to round up or down."],
+  ["Rounding to the nearest 1000","Look at the hundreds digit. A hundreds digit of 5 or more means round up."],
+  ["Rounding decimals","To round a decimal to the nearest whole number, look at the tenths digit."]
+ ],
+ examples:["3,476 to nearest 10 = 3,480.","3,476 to nearest 100 = 3,500.","3,476 to nearest 1000 = 3,000.","8.7 to nearest whole number = 9."],
+ activity:"Display several prices and distances. Ask learners to estimate each amount before calculating the exact answer.",
+ questions:["Round 6,284 to the nearest 10.","Round 6,284 to the nearest 100.","Round 6,284 to the nearest 1000.","Round 12.6 to the nearest whole number."],
+ answers:["6,280","6,300","6,000","13"]
+},
+
+{
+ strand:"number", icon:"🍰", title:"Fractions",
+ objective:"Recognise equivalent fractions, compare fractions and estimate, add and subtract fractions with the same denominator and denominators that are multiples of each other.",
+ explanation:[
+  ["What is a fraction?","A fraction represents equal parts of a whole. The numerator tells us how many parts are selected, while the denominator tells us how many equal parts make the whole."],
+  ["Equivalent fractions","Equivalent fractions have the same value even though their numerators and denominators may be different. Multiply or divide both parts by the same non-zero number."],
+  ["Comparing fractions","When fractions have the same denominator, compare their numerators. When denominators are different, use equivalent fractions or visual models."],
+  ["Adding fractions","When denominators are the same, add the numerators and keep the denominator unchanged."],
+  ["Subtracting fractions","When denominators are the same, subtract the numerators and keep the denominator unchanged."],
+  ["Related denominators","Some denominators are multiples of one another. Convert to equivalent fractions with a common denominator before calculating."]
+ ],
+ examples:["1/2 = 2/4 = 3/6.","2/7 + 3/7 = 5/7.","6/8 - 2/8 = 4/8 = 1/2.","1/2 + 1/4 = 2/4 + 1/4 = 3/4."],
+ activity:"Use paper strips or folded shapes to demonstrate halves, quarters, eighths and equivalent fractions.",
+ questions:["Write an equivalent fraction for 2/3 with denominator 12.","Calculate 3/8 + 2/8.","Calculate 7/10 - 4/10.","Calculate 1/2 + 1/4.","Which is greater: 3/5 or 2/5?"],
+ answers:["8/12","5/8","3/10","3/4","3/5"]
+},
+
+{
+ strand:"number", icon:"🧁", title:"Decimals and Decimal Place Value",
+ objective:"Understand decimal notation for tenths and hundredths, multiply and divide numbers by 10 or 100, and compare and order decimal numbers.",
+ explanation:[
+  ["Understanding decimals","A decimal point separates whole numbers from fractional parts. The first digit after the decimal point represents tenths. The second represents hundredths."],
+  ["Tenths","One tenth is written as 0.1. Ten tenths make one whole."],
+  ["Hundredths","One hundredth is written as 0.01. One hundred hundredths make one whole."],
+  ["Multiplying by 10 and 100","Multiplying by 10 makes a number ten times larger. Multiplying by 100 makes it one hundred times larger."],
+  ["Dividing by 10 and 100","Dividing by 10 makes a number ten times smaller. Dividing by 100 makes it one hundred times smaller."],
+  ["Ordering decimals","Compare whole-number parts first. If they are equal, compare tenths and then hundredths. Add zeros at the end when helpful."]
+ ],
+ examples:["0.7 = seven tenths.","0.35 = thirty-five hundredths.","4.6 × 10 = 46.","4.6 ÷ 10 = 0.46.","0.8 = 0.80, so 0.8 and 0.80 are equal."],
+ activity:"Use a place-value chart to move decimal digits when multiplying or dividing by 10 and 100.",
+ questions:["What is the value of 6 in 3.64?","Calculate 5.28 × 10.","Calculate 72.5 ÷ 100.","Arrange 0.45, 0.5 and 0.39 in ascending order.","Write 0.6 as hundredths."],
+ answers:["0.6 or six tenths","52.8","0.725","0.39, 0.45, 0.5","0.60 or 60/100"]
+},
+
+{
+ strand:"number", icon:"🌸", title:"Factors, Multiples and Number Properties",
+ objective:"Recognise odd and even numbers and identify multiples of 5, 10, 25, 50 and 100 within the Stage 5 number range.",
+ explanation:[
+  ["Factors","A factor divides a number exactly, leaving no remainder. For example, 3 is a factor of 12 because 12 ÷ 3 = 4."],
+  ["Multiples","Multiples are the results of multiplying a number by whole numbers. The multiples of 4 are 4, 8, 12, 16 and so on."],
+  ["Odd and even numbers","Even numbers are divisible by 2. Odd numbers are not divisible by 2."],
+  ["Recognising multiples","Multiples of 10 end in zero. Multiples of 5 end in 0 or 5. Multiples of 100 end in two zeros."],
+  ["Using number properties","Number properties help us identify patterns, test divisibility and solve calculations efficiently."]
+ ],
+ examples:["Factors of 12: 1, 2, 3, 4, 6 and 12.","Multiples of 6: 6, 12, 18, 24, 30.","125 is a multiple of 25 because 25 × 5 = 125."],
+ activity:"Give learners number cards and ask them to sort the numbers into groups: odd, even, multiples of 5, multiples of 10 and multiples of 25.",
+ questions:["List all factors of 10.","Write the first five positive multiples of 7.","Is 348 odd or even?","Is 275 a multiple of 25?","Give three multiples of 50."],
+ answers:["1, 2, 5, 10","7, 14, 21, 28, 35","Even","Yes","50, 100, 150 (many answers possible)"]
+},
+
+{
+ strand:"number", icon:"🧮", title:"Multiplication and Division Strategies",
+ objective:"Use efficient written and mental strategies to multiply and divide, and explain how place value affects calculations.",
+ explanation:[
+  ["Multiplication","Multiplication is repeated addition or finding the total number in equal groups. It can be represented using arrays, number lines and written methods."],
+  ["Division","Division shares a quantity equally or finds how many groups of a given size can be made."],
+  ["Using place value","Break numbers into parts to make calculations easier. For example, 24 × 6 can be calculated as (20 × 6) + (4 × 6)."],
+  ["Checking answers","Use the inverse operation to check a calculation. Multiplication and division are inverse operations."]
+ ],
+ examples:["24 × 6 = 120 + 24 = 144.","156 ÷ 3 = 52 because 52 × 3 = 156.","If 8 boxes hold 12 books each, there are 8 × 12 = 96 books."],
+ activity:"Ask learners to solve the same multiplication problem using two methods and explain which method they find more efficient.",
+ questions:["Calculate 36 × 4.","Calculate 125 × 6.","Calculate 144 ÷ 12.","A school buys 9 packs of 24 pencils. How many pencils are bought?"],
+ answers:["144","750","12","216 pencils"]
+},
+
+{
+ strand:"geometry", icon:"📐", title:"Angles and Geometrical Reasoning",
+ objective:"Recognise, compare and describe angles, use angle facts and classify angles by their size.",
+ explanation:[
+  ["What is an angle?","An angle is formed when two straight lines or rays meet at a point called a vertex."],
+  ["Types of angles","An acute angle is smaller than 90°. A right angle is exactly 90°. An obtuse angle is greater than 90° but smaller than 180°. A straight angle is 180°."],
+  ["Measuring angles","A protractor is used to measure angles in degrees. Place the centre of the protractor on the vertex and align its baseline with one arm."],
+  ["Comparing angles","An angle's size depends on how far its arms turn, not on the length of the arms."]
+ ],
+ examples:["45° is acute.","90° is a right angle.","120° is obtuse.","180° is a straight angle."],
+ activity:"Ask learners to find examples of acute, right and obtuse angles in the classroom. They can draw and label each one.",
+ questions:["Classify an angle of 35°.","Classify an angle of 90°.","Classify an angle of 145°.","How many degrees are in a straight angle?"],
+ answers:["Acute","Right angle","Obtuse","180°"]
+},
+
+{
+ strand:"geometry", icon:"🔷", title:"2D Shapes and Their Properties",
+ objective:"Identify, describe, compare and classify two-dimensional shapes using their properties.",
+ explanation:[
+  ["What are 2D shapes?","Two-dimensional shapes are flat shapes. They have length and width but no depth."],
+  ["Triangles","A triangle has three sides and three angles. Triangles can be classified by their sides or angles."],
+  ["Quadrilaterals","A quadrilateral is a four-sided polygon. Examples include squares, rectangles, parallelograms, rhombuses and trapeziums."],
+  ["Polygons","A polygon is a closed 2D shape made from straight line segments."],
+  ["Describing shapes","We can describe shapes by the number of sides, equal sides, parallel sides, vertices and angles."]
+ ],
+ examples:["A square has four equal sides and four right angles.","A rectangle has four right angles and opposite sides equal.","A regular pentagon has five equal sides and five equal angles."],
+ activity:"Give learners shape cards. Ask them to sort shapes by number of sides, parallel sides and right angles.",
+ questions:["How many sides does a hexagon have?","Name a quadrilateral with four equal sides and four right angles.","How many vertices does an octagon have?","What is a polygon?"],
+ answers:["6","Square","8","A closed 2D shape made from straight sides."]
+},
+
+{
+ strand:"geometry", icon:"🧊", title:"3D Shapes and Their Properties",
+ objective:"Recognise and describe three-dimensional shapes using faces, edges and vertices.",
+ explanation:[
+  ["What are 3D shapes?","Three-dimensional shapes have length, width and height. They occupy space."],
+  ["Faces","Faces are the flat or curved surfaces of a 3D object."],
+  ["Edges","Edges are where two faces meet."],
+  ["Vertices","A vertex is a corner where edges meet. The plural is vertices."],
+  ["Common solids","Examples include cubes, cuboids, spheres, cylinders, cones and pyramids."]
+ ],
+ examples:["A cube has 6 square faces, 12 edges and 8 vertices.","A cuboid has 6 rectangular faces, 12 edges and 8 vertices.","A sphere has one curved surface and no vertices."],
+ activity:"Bring safe everyday objects such as boxes, balls and cans. Ask learners to identify the 3D shape each object resembles.",
+ questions:["How many faces does a cube have?","How many vertices does a cuboid have?","Name a 3D shape with two circular flat faces and one curved surface.","Which shape has no vertices and one curved surface?"],
+ answers:["6","8","Cylinder","Sphere"]
+},
+
+{
+ strand:"geometry", icon:"📏", title:"Length, Mass and Capacity",
+ objective:"Choose appropriate units and measuring tools, estimate measurements and convert between related units.",
+ explanation:[
+  ["Length","Length measures how long or how far something is. Common metric units include millimetres, centimetres, metres and kilometres."],
+  ["Mass","Mass describes how much matter an object contains. Common units are grams and kilograms."],
+  ["Capacity","Capacity describes how much liquid a container can hold. Common units are millilitres and litres."],
+  ["Choosing units","Choose a unit that suits the size of the object. A classroom's length is more sensibly measured in metres than millimetres."],
+  ["Converting units","1 metre = 100 centimetres. 1 kilometre = 1000 metres. 1 kilogram = 1000 grams. 1 litre = 1000 millilitres."]
+ ],
+ examples:["3 m = 300 cm.","2.5 kg = 2500 g.","4 L = 4000 ml.","250 cm = 2 m 50 cm."],
+ activity:"Ask learners to estimate and then measure classroom objects. Compare their estimates with the actual measurements.",
+ questions:["Convert 5 m into centimetres.","Convert 3 kg into grams.","Convert 2.5 L into millilitres.","Convert 450 cm into metres and centimetres."],
+ answers:["500 cm","3000 g","2500 ml","4 m 50 cm"]
+},
+
+{
+ strand:"geometry", icon:"📦", title:"Perimeter and Area",
+ objective:"Understand perimeter and area, measure boundaries and calculate the perimeter and area of suitable rectangles.",
+ explanation:[
+  ["Perimeter","Perimeter is the total distance around the outside boundary of a 2D shape."],
+  ["Finding perimeter","Add the lengths of all the sides. For a rectangle, opposite sides are equal."],
+  ["Area","Area is the amount of surface covered by a 2D shape. It is measured in square units."],
+  ["Area of a rectangle","Multiply the length by the width to find the area of a rectangle."],
+  ["Perimeter and area are different","Perimeter measures distance around a shape. Area measures the surface inside it."]
+ ],
+ examples:["Rectangle length 8 cm and width 3 cm: perimeter = 8 + 3 + 8 + 3 = 22 cm.","Area = 8 × 3 = 24 cm²."],
+ activity:"Draw rectangles on squared paper. Ask learners to count the squares for area and add side lengths for perimeter.",
+ questions:["Find the perimeter of a rectangle with length 9 cm and width 4 cm.","Find its area.","A square has sides of 6 cm. Find its perimeter.","Find the area of a rectangle 7 cm by 5 cm."],
+ answers:["26 cm","36 cm²","24 cm","35 cm²"]
+},
+
+{
+ strand:"geometry", icon:"🕰️", title:"Time and Timetables",
+ objective:"Read and use time, calculate time intervals and interpret timetables and schedules.",
+ explanation:[
+  ["Reading time","Time can be shown using analogue clocks, digital clocks and written notation."],
+  ["24-hour time","The 24-hour clock uses numbers from 00:00 to 23:59. It avoids confusion between morning and afternoon."],
+  ["Time intervals","A time interval is the duration between a start time and an end time."],
+  ["Timetables","A timetable shows planned times for activities or journeys. Read the correct row and column carefully."],
+  ["Units of time","60 seconds = 1 minute. 60 minutes = 1 hour. 24 hours = 1 day."]
+ ],
+ examples:["14:30 is 2:30 pm.","From 09:15 to 10:00 is 45 minutes.","A journey starts at 11:20 and lasts 1 hour 30 minutes. It ends at 12:50."],
+ activity:"Create a class timetable and ask learners to calculate lesson lengths, break times and the time between activities.",
+ questions:["Write 4:25 pm in 24-hour time.","How many minutes are in 3 hours?","A lesson starts at 10:15 and ends at 11:00. How long is it?","A bus leaves at 13:40 and arrives at 15:10. Find the journey time."],
+ answers:["16:25","180 minutes","45 minutes","1 hour 30 minutes"]
+},
+
+{
+ strand:"geometry", icon:"🧭", title:"Position, Coordinates and Movement",
+ objective:"Describe position and movement using directions and coordinates, and locate points on a grid.",
+ explanation:[
+  ["Coordinates","Coordinates identify the position of a point on a grid."],
+  ["Reading coordinates","On a coordinate grid, read the horizontal coordinate first and the vertical coordinate second. This is written as (x, y)."],
+  ["Movement","Movement can be described using directions such as left, right, up and down."],
+  ["Using a grid","A grid helps us describe locations accurately and communicate where an object is placed."]
+ ],
+ examples:["The point (3, 2) is 3 units along and 2 units up from the origin.","The point (0, 4) lies on the vertical axis."],
+ activity:"Create a treasure map on squared paper. Learners give one another coordinate clues to locate hidden objects.",
+ questions:["In the coordinate (4, 3), what is the first coordinate?","Which direction is the positive horizontal direction?","Plot (2, 5) on a coordinate grid.","What is the coordinate of the origin?"],
+ answers:["4","Right","Learner plots the point","(0, 0)"]
+},
+
+{
+ strand:"statistics", icon:"📊", title:"Collecting and Organising Data",
+ objective:"Collect, organise and record information in tables and suitable data displays.",
+ explanation:[
+  ["What is data?","Data is information collected for a particular purpose. It can be numbers, words, measurements or observations."],
+  ["Collecting data","Data can be collected through surveys, observations, experiments and measurements."],
+  ["Tally charts","Tally marks help us record how often something happens. Every fifth tally is usually drawn across the previous four."],
+  ["Frequency tables","A frequency table shows categories and how often each category occurs."],
+  ["Organising data","Organising data makes information easier to read, compare and interpret."]
+ ],
+ examples:["Favourite fruit survey: apples 8, bananas 5, oranges 7. Total responses = 20.","A tally chart can record how many learners chose each fruit."],
+ activity:"Conduct a class survey about favourite books, sports or fruits. Record the results in a tally chart and frequency table.",
+ questions:["What is data?","Why are tally marks useful?","A survey records 6 cats, 4 dogs and 5 birds. How many responses are there?","Which category has the highest frequency?"],
+ answers:["Information collected for a purpose","They help count and record information efficiently","15","Cats"]
+},
+
+{
+ strand:"statistics", icon:"📈", title:"Charts, Graphs and Interpretation",
+ objective:"Represent data in suitable charts and graphs, read information and compare values.",
+ explanation:[
+  ["Bar charts","A bar chart uses rectangular bars to compare categories. The height or length of each bar represents a value."],
+  ["Pictograms","A pictogram uses pictures or symbols to represent data. A key explains the value of each symbol."],
+  ["Line graphs","A line graph can show how data changes over time."],
+  ["Reading graphs","Read the title, labels, scale and key before interpreting a graph."],
+  ["Comparing information","Graphs help us identify the greatest value, smallest value, differences and patterns."]
+ ],
+ examples:["If one picture represents 2 learners, five pictures represent 10 learners.","If Monday has 12 visitors and Tuesday has 18, Tuesday has 6 more visitors."],
+ activity:"Use the class survey from the previous lesson to create a bar chart. Ask learners to write three observations about it.",
+ questions:["What information does a bar chart show?","If one symbol represents 5 books, what do 4 symbols represent?","A chart shows 14 votes for red and 9 for blue. Find the difference.","Why should a graph have a title and labels?"],
+ answers:["It compares categories or groups of data","20 books","5 votes","To explain what the graph shows and what its values represent"]
+},
+
+{
+ strand:"statistics", icon:"🎲", title:"Probability and Chance",
+ objective:"Use probability language to describe the likelihood of events and compare possible outcomes.",
+ explanation:[
+  ["What is probability?","Probability describes how likely an event is to happen."],
+  ["Probability vocabulary","An event may be impossible, unlikely, even chance, likely or certain."],
+  ["Fair and unfair situations","A fair situation gives outcomes equal chances. An unfair situation gives some outcomes greater chances than others."],
+  ["Predicting outcomes","We can make predictions using what we know about possible outcomes, but an uncertain event may not happen exactly as predicted."]
+ ],
+ examples:["The probability of rolling a 7 on a standard six-sided die is impossible.","The probability of rolling a number from 1 to 6 on a standard die is certain.","Getting heads on a fair coin has an even chance."],
+ activity:"Use a coin or a standard die to explore possible outcomes. Ask learners to predict results before carrying out repeated trials.",
+ questions:["Is rolling an 8 on a standard six-sided die possible or impossible?","What is the chance of getting heads on a fair coin?","Is the sun rising tomorrow certain or unlikely?","Give an example of an event that is unlikely."],
+ answers:["Impossible","Even chance","Certain","Answers may vary, e.g. choosing a particular colour from a bag containing many different colours."]
+},
+
+{
+ strand:"thinking", icon:"💡", title:"Mathematical Reasoning",
+ objective:"Explain mathematical ideas, justify answers, recognise patterns and communicate solutions clearly.",
+ explanation:[
+  ["What is reasoning?","Reasoning means thinking carefully about a mathematical idea and explaining why an answer makes sense."],
+  ["Explaining answers","A complete explanation should show the method used and why the method works."],
+  ["Checking solutions","Estimate an answer or use an inverse operation to check whether a result is reasonable."],
+  ["Finding mistakes","Look carefully at each step in a calculation. Identify where the mistake happened and explain how to correct it."]
+ ],
+ examples:["Claim: 25 × 4 = 100. Explanation: 25 + 25 + 25 + 25 = 100.","If 48 ÷ 6 = 8, check using 8 × 6 = 48."],
+ activity:"Show learners a worked solution containing one mistake. Ask them to find the error, correct it and explain their reasoning.",
+ questions:["Why is estimation useful?","How can multiplication check division?","Explain why 0.5 is equal to 0.50.","Create a number pattern and explain its rule."],
+ answers:["It helps us judge whether an answer is reasonable","Multiply the quotient by the divisor to check the dividend","Both represent five tenths","Answers will vary"]
+},
+
+{
+ strand:"thinking", icon:"🔍", title:"Investigating Patterns and Solving Problems",
+ objective:"Explore mathematical relationships, make predictions, test ideas and use more than one strategy to solve problems.",
+ explanation:[
+  ["Investigating","An investigation begins with a question. Learners explore examples, look for patterns and make a conclusion."],
+  ["Making predictions","A prediction is an idea about what may happen based on information or patterns already observed."],
+  ["Testing ideas","Use examples, calculations, drawings or practical materials to test whether a prediction is correct."],
+  ["Problem-solving strategies","Useful strategies include drawing a diagram, making a table, working backwards, looking for a pattern and breaking a problem into smaller steps."]
+ ],
+ examples:["Start with 2 and add 3 each time: 2, 5, 8, 11, 14. The rule is add 3.","A rectangle has a perimeter of 20 cm. One possible pair of whole-number side lengths is 6 cm and 4 cm."],
+ activity:"Give learners an open-ended problem with several possible answers. Ask them to find different solutions and explain how they know they have found them.",
+ questions:["What is a mathematical investigation?","Name two problem-solving strategies.","Continue the pattern: 3, 6, 12, 24, __.","Why should learners test a prediction?"],
+ answers:["An exploration of a mathematical question or relationship","Examples: draw a diagram, make a table, work backwards, find a pattern","48","To see whether the prediction is supported by evidence"]
+}
+
+];
+
+const strandNames = {
+ number:"Number",
+ geometry:"Geometry and Measure",
+ statistics:"Statistics and Probability",
+ thinking:"Thinking and Working Mathematically"
+};
+
+const containers = {
+ number:document.getElementById("numberLessons"),
+ geometry:document.getElementById("geometryLessons"),
+ statistics:document.getElementById("statisticsLessons"),
+ thinking:document.getElementById("thinkingLessons")
+};
+
+const navContainers = {
+ number:document.getElementById("numberNav"),
+ geometry:document.getElementById("geometryNav"),
+ statistics:document.getElementById("statisticsNav"),
+ thinking:document.getElementById("thinkingNav")
+};
+
+function makeId(text) {
+ return text.toLowerCase().replace(/[^a-z0-9]+/g,"-");
+}
+
+function renderLessons() {
+ lessons.forEach((lesson,index)=>{
+  const id = "lesson-" + index;
+  const card = document.createElement("article");
+  card.className = "topic-card";
+  card.id = id;
+
+  const explanation = lesson.explanation.map(item=>`
+    <h4>${item[0]}</h4>
+    <p>${item[1]}</p>
+  `).join("");
+
+  const examples = lesson.examples.map(item=>`
+    <div class="example">${item}</div>
+  `).join("");
+
+  const questions = lesson.questions.map((item,i)=>`
+    <li>${item}</li>
+  `).join("");
+
+  const answers = lesson.answers.map((item,i)=>`
+    <p><strong>${i+1}.</strong> ${item}</p>
+  `).join("");
+
+  card.innerHTML = `
+    <div class="topic-top" onclick="toggleLesson('${id}')">
+      <div class="topic-title">
+        <div class="topic-icon">${lesson.icon}</div>
+        <div>
+          <h3>${lesson.title}</h3>
+          <small>${strandNames[lesson.strand]}</small>
+        </div>
+      </div>
+      <span class="toggle">＋</span>
+    </div>
+
+    <div class="topic-body">
+      <h4>Learning intention</h4>
+      <p>${lesson.objective}</p>
+
+      <h4>Lesson notes</h4>
+      ${explanation}
+
+      <h4>Worked examples</h4>
+      ${examples}
+
+      <div class="activity">
+        <strong>✿ Classroom activity</strong><br>
+        ${lesson.activity}
+      </div>
+
+      <h4>Practice questions</h4>
+      <div class="question-list">
+        <ol>${questions}</ol>
+      </div>
+
+      <button class="answer-toggle" onclick="toggleAnswers(event,'answers-${index}')">
+        ♡ Show teacher answers
+      </button>
+
+      <div class="answers" id="answers-${index}">
+        <strong style="font-size:12px;color:#5d7664">Suggested answers</strong>
+        ${answers}
+        <p style="font-size:10px;margin-top:10px">
+          Teachers may accept other correct methods or equivalent answers.
+        </p>
+      </div>
+
+      <label class="check-row">
+        <input type="checkbox" class="lesson-check" onchange="updateProgress()">
+        I have studied this lesson
+      </label>
+    </div>
+  `;
+
+  containers[lesson.strand].appendChild(card);
+
+  const nav = document.createElement("button");
+  nav.className = "nav-topic";
+  nav.textContent = lesson.icon + "  " + lesson.title;
+  nav.onclick = ()=> {
+    card.classList.add("open");
+    card.scrollIntoView({behavior:"smooth",block:"start"});
+  };
+  navContainers[lesson.strand].appendChild(nav);
+ });
+}
+
+function toggleLesson(id) {
+ document.getElementById(id).classList.toggle("open");
+}
+
+function toggleAnswers(event,id) {
+ event.stopPropagation();
+ document.getElementById(id).classList.toggle("show");
+}
+
+function openAll() {
+ document.querySelectorAll(".topic-card").forEach(card=>card.classList.add("open"));
+}
+
+function closeAll() {
+ document.querySelectorAll(".topic-card").forEach(card=>card.classList.remove("open"));
+ document.querySelectorAll(".answers").forEach(answer=>answer.classList.remove("show"));
+}
+
+function updateProgress() {
+ const checks = [...document.querySelectorAll(".lesson-check")];
+ const completed = checks.filter(check=>check.checked).length;
+ const percentage = checks.length ? completed/checks.length*100 : 0;
+ document.getElementById("progressFill").style.width = percentage + "%";
+ document.getElementById("progressText").textContent =
+  completed + " of " + checks.length + " lessons completed";
+}
+
+renderLessons();
+</script>
+
+</body>
+</html>

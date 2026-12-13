@@ -1,0 +1,2176 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Year 4 Mathematics | Brainy Bugs Math</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --cream: #fbfaf3;
+    --paper: #fffef9;
+    --mint: #dcebe0;
+    --sage: #9db9a2;
+    --deep: #496b55;
+    --dark: #293d30;
+    --yellow: #f5e9b9;
+    --pink: #f4e5df;
+    --text: #34463a;
+    --muted: #78877c;
+    --line: #e5e9df;
+    --white: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    line-height: 1.75;
+}
+
+/* HEADER */
+
+header {
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+    padding: 17px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--deep);
+    text-decoration: none;
+}
+
+.logo span { color: #c5a95f; }
+
+nav {
+    display: flex;
+    gap: 25px;
+    align-items: center;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+nav a:hover { color: var(--deep); }
+
+/* HERO */
+
+.hero {
+    padding: 75px 8% 65px;
+    background:
+        radial-gradient(circle at 90% 15%, #f5e9b9 0, transparent 23%),
+        radial-gradient(circle at 8% 90%, #dcebe0 0, transparent 27%),
+        var(--paper);
+    text-align: center;
+}
+
+.eyebrow {
+    display: inline-block;
+    background: var(--mint);
+    color: var(--deep);
+    padding: 7px 17px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 6vw, 64px);
+    color: var(--dark);
+    line-height: 1.15;
+    margin-bottom: 17px;
+}
+
+.hero h1 span { color: var(--deep); }
+
+.hero p {
+    max-width: 600px;
+    margin: auto;
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.hero-buttons {
+    margin-top: 28px;
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    border: none;
+    padding: 12px 21px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    transition: .2s;
+}
+
+.btn-primary {
+    background: var(--deep);
+    color: white;
+}
+
+.btn-secondary {
+    background: var(--mint);
+    color: var(--deep);
+}
+
+.btn:hover { transform: translateY(-2px); }
+
+/* INTRO */
+
+.intro {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 25px;
+}
+
+.intro-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.info-card {
+    background: var(--paper);
+    padding: 22px;
+    border-radius: 17px;
+    border: 1px solid var(--line);
+}
+
+.info-card .icon {
+    font-size: 24px;
+    margin-bottom: 8px;
+}
+
+.info-card h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--deep);
+    font-size: 17px;
+    margin-bottom: 5px;
+}
+
+.info-card p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* MAIN LAYOUT */
+
+.main-layout {
+    max-width: 1250px;
+    margin: 45px auto 80px;
+    padding: 0 25px;
+    display: grid;
+    grid-template-columns: 255px minmax(0, 1fr);
+    gap: 30px;
+    align-items: start;
+}
+
+.sidebar {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 23px;
+    position: sticky;
+    top: 90px;
+}
+
+.sidebar nav {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 12px;
+    width: 100%;
+    margin-top: 25px;
+}
+
+.sidebar nav a {
+    display: block;
+    width: 100%;
+    padding: 10px 12px;
+    box-sizing: border-box;
+    text-decoration: none;
+    line-height: 1.6;
+    white-space: normal;
+}
+
+.sidebar h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--deep);
+    font-size: 19px;
+    margin-bottom: 15px;
+}
+
+.sidebar a {
+    display: block;
+    text-decoration: none;
+    color: var(--muted);
+    padding: 9px 11px;
+    margin-bottom: 4px;
+    border-radius: 9px;
+    font-size: 12px;
+    transition: .2s;
+}
+
+.sidebar a:hover {
+    background: var(--mint);
+    color: var(--deep);
+}
+
+.progress-box {
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+}
+
+.progress-box p {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 9px;
+}
+
+.progress-track {
+    height: 8px;
+    background: #edf0e8;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    width: 0%;
+    height: 100%;
+    background: var(--deep);
+    transition: .3s;
+    border-radius: 20px;
+}
+
+#progressText {
+    display: block;
+    margin-top: 8px;
+    color: var(--deep);
+    font-weight: 700;
+    font-size: 12px;
+}
+
+/* CONTENT */
+
+.section-heading {
+    margin: 0 0 20px;
+    padding: 20px 22px;
+    background: var(--mint);
+    border-radius: 16px;
+    scroll-margin-top: 100px;
+}
+
+.section-heading.yellow { background: var(--yellow); }
+.section-heading.pink { background: var(--pink); }
+
+.section-heading h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--dark);
+    font-size: 25px;
+}
+
+.section-heading p {
+    font-size: 12px;
+    color: #68796d;
+    margin-top: 4px;
+}
+
+.lesson {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    margin-bottom: 14px;
+    overflow: hidden;
+    scroll-margin-top: 100px;
+}
+
+.lesson-header {
+    width: 100%;
+    border: none;
+    background: transparent;
+    padding: 19px 21px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-align: left;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.lesson-header:hover { background: #f7f9f2; }
+
+.lesson-title {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.lesson-number {
+    width: 36px;
+    height: 36px;
+    background: var(--mint);
+    color: var(--deep);
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    font-size: 12px;
+    flex-shrink: 0;
+}
+
+.lesson-title h3 {
+    font-size: 14px;
+    color: var(--dark);
+}
+
+.lesson-title small {
+    display: block;
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 2px;
+}
+
+.arrow {
+    color: var(--deep);
+    font-size: 19px;
+    transition: .2s;
+}
+
+.lesson.open .arrow { transform: rotate(180deg); }
+
+.lesson-content {
+    display: none;
+    padding: 5px 25px 25px;
+    border-top: 1px solid var(--line);
+}
+
+.lesson.open .lesson-content { display: block; }
+
+.lesson-content h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    color: var(--deep);
+    margin: 22px 0 8px;
+}
+
+.lesson-content p,
+.lesson-content li {
+    font-size: 13px;
+    color: #58675c;
+}
+
+.lesson-content ul,
+.lesson-content ol {
+    padding-left: 22px;
+    margin: 9px 0;
+}
+
+.lesson-content li { margin-bottom: 6px; }
+
+.example {
+    background: #f1f6ef;
+    border-left: 4px solid var(--sage);
+    border-radius: 8px;
+    padding: 15px 17px;
+    margin: 14px 0;
+    font-size: 13px;
+}
+
+.example strong { color: var(--deep); }
+
+.activity {
+    background: #fff9e8;
+    border-left: 4px solid #d9c276;
+    border-radius: 8px;
+    padding: 15px 17px;
+    margin: 14px 0;
+    font-size: 13px;
+}
+
+.teacher-answer {
+    margin-top: 16px;
+    border: 1px dashed var(--sage);
+    border-radius: 10px;
+    padding: 13px 15px;
+    background: #fbfcf7;
+}
+
+.teacher-answer button {
+    border: none;
+    background: var(--mint);
+    color: var(--deep);
+    padding: 8px 13px;
+    border-radius: 20px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.answer-content {
+    display: none;
+    margin-top: 12px;
+    font-size: 12px;
+    color: var(--deep);
+}
+
+.answer-content.show { display: block; }
+
+/* VIDEO LESSONS */
+
+.video-lesson {
+    margin-top: 18px;
+    padding: 16px 18px;
+    background: #f3f7f1;
+    border: 1px solid #dce8dc;
+    border-radius: 12px;
+}
+
+.video-lesson h4 {
+    margin: 0 0 5px;
+    font-size: 16px;
+    color: var(--deep);
+}
+
+.video-lesson p {
+    margin-bottom: 11px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.video-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 15px;
+    border-radius: 25px;
+    background: var(--deep);
+    color: white !important;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    transition: .2s;
+}
+
+.video-link:hover {
+    background: var(--dark);
+    transform: translateY(-2px);
+}
+
+.complete-row {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 20px;
+    font-size: 12px;
+    color: var(--deep);
+    font-weight: 700;
+}
+
+.complete-row input {
+    accent-color: var(--deep);
+    width: 16px;
+    height: 16px;
+}
+
+/* FOOTER */
+
+footer {
+    background: #e6eee4;
+    padding: 35px 20px;
+    text-align: center;
+}
+
+footer h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--deep);
+    font-size: 22px;
+}
+
+footer p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 7px;
+}
+
+@media(max-width: 850px) {
+    .main-layout { grid-template-columns: 1fr; }
+    .sidebar { position: static; }
+    .sidebar nav { display: block; }
+    .intro-grid { grid-template-columns: 1fr; }
+}
+
+@media(max-width: 600px) {
+    header {
+        padding: 14px 5%;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    nav { gap: 13px; }
+    nav a { font-size: 11px; }
+    .hero { padding: 55px 6%; }
+    .main-layout { padding: 0 15px; }
+    .lesson-content { padding: 5px 17px 20px; }
+}
+
+@media print {
+    header, .hero-buttons, .sidebar, footer,
+    .teacher-answer button, .complete-row, .video-link {
+        display: none !important;
+    }
+
+    body { background: white; }
+
+    .main-layout {
+        display: block;
+        margin: 0;
+        padding: 0;
+    }
+
+    .lesson-content { display: block !important; }
+    .lesson { break-inside: avoid; }
+    .answer-content { display: block !important; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="index.html" class="logo">Brainy Bugs<span>.</span></a>
+
+    <nav>
+        <a href="index.html">HOME</a>
+        <a href="index.html#about">ABOUT</a>
+        <a href="index.html#contact">CONTACT</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="eyebrow">Cambridge Primary Mathematics · Stage 4</div>
+    <h1>Welcome to <span>Year 4</span></h1>
+
+    <p>
+        Discover numbers, explore shapes, measure the world
+        and become a confident mathematical thinker.
+        Every great mathematician starts with curiosity!
+    </p>
+
+    <div class="hero-buttons">
+        <button class="btn btn-primary"
+        onclick="document.getElementById('number').scrollIntoView({behavior:'smooth'})">
+            Explore the lessons ↓
+        </button>
+
+        <button class="btn btn-secondary" onclick="window.print()">
+            Print teacher notes
+        </button>
+    </div>
+</section>
+
+<section class="intro">
+    <div class="intro-grid">
+        <div class="info-card">
+            <div class="icon">🔢</div>
+            <h3>Number</h3>
+            <p>Understand numbers, calculations, patterns, fractions and decimals.</p>
+        </div>
+
+        <div class="info-card">
+            <div class="icon">📐</div>
+            <h3>Geometry and Measure</h3>
+            <p>Explore shapes, position, measurement, time, area and perimeter.</p>
+        </div>
+
+        <div class="info-card">
+            <div class="icon">📊</div>
+            <h3>Statistics and Probability</h3>
+            <p>Collect information, represent data and discuss chance.</p>
+        </div>
+    </div>
+</section>
+
+<div class="main-layout">
+
+<aside class="sidebar">
+    <h3>Year 4 Learning Guide</h3>
+
+    <nav>
+        <a href="#number">01 · Number</a>
+        <a href="#geometry">02 · Geometry and Measure</a>
+        <a href="#statistics">03 · Statistics and Probability</a>
+        <a href="#thinking">04 · Mathematical Thinking</a>
+    </nav>
+
+    <div class="progress-box">
+        <p>Your lesson progress</p>
+        <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <span id="progressText">0 of 14 lessons completed</span>
+    </div>
+</aside>
+
+<main id="lessons">
+
+<!-- NUMBER -->
+
+<div class="section-heading" id="number">
+    <h2>01. Number</h2>
+    <p>Build number sense and become confident with calculations.</p>
+</div>
+
+<!-- LESSON 1 -->
+
+<article class="lesson">
+<button class="lesson-header" onclick="toggleLesson(this)">
+    <div class="lesson-title">
+        <span class="lesson-number">01</span>
+        <div>
+            <h3>Place Value and Ordering Numbers</h3>
+            <small>Understanding the value of digits</small>
+        </div>
+    </div>
+    <span class="arrow">⌄</span>
+</button>
+
+<div class="lesson-content">
+    <h4>Learning objectives</h4>
+    <ul>
+        <li>Understand the value of each digit in a whole number.</li>
+        <li>Read and write numbers using digits and words.</li>
+        <li>Compare and order whole numbers.</li>
+        <li>Use place-value knowledge to explain how numbers are formed.</li>
+    </ul>
+
+    <h4>1. What is place value?</h4>
+    <p>
+        Place value tells us how much a digit is worth because of its
+        position in a number. A digit can represent ones, tens,
+        hundreds or thousands.
+    </p>
+
+    <div class="example">
+        <strong>Example: 4,582</strong><br>
+        4 = 4 thousands = 4,000<br>
+        5 = 5 hundreds = 500<br>
+        8 = 8 tens = 80<br>
+        2 = 2 ones = 2<br><br>
+        Expanded form: 4,000 + 500 + 80 + 2
+    </div>
+
+    <h4>2. Comparing numbers</h4>
+    <p>We use three important symbols:</p>
+    <ul>
+        <li>&gt; means greater than.</li>
+        <li>&lt; means less than.</li>
+        <li>= means equal to.</li>
+    </ul>
+
+    <div class="example">
+        <strong>Example:</strong><br>
+        3,450 &gt; 3,405 because 450 is greater than 405.
+    </div>
+
+    <h4>3. Ordering numbers</h4>
+    <p>
+        Numbers can be arranged in ascending order, from smallest
+        to largest, or descending order, from largest to smallest.
+    </p>
+
+    <div class="example">
+        Ascending: 1,250, 1,350, 1,450, 1,550<br>
+        Descending: 1,550, 1,450, 1,350, 1,250
+    </div>
+
+    <h4>Class activity</h4>
+    <div class="activity">
+        Write the numbers 2,340, 2,430, 2,304 and 2,403 on the board.
+        Ask learners to arrange them from smallest to largest and
+        explain how they decided.
+    </div>
+
+    <h4>Practice questions</h4>
+    <ol>
+        <li>What is the value of 7 in 3,742?</li>
+        <li>Write 5,608 in expanded form.</li>
+        <li>Put these numbers in ascending order: 4,320, 4,203, 4,302.</li>
+        <li>Complete: 3,450 ___ 3,405.</li>
+    </ol>
+
+    <div class="teacher-answer">
+        <button onclick="toggleAnswer(this)">Show teacher answers</button>
+        <div class="answer-content">
+            1. 700<br>
+            2. 5,000 + 600 + 8<br>
+            3. 4,203, 4,302, 4,320<br>
+            4. 3,450 &gt; 3,405
+        </div>
+    </div>
+
+    <label class="complete-row">
+        <input type="checkbox" class="lesson-check" onchange="updateProgress()">
+        Mark lesson as completed
+    </label>
+</div>
+</article>
+
+<!-- LESSON 2 -->
+
+<article class="lesson">
+<button class="lesson-header" onclick="toggleLesson(this)">
+    <div class="lesson-title">
+        <span class="lesson-number">02</span>
+        <div>
+            <h3>Rounding and Estimation</h3>
+            <small>Finding approximate values</small>
+        </div>
+    </div>
+    <span class="arrow">⌄</span>
+</button>
+
+<div class="lesson-content">
+    <h4>Learning objectives</h4>
+    <ul>
+        <li>Round numbers to the nearest 10 and 100.</li>
+        <li>Use rounding to estimate answers.</li>
+        <li>Understand why estimates are useful.</li>
+    </ul>
+
+    <h4>1. What is rounding?</h4>
+    <p>
+        Rounding means changing a number to a nearby number that is
+        easier to work with. The rounded number is an approximation,
+        not always the exact answer.
+    </p>
+
+    <h4>2. Rounding to the nearest 10</h4>
+    <p>Look at the ones digit:</p>
+    <ul>
+        <li>If it is 0, 1, 2, 3 or 4, round down.</li>
+        <li>If it is 5, 6, 7, 8 or 9, round up.</li>
+    </ul>
+
+    <div class="example">
+        <strong>Examples:</strong><br>
+        43 rounds to 40.<br>
+        47 rounds to 50.<br>
+        125 rounds to 130.
+    </div>
+
+    <h4>3. Rounding to the nearest 100</h4>
+    <p>
+        Look at the tens digit. If it is 5 or more, round up.
+        If it is less than 5, round down.
+    </p>
+
+    <div class="example">
+        342 rounds to 300.<br>
+        378 rounds to 400.<br>
+        650 rounds to 700.
+    </div>
+
+    <h4>4. Estimation</h4>
+    <p>
+        Estimation helps us predict an approximate answer before
+        calculating. It can help us check whether an answer is reasonable.
+    </p>
+
+    <div class="example">
+        <strong>Example:</strong><br>
+        48 + 31<br>
+        Round: 50 + 30 = 80<br>
+        Estimated answer = 80<br>
+        Exact answer = 79
+    </div>
+
+    <h4>Class activity</h4>
+    <div class="activity">
+        Give learners different two-digit and three-digit numbers.
+        Ask them to round each number to the nearest 10 and 100.
+    </div>
+
+    <h4>Practice questions</h4>
+    <ol>
+        <li>Round 64 to the nearest 10.</li>
+        <li>Round 237 to the nearest 100.</li>
+        <li>Round 486 to the nearest 10.</li>
+        <li>Estimate 52 + 29 by rounding to the nearest 10.</li>
+    </ol>
+
+    <div class="teacher-answer">
+        <button onclick="toggleAnswer(this)">Show teacher answers</button>
+        <div class="answer-content">
+            1. 60<br>
+            2. 200<br>
+            3. 490<br>
+            4. 50 + 30 = 80
+        </div>
+    </div>
+
+    <label class="complete-row">
+        <input type="checkbox" class="lesson-check" onchange="updateProgress()">
+        Mark lesson as completed
+    </label>
+</div>
+</article>
+
+<!-- LESSON 3 -->
+
+<article class="lesson">
+<button class="lesson-header" onclick="toggleLesson(this)">
+    <div class="lesson-title">
+        <span class="lesson-number">03</span>
+        <div>
+            <h3>Addition and Subtraction</h3>
+            <small>Calculating with whole numbers</small>
+        </div>
+    </div>
+    <span class="arrow">⌄</span>
+</button>
+
+<div class="lesson-content">
+    <h4>Learning objectives</h4>
+    <ul>
+        <li>Add and subtract whole numbers using mental and written methods.</li>
+        <li>Understand carrying and exchanging.</li>
+        <li>Solve word problems involving more than one step.</li>
+        <li>Check answers using inverse operations.</li>
+    </ul>
+
+    <h4>1. Addition</h4>
+    <p>
+        Addition combines two or more quantities to find their total.
+        The numbers being added are called addends. The answer is the sum.
+    </p>
+
+    <div class="example">
+        <strong>Example:</strong><br>
+        2,345 + 1,223 = 3,568
+    </div>
+
+    <h4>2. Subtraction</h4>
+    <p>
+        Subtraction finds the difference between numbers or tells us
+        how much remains after an amount is taken away.
+    </p>
+
+    <div class="example">
+        <strong>Example:</strong><br>
+        4,568 − 2,314 = 2,254
+    </div>
+
+    <h4>3. Column methods</h4>
+    <p>
+        When using a written method, line up the digits according
+        to their place value: ones under ones, tens under tens,
+        hundreds under hundreds and thousands under thousands.
+    </p>
+    <p>
+        When a column has a total of 10 or more, exchange 10 of
+        that place-value unit for one unit in the next column.
+    </p>
+
+    <h4>4. Checking calculations</h4>
+    <p>
+        Addition and subtraction are inverse operations.
+        We can check a subtraction by adding the answer to the
+        number that was subtracted.
+    </p>
+
+    <div class="example">
+        750 − 325 = 425<br>
+        Check: 425 + 325 = 750
+    </div>
+
+    <h4>Class activity</h4>
+    <div class="activity">
+        Ask learners to create a shopping problem using three prices.
+        They should calculate the total cost and find the change
+        from a given amount.
+    </div>
+
+    <h4>Practice questions</h4>
+    <ol>
+        <li>2,456 + 1,327</li>
+        <li>3,800 + 2,175</li>
+        <li>5,642 − 2,318</li>
+        <li>4,000 − 1,765</li>
+        <li>A library has 2,350 books and receives 1,275 more. How many books does it have now?</li>
+    </ol>
+
+    <div class="teacher-answer">
+        <button onclick="toggleAnswer(this)">Show teacher answers</button>
+        <div class="answer-content">
+            1. 3,783<br>
+            2. 5,975<br>
+            3. 3,324<br>
+            4. 2,235<br>
+            5. 3,625 books
+        </div>
+    </div>
+
+    <label class="complete-row">
+        <input type="checkbox" class="lesson-check" onchange="updateProgress()">
+        Mark lesson as completed
+    </label>
+</div>
+</article>
+
+<!-- LESSON 4 -->
+
+<article class="lesson">
+<button class="lesson-header" onclick="toggleLesson(this)">
+    <div class="lesson-title">
+        <span class="lesson-number">04</span>
+        <div>
+            <h3>Multiplication and Division</h3>
+            <small>Groups, arrays and sharing</small>
+        </div>
+    </div>
+    <span class="arrow">⌄</span>
+</button>
+
+<div class="lesson-content">
+    <h4>Learning objectives</h4>
+    <ul>
+        <li>Use multiplication facts to solve calculations.</li>
+        <li>Understand multiplication as equal groups.</li>
+        <li>Understand division as sharing and grouping.</li>
+        <li>Use multiplication and division to solve problems.</li>
+    </ul>
+
+    <h4>1. Multiplication</h4>
+    <p>
+        Multiplication is a quicker way of adding equal groups.
+        For example, 4 × 3 means four groups of three.
+    </p>
+
+    <div class="example">
+        4 × 3 = 3 + 3 + 3 + 3 = 12
+    </div>
+
+    <h4>2. Division</h4>
+    <p>
+        Division separates a quantity into equal groups or finds
+        how many groups of a certain size can be made.
+    </p>
+
+    <div class="example">
+        20 ÷ 4 = 5<br>
+        Twenty objects shared equally among four groups gives
+        five objects in each group.
+    </div>
+
+    <h4>3. Multiplication and division are related</h4>
+    <p>
+        They are inverse operations. A multiplication fact can
+        help us solve a related division fact.
+    </p>
+
+    <div class="example">
+        6 × 4 = 24<br>
+        24 ÷ 6 = 4<br>
+        24 ÷ 4 = 6
+    </div>
+
+    <h4>4. Multiplying and dividing by 10 and 100</h4>
+    <p>
+        Place-value understanding helps us multiply and divide
+        whole numbers by 10 and 100.
+    </p>
+
+    <div class="example">
+        36 × 10 = 360<br>
+        52 × 100 = 5,200<br>
+        480 ÷ 10 = 48<br>
+        6,300 ÷ 100 = 63
+    </div>
+
+    <h4>5. Remainders</h4>
+    <p>
+        Sometimes a number cannot be divided into equal whole groups.
+        The amount left over is called the remainder.
+    </p>
+
+    <div class="example">
+        17 ÷ 5 = 3 remainder 2<br>
+        Five groups of three use 15 objects, leaving 2.
+    </div>
+
+    <h4>Class activity</h4>
+    <div class="activity">
+        Use counters or drawings to make equal groups.
+        Ask learners to write a multiplication and division
+        sentence for each arrangement.
+    </div>
+
+    <h4>Practice questions</h4>
+    <ol>
+        <li>7 × 8</li>
+        <li>9 × 6</li>
+        <li>72 ÷ 8</li>
+        <li>45 ÷ 5</li>
+        <li>34 × 10</li>
+        <li>4,500 ÷ 100</li>
+        <li>19 ÷ 4. Give the remainder.</li>
+    </ol>
+
+    <div class="teacher-answer">
+        <button onclick="toggleAnswer(this)">Show teacher answers</button>
+        <div class="answer-content">
+            1. 56<br>
+            2. 54<br>
+            3. 9<br>
+            4. 9<br>
+            5. 340<br>
+            6. 45<br>
+            7. 4 remainder 3
+        </div>
+    </div>
+
+    <label class="complete-row">
+        <input type="checkbox" class="lesson-check" onchange="updateProgress()">
+        Mark lesson as completed
+    </label>
+</div>
+</article>
+
+<!-- LESSON 5 -->
+
+<article class="lesson">
+<button class="lesson-header" onclick="toggleLesson(this)">
+    <div class="lesson-title">
+        <span class="lesson-number">05</span>
+        <div>
+            <h3>Fractions</h3>
+            <small>Parts of a whole</small>
+        </div>
+    </div>
+    <span class="arrow">⌄</span>
+</button>
+
+<div class="lesson-content">
+    <h4>Learning objectives</h4>
+    <ul>
+        <li>Recognise and describe fractions.</li>
+        <li>Identify numerators and denominators.</li>
+        <li>Recognise equivalent fractions.</li>
+        <li>Compare fractions with the same denominator.</li>
+        <li>Add and subtract fractions with the same denominator.</li>
+    </ul>
+
+    <h4>1. What is a fraction?</h4>
+    <p>
+        A fraction represents part of a whole or part of a group.
+        It is written using two numbers separated by a fraction line.
+    </p>
+
+    <div class="example">
+        In 3/4:<br>
+        3 is the numerator. It tells us how many parts we have.<br>
+        4 is the denominator. It tells us how many equal parts
+        make the whole.
+    </div>
+
+    <h4>2. Equivalent fractions</h4>
+    <p>
+        Equivalent fractions have different numbers but represent
+        the same amount. We can multiply or divide the numerator
+        and denominator by the same non-zero number.
+    </p>
+
+    <div class="example">
+        1/2 = 2/4 = 3/6 = 4/8
+    </div>
+
+    <h4>3. Comparing fractions</h4>
+    <p>
+        When fractions have the same denominator, compare their
+        numerators. The fraction with the larger numerator is greater.
+    </p>
+
+    <div class="example">
+        3/8 is greater than 2/8 because 3 parts are more than 2 parts.
+    </div>
+
+    <h4>4. Adding fractions</h4>
+    <p>
+        When denominators are the same, add the numerators and
+        keep the denominator unchanged.
+    </p>
+
+    <div class="example">
+        2/7 + 3/7 = 5/7
+    </div>
+
+    <h4>5. Subtracting fractions</h4>
+    <p>
+        When denominators are the same, subtract the numerators
+        and keep the denominator unchanged.
+    </p>
+
+    <div class="example">
+        6/9 − 2/9 = 4/9
+    </div>
+
+    <h4>Class activity</h4>
+    <div class="activity">
+        Draw circles and rectangles divided into equal parts.
+        Shade different fractions and ask learners to identify
+        equivalent fractions.
+    </div>
+
+    <h4>Practice questions</h4>
+    <ol>
+        <li>In 5/8, identify the numerator and denominator.</li>
+        <li>Write an equivalent fraction for 1/2.</li>
+        <li>Which is greater: 3/7 or 5/7?</li>
+        <li>2/9 + 4/9</li>
+        <li>7/10 − 3/10</li>
+    </ol>
+
+    <div class="teacher-answer">
+        <button onclick="toggleAnswer(this)">Show teacher answers</button>
+        <div class="answer-content">
+            1. Numerator = 5; denominator = 8<br>
+            2. 2/4, 3/6 or another equivalent fraction<br>
+            3. 5/7<br>
+            4. 6/9<br>
+            5. 4/10
+        </div>
+    </div>
+
+    <label class="complete-row">
+        <input type="checkbox" class="lesson-check" onchange="updateProgress()">
+        Mark lesson as completed
+    </label>
+</div>
+</article>
+
+<!-- LESSON 6 -->
+
+<article class="lesson">
+<button class="lesson-header" onclick="toggleLesson(this)">
+    <div class="lesson-title">
+        <span class="lesson-number">06</span>
+        <div>
+            <h3>Decimals and Place Value</h3>
+            <small>Understanding tenths and hundredths</small>
+        </div>
+    </div>
+    <span class="arrow">⌄</span>
+</button>
+
+<div class="lesson-content">
+    <h4>Learning objectives</h4>
+    <ul>
+        <li>Understand decimal notation.</li>
+        <li>Identify tenths and hundredths.</li>
+        <li>Connect simple fractions with decimals.</li>
+        <li>Compare and order decimal numbers.</li>
+    </ul>
+
+    <h4>1. What are decimals?</h4>
+    <p>
+        Decimals are another way of writing numbers that include
+        parts smaller than one whole. A decimal point separates
+        the whole-number part from the fractional part.
+    </p>
+
+    <div class="example">
+        In 3.47:<br>
+        3 represents 3 wholes.<br>
+        4 represents 4 tenths.<br>
+        7 represents 7 hundredths.
+    </div>
+
+    <h4>2. Tenths</h4>
+    <p>
+        One whole divided into ten equal parts gives tenths.
+        One tenth is written as 0.1.
+    </p>
+
+    <div class="example">
+        1/10 = 0.1<br>
+        5/10 = 0.5<br>
+        9/10 = 0.9
+    </div>
+
+    <h4>3. Hundredths</h4>
+    <p>
+        One whole divided into one hundred equal parts gives
+        hundredths. One hundredth is written as 0.01.
+    </p>
+
+    <div class="example">
+        1/100 = 0.01<br>
+        25/100 = 0.25<br>
+        75/100 = 0.75
+    </div>
+
+    <h4>4. Comparing decimals</h4>
+    <p>
+        Compare the whole-number parts first. If they are equal,
+        compare the tenths, then the hundredths.
+    </p>
+
+    <div class="example">
+        0.7 = 0.70<br>
+        0.70 is greater than 0.65.
+    </div>
+
+    <h4>Class activity</h4>
+    <div class="activity">
+        Draw a square divided into 100 small squares.
+        Shade 25 squares and ask learners to express the shaded
+        amount as a fraction and a decimal.
+    </div>
+
+    <h4>Practice questions</h4>
+    <ol>
+        <li>What is the value of 6 in 2.64?</li>
+        <li>Write 4/10 as a decimal.</li>
+        <li>Write 35/100 as a decimal.</li>
+        <li>Which is greater: 0.8 or 0.65?</li>
+        <li>Arrange 0.4, 0.9 and 0.2 in ascending order.</li>
+    </ol>
+
+    <div class="teacher-answer">
+        <button onclick="toggleAnswer(this)">Show teacher answers</button>
+        <div class="answer-content">
+            1. 6 tenths or 0.6<br>
+            2. 0.4<br>
+            3. 0.35<br>
+            4. 0.8<br>
+            5. 0.2, 0.4, 0.9
+        </div>
+    </div>
+
+    <label class="complete-row">
+        <input type="checkbox" class="lesson-check" onchange="updateProgress()">
+        Mark lesson as completed
+    </label>
+</div>
+</article>
+
+<!-- GEOMETRY AND MEASURE -->
+
+<div class="section-heading yellow" id="geometry">
+    <h2>02. Geometry and Measure</h2>
+    <p>Discover shapes, space, measurement and the world around us.</p>
+</div>
+
+<!-- LESSON 7 -->
+
+<article class="lesson">
+<button class="lesson-header" onclick="toggleLesson(this)">
+    <div class="lesson-title">
+        <span class="lesson-number">07</span>
+        <div>
+            <h3>Length, Mass and Capacity</h3>
+            <small>Measuring everyday objects</small>
+        </div>
+    </div>
+    <span class="arrow">⌄</span>
+</button>
+
+<div class="lesson-content">
+    <h4>Learning objectives</h4>
+    <ul>
+        <li>Choose suitable units for measuring.</li>
+        <li>Read and record measurements.</li>
+        <li>Understand relationships between common metric units.</li>
+        <li>Solve simple measurement problems.</li>
+    </ul>
+
+    <h4>1. Length</h4>
+    <p>
+        Length tells us how long, tall or far something is.
+        Common metric units include millimetres (mm), centimetres (cm),
+        metres (m) and kilometres (km).
+    </p>
+
+    <div class="example">
+        10 mm = 1 cm<br>
+        100 cm = 1 m<br>
+        1,000 m = 1 km
+    </div>
+
+    <h4>2. Mass</h4>
+    <p>
+        Mass tells us how much matter an object contains.
+        We commonly measure mass in grams (g) and kilograms (kg).
+    </p>
+
+    <div class="example">
+        1,000 g = 1 kg<br>
+        A small fruit may be measured in grams, while a person
+        may be measured in kilograms.
+    </div>
+
+    <h4>3. Capacity</h4>
+    <p>
+        Capacity tells us how much liquid a container can hold.
+        Common units are millilitres (ml) and litres (l).
+    </p>
+
+    <div class="example">
+        1,000 ml = 1 l
+    </div>
+
+    <h4>4. Choosing the correct unit</h4>
+    <ul>
+        <li>Use centimetres to measure a pencil.</li>
+        <li>Use metres to measure the length of a classroom.</li>
+        <li>Use grams to measure a small quantity of flour.</li>
+        <li>Use litres to measure the capacity of a large bottle.</li>
+    </ul>
+
+    <h4>Class activity</h4>
+    <div class="activity">
+        Let learners measure classroom objects using rulers.
+        Ask them to record the object, measurement and unit.
+    </div>
+
+    <h4>Practice questions</h4>
+    <ol>
+        <li>How many centimetres are in 3 metres?</li>
+        <li>How many grams are in 2 kilograms?</li>
+        <li>How many millilitres are in 4 litres?</li>
+        <li>Choose a suitable unit to measure the distance between two towns.</li>
+    </ol>
+
+    <div class="teacher-answer">
+        <button onclick="toggleAnswer(this)">Show teacher answers</button>
+        <div class="answer-content">
+            1. 300 cm<br>
+            2. 2,000 g<br>
+            3. 4,000 ml<br>
+            4. Kilometres
+        </div>
+    </div>
+
+    <label class="complete-row">
+        <input type="checkbox" class="lesson-check" onchange="updateProgress()">
+        Mark lesson as completed
+    </label>
+</div>
+</article>
+
+<!-- LESSON 8 -->
+
+<article class="lesson">
+<button class="lesson-header" onclick="toggleLesson(this)">
+    <div class="lesson-title">
+        <span class="lesson-number">08</span>
+        <div>
+            <h3>Perimeter and Area</h3>
+            <small>Measuring the boundary and surface of shapes</small>
+        </div>
+    </div>
+    <span class="arrow">⌄</span>
+</button>
+
+<div class="lesson-content">
+    <h4>Learning objectives</h4>
+    <ul>
+        <li>Understand the meaning of perimeter.</li>
+        <li>Calculate the perimeter of simple shapes.</li>
+        <li>Understand area as the amount of surface covered.</li>
+        <li>Find the area of rectangles using square units.</li>
+    </ul>
+
+    <h4>1. What is perimeter?</h4>
+    <p>
+        Perimeter is the total distance around the outside boundary
+        of a two-dimensional shape. To find it, add the lengths
+        of all the sides.
+    </p>
+
+    <div class="example">
+        A rectangle has a length of 6 cm and a width of 3 cm.<br>
+        Perimeter = 6 + 3 + 6 + 3 = 18 cm.
+    </div>
+
+    <h4>2. What is area?</h4>
+    <p>
+        Area is the amount of surface inside a two-dimensional shape.
+        We measure area using square units, such as cm².
+    </p>
+
+    <h4>3. Area of a rectangle</h4>
+    <p>
+        Multiply the length by the width to find the area of a rectangle.
+    </p>
+
+    <div class="example">
+        Area = length × width<br><br>
+        Length = 6 cm<br>
+        Width = 3 cm<br>
+        Area = 6 × 3 = 18 cm²
+    </div>
+
+    <h4>4. Difference between perimeter and area</h4>
+    <ul>
+        <li>Perimeter measures the distance around a shape.</li>
+        <li>Area measures the surface inside a shape.</li>
+    </ul>
+
+    <h4>Class activity</h4>
+    <div class="activity">
+        Draw rectangles on squared paper. Ask learners to count
+        the squares to find area and add the side lengths to find perimeter.
+    </div>
+
+    <h4>Practice questions</h4>
+    <ol>
+        <li>A square has sides of 5 cm. Find its perimeter.</li>
+        <li>A rectangle is 8 cm long and 4 cm wide. Find its perimeter.</li>
+        <li>Find the area of a rectangle with length 7 cm and width 3 cm.</li>
+        <li>What unit would you use to record the area of a book cover?</li>
+    </ol>
+
+    <div class="teacher-answer">
+        <button onclick="toggleAnswer(this)">Show teacher answers</button>
+        <div class="answer-content">
+            1. 20 cm<br>
+            2. 24 cm<br>
+            3. 21 cm²<br>
+            4. Square centimetres (cm²)
+        </div>
+    </div>
+
+    <label class="complete-row">
+        <input type="checkbox" class="lesson-check" onchange="updateProgress()">
+        Mark lesson as completed
+    </label>
+</div>
+</article>
+
+<!-- LESSON 9 -->
+
+<article class="lesson">
+<button class="lesson-header" onclick="toggleLesson(this)">
+    <div class="lesson-title">
+        <span class="lesson-number">09</span>
+        <div>
+            <h3>Time</h3>
+            <small>Reading clocks and calculating duration</small>
+        </div>
+    </div>
+    <span class="arrow">⌄</span>
+</button>
+
+<div class="lesson-content">
+    <h4>Learning objectives</h4>
+    <ul>
+        <li>Read time using analogue and digital clocks.</li>
+        <li>Understand hours, minutes and seconds.</li>
+        <li>Use the 12-hour and 24-hour clock systems.</li>
+        <li>Calculate simple time intervals.</li>
+    </ul>
+
+    <h4>1. Units of time</h4>
+    <div class="example">
+        60 seconds = 1 minute<br>
+        60 minutes = 1 hour<br>
+        24 hours = 1 day<br>
+        7 days = 1 week
+    </div>
+
+    <h4>2. Reading an analogue clock</h4>
+    <p>
+        The short hand shows the hour. The long hand shows the minutes.
+        Each number represents five minutes when reading the minute hand.
+    </p>
+
+    <h4>3. The 12-hour clock</h4>
+    <p>
+        The 12-hour clock uses a.m. and p.m. to distinguish between
+        morning and afternoon or evening.
+    </p>
+
+    <h4>4. The 24-hour clock</h4>
+    <p>
+        The 24-hour clock counts the hours from 00:00 to 23:59.
+        For afternoon times, add 12 to the hour shown on the
+        12-hour clock, except for 12 p.m.
+    </p>
+
+    <div class="example">
+        2:00 p.m. = 14:00<br>
+        6:30 p.m. = 18:30<br>
+        9:15 a.m. = 09:15
+    </div>
+
+    <h4>5. Duration</h4>
+    <p>
+        Duration is the amount of time between a starting time
+        and an ending time.
+    </p>
+
+    <div class="example">
+        A lesson starts at 9:00 a.m. and finishes at 9:45 a.m.<br>
+        Duration = 45 minutes.
+    </div>
+
+    <h4>Class activity</h4>
+    <div class="activity">
+        Give learners different start and finish times.
+        Ask them to calculate how long each activity lasts.
+    </div>
+
+    <h4>Practice questions</h4>
+    <ol>
+        <li>How many minutes are in 3 hours?</li>
+        <li>Convert 4:00 p.m. to 24-hour time.</li>
+        <li>Convert 07:30 to the 12-hour clock.</li>
+        <li>A film starts at 2:15 p.m. and ends at 3:45 p.m. How long is it?</li>
+    </ol>
+
+    <div class="teacher-answer">
+        <button onclick="toggleAnswer(this)">Show teacher answers</button>
+        <div class="answer-content">
+            1. 180 minutes<br>
+            2. 16:00<br>
+            3. 7:30 a.m.<br>
+            4. 1 hour 30 minutes
+        </div>
+    </div>
+
+    <label class="complete-row">
+        <input type="checkbox" class="lesson-check" onchange="updateProgress()">
+        Mark lesson as completed
+    </label>
+</div>
+</article>
+
+<!-- LESSON 10 -->
+
+<article class="lesson">
+<button class="lesson-header" onclick="toggleLesson(this)">
+    <div class="lesson-title">
+        <span class="lesson-number">10</span>
+        <div>
+            <h3>2D and 3D Shapes</h3>
+            <small>Recognising and describing geometric shapes</small>
+        </div>
+    </div>
+    <span class="arrow">⌄</span>
+</button>
+
+<div class="lesson-content">
+    <h4>Learning objectives</h4>
+    <ul>
+        <li>Recognise and describe common 2D shapes.</li>
+        <li>Identify sides, vertices and angles.</li>
+        <li>Recognise common 3D shapes.</li>
+        <li>Describe faces, edges and vertices of 3D shapes.</li>
+        <li>Recognise lines of symmetry in simple shapes.</li>
+    </ul>
+
+    <h4>1. Two-dimensional shapes</h4>
+    <p>
+        A 2D shape is flat. It has length and width but no thickness.
+        Examples include triangles, squares, rectangles and circles.
+    </p>
+
+    <div class="example">
+        <strong>Triangle:</strong> 3 sides and 3 vertices.<br>
+        <strong>Square:</strong> 4 equal sides and 4 right angles.<br>
+        <strong>Rectangle:</strong> 4 sides and 4 right angles;
+        opposite sides are equal.<br>
+        <strong>Circle:</strong> A curved boundary with no straight sides.
+    </div>
+
+    <h4>2. Three-dimensional shapes</h4>
+    <p>
+        A 3D shape is solid. It has length, width and height.
+        It can occupy space.
+    </p>
+
+    <div class="example">
+        <strong>Cube:</strong> 6 square faces, 12 edges and 8 vertices.<br>
+        <strong>Cuboid:</strong> 6 rectangular faces, 12 edges and 8 vertices.<br>
+        <strong>Sphere:</strong> One curved surface and no vertices.<br>
+        <strong>Cylinder:</strong> Two circular flat faces and one curved surface.
+    </div>
+
+    <h4>3. Symmetry</h4>
+    <p>
+        A shape has a line of symmetry if it can be folded along
+        that line so that both halves match exactly.
+    </p>
+
+    <div class="example">
+        A square has 4 lines of symmetry.
+        A rectangle that is not a square has 2 lines of symmetry.
+    </div>
+
+    <h4>Class activity</h4>
+    <div class="activity">
+        Ask learners to find objects around the classroom that
+        resemble 3D shapes. For example, a box resembles a cuboid
+        and a ball resembles a sphere.
+    </div>
+
+    <h4>Practice questions</h4>
+    <ol>
+        <li>How many sides does a hexagon have?</li>
+        <li>How many faces does a cube have?</li>
+        <li>What is the difference between a 2D and a 3D shape?</li>
+        <li>How many lines of symmetry does a square have?</li>
+    </ol>
+
+    <div class="teacher-answer">
+        <button onclick="toggleAnswer(this)">Show teacher answers</button>
+        <div class="answer-content">
+            1. Six<br>
+            2. Six<br>
+            3. A 2D shape is flat; a 3D shape is solid and has three dimensions.<br>
+            4. Four
+        </div>
+    </div>
+
+    <label class="complete-row">
+        <input type="checkbox" class="lesson-check" onchange="updateProgress()">
+        Mark lesson as completed
+    </label>
+</div>
+</article>
+
+<!-- LESSON 11 -->
+
+<article class="lesson">
+<button class="lesson-header" onclick="toggleLesson(this)">
+    <div class="lesson-title">
+        <span class="lesson-number">11</span>
+        <div>
+            <h3>Angles, Position and Movement</h3>
+            <small>Understanding turns and directions</small>
+        </div>
+    </div>
+    <span class="arrow">⌄</span>
+</button>
+
+<div class="lesson-content">
+    <h4>Learning objectives</h4>
+    <ul>
+        <li>Recognise angles as turns.</li>
+        <li>Identify right angles, acute angles and obtuse angles.</li>
+        <li>Understand quarter, half and full turns.</li>
+        <li>Describe position and movement using directions.</li>
+    </ul>
+
+    <h4>1. What is an angle?</h4>
+    <p>
+        An angle is formed when two lines or rays meet at a point.
+        It measures the amount of turn between them.
+    </p>
+
+    <h4>2. Types of angles</h4>
+    <div class="example">
+        <strong>Right angle:</strong> Exactly 90°.<br>
+        <strong>Acute angle:</strong> Smaller than 90°.<br>
+        <strong>Obtuse angle:</strong> Greater than 90° but smaller than 180°.<br>
+        <strong>Straight angle:</strong> Exactly 180°.
+    </div>
+
+    <h4>3. Turns</h4>
+    <div class="example">
+        Quarter turn = 90°<br>
+        Half turn = 180°<br>
+        Three-quarter turn = 270°<br>
+        Full turn = 360°
+    </div>
+
+    <h4>4. Position and direction</h4>
+    <p>
+        We use words such as left, right, forwards, backwards,
+        north, south, east and west to describe position and movement.
+    </p>
+
+    <h4>5. Coordinates</h4>
+    <p>
+        Coordinates describe the position of a point on a grid.
+        A simple grid can use a horizontal and a vertical number line.
+        The first number tells us the horizontal position, and the
+        second tells us the vertical position.
+    </p>
+
+    <div class="example">
+        The point (3, 2) means move 3 units across and 2 units up
+        from the origin (0, 0).
+    </div>
+
+    <h4>Class activity</h4>
+    <div class="activity">
+        Ask learners to stand and make quarter turns, half turns
+        and full turns. Then use a simple grid to describe the
+        positions of classroom objects.
+    </div>
+
+    <h4>Practice questions</h4>
+    <ol>
+        <li>What is the size of a right angle?</li>
+        <li>Is 45° acute or obtuse?</li>
+        <li>What is the angle in a half turn?</li>
+        <li>What are the coordinates of a point 4 units across and 3 units up?</li>
+    </ol>
+
+    <div class="teacher-answer">
+        <button onclick="toggleAnswer(this)">Show teacher answers</button>
+        <div class="answer-content">
+            1. 90°<br>
+            2. Acute<br>
+            3. 180°<br>
+            4. (4, 3)
+        </div>
+    </div>
+
+    <label class="complete-row">
+        <input type="checkbox" class="lesson-check" onchange="updateProgress()">
+        Mark lesson as completed
+    </label>
+</div>
+</article>
+
+<!-- STATISTICS -->
+
+<div class="section-heading pink" id="statistics">
+    <h2>03. Statistics and Probability</h2>
+    <p>Collect, organise and interpret information.</p>
+</div>
+
+<!-- LESSON 12 -->
+
+<article class="lesson">
+<button class="lesson-header" onclick="toggleLesson(this)">
+    <div class="lesson-title">
+        <span class="lesson-number">12</span>
+        <div>
+            <h3>Collecting and Representing Data</h3>
+            <small>Tables, charts and information</small>
+        </div>
+    </div>
+    <span class="arrow">⌄</span>
+</button>
+
+<div class="lesson-content">
+    <h4>Learning objectives</h4>
+    <ul>
+        <li>Understand what data is.</li>
+        <li>Collect and organise information.</li>
+        <li>Read and complete tables.</li>
+        <li>Interpret pictograms and bar charts.</li>
+        <li>Answer questions using information from a chart.</li>
+    </ul>
+
+    <h4>1. What is data?</h4>
+    <p>
+        Data is information collected for a purpose.
+        It can be about people, objects, events or activities.
+    </p>
+
+    <h4>2. Tables</h4>
+    <p>
+        A table organises information into rows and columns.
+        It helps us compare different categories.
+    </p>
+
+    <div class="example">
+        <strong>Example: Favourite fruits</strong><br><br>
+        Apples: 5 learners<br>
+        Bananas: 8 learners<br>
+        Oranges: 4 learners<br>
+        Mangoes: 7 learners
+    </div>
+
+    <h4>3. Pictograms</h4>
+    <p>
+        A pictogram uses pictures or symbols to represent data.
+        A key explains what each picture represents.
+    </p>
+
+    <div class="example">
+        If one picture represents 2 learners, then 4 pictures
+        represent 8 learners.
+    </div>
+
+    <h4>4. Bar charts</h4>
+    <p>
+        A bar chart uses rectangular bars to compare categories.
+        The height or length of each bar represents the quantity.
+    </p>
+
+    <h4>5. Interpreting data</h4>
+    <p>
+        When reading a chart, look for the largest value, smallest
+        value, differences between values and the total.
+    </p>
+
+    <h4>Class activity</h4>
+    <div class="activity">
+        Ask the class to vote for their favourite school subject.
+        Record the results in a table and create a bar chart together.
+    </div>
+
+    <h4>Practice questions</h4>
+    <p>Use the fruit information above.</p>
+    <ol>
+        <li>Which fruit is the most popular?</li>
+        <li>Which fruit is the least popular?</li>
+        <li>How many learners chose bananas?</li>
+        <li>How many learners were asked in total?</li>
+        <li>How many more learners chose bananas than oranges?</li>
+    </ol>
+
+    <div class="teacher-answer">
+        <button onclick="toggleAnswer(this)">Show teacher answers</button>
+        <div class="answer-content">
+            1. Bananas<br>
+            2. Oranges<br>
+            3. 8 learners<br>
+            4. 24 learners<br>
+            5. 4 learners
+        </div>
+    </div>
+
+    <label class="complete-row">
+        <input type="checkbox" class="lesson-check" onchange="updateProgress()">
+        Mark lesson as completed
+    </label>
+</div>
+</article>
+
+<!-- LESSON 13 -->
+
+<article class="lesson">
+<button class="lesson-header" onclick="toggleLesson(this)">
+    <div class="lesson-title">
+        <span class="lesson-number">13</span>
+        <div>
+            <h3>Chance and Probability</h3>
+            <small>Describing how likely an event is</small>
+        </div>
+    </div>
+    <span class="arrow">⌄</span>
+</button>
+
+<div class="lesson-content">
+    <h4>Learning objectives</h4>
+    <ul>
+        <li>Understand that probability describes the likelihood of an event.</li>
+        <li>Use everyday words to describe chance.</li>
+        <li>Recognise certain, impossible, likely and unlikely events.</li>
+    </ul>
+
+    <h4>1. What is probability?</h4>
+    <p>
+        Probability is the study of how likely something is to happen.
+        We use it to describe the chance of an event occurring.
+    </p>
+
+    <h4>2. Words used to describe chance</h4>
+    <ul>
+        <li><strong>Certain:</strong> An event that will definitely happen.</li>
+        <li><strong>Impossible:</strong> An event that cannot happen.</li>
+        <li><strong>Likely:</strong> An event that has a good chance of happening.</li>
+        <li><strong>Unlikely:</strong> An event that has a small chance of happening.</li>
+        <li><strong>Even chance:</strong> An event that is equally likely to happen or not happen.</li>
+    </ul>
+
+    <div class="example">
+        <strong>Examples:</strong><br>
+        The sun will rise tomorrow: certain.<br>
+        A normal six-sided die will show 9: impossible.<br>
+        A fair coin will land on heads: an even chance.
+    </div>
+
+    <h4>3. Simple probability experiments</h4>
+    <p>
+        We can explore chance by tossing a coin, rolling a die
+        or choosing a coloured counter from a bag.
+        Repeating an experiment helps us observe the results.
+    </p>
+
+    <h4>Class activity</h4>
+    <div class="activity">
+        Toss a coin 20 times. Record how often it lands on heads
+        and tails. Discuss whether the results were equal and
+        why results can vary in a small experiment.
+    </div>
+
+    <h4>Practice questions</h4>
+    <ol>
+        <li>Is rolling a 7 on a standard six-sided die certain or impossible?</li>
+        <li>Is getting heads when tossing a fair coin an even chance?</li>
+        <li>What word describes an event that will definitely happen?</li>
+        <li>Give one example of an unlikely event.</li>
+    </ol>
+
+    <div class="teacher-answer">
+        <button onclick="toggleAnswer(this)">Show teacher answers</button>
+        <div class="answer-content">
+            1. Impossible<br>
+            2. Yes<br>
+            3. Certain<br>
+            4. Answers may vary; accept a sensible example.
+        </div>
+    </div>
+
+    <label class="complete-row">
+        <input type="checkbox" class="lesson-check" onchange="updateProgress()">
+        Mark lesson as completed
+    </label>
+</div>
+</article>
+
+<!-- THINKING -->
+
+<div class="section-heading" id="thinking">
+    <h2>04. Thinking and Working Mathematically</h2>
+    <p>Explain ideas, investigate patterns and solve problems.</p>
+</div>
+
+<!-- LESSON 14 -->
+
+<article class="lesson">
+<button class="lesson-header" onclick="toggleLesson(this)">
+    <div class="lesson-title">
+        <span class="lesson-number">14</span>
+        <div>
+            <h3>Mathematical Reasoning and Problem-Solving</h3>
+            <small>Learning to think like a mathematician</small>
+        </div>
+    </div>
+    <span class="arrow">⌄</span>
+</button>
+
+<div class="lesson-content">
+    <h4>Learning objectives</h4>
+    <ul>
+        <li>Recognise patterns and relationships.</li>
+        <li>Explain mathematical ideas clearly.</li>
+        <li>Choose suitable strategies to solve problems.</li>
+        <li>Check answers and explain why they make sense.</li>
+        <li>Discuss different ways of reaching a solution.</li>
+    </ul>
+
+    <h4>1. Looking for patterns</h4>
+    <p>
+        A pattern is a sequence that follows a rule.
+        Finding the rule helps us predict what comes next.
+    </p>
+
+    <div class="example">
+        5, 10, 15, 20, 25, ...<br>
+        Rule: Add 5 each time.<br>
+        Next number: 30.
+    </div>
+
+    <h4>2. Explaining mathematical thinking</h4>
+    <p>
+        A mathematician does not only give an answer.
+        They explain how they found it and why their method works.
+    </p>
+
+    <h4>3. Choosing a strategy</h4>
+    <p>
+        Different problems may need different strategies.
+        Learners can draw a diagram, make a table, look for a pattern,
+        use a calculation or break a problem into smaller steps.
+    </p>
+
+    <h4>4. Checking an answer</h4>
+    <p>
+        Always ask whether an answer is reasonable.
+        Estimation and inverse operations can help check calculations.
+    </p>
+
+    <h4>Class investigation</h4>
+    <div class="activity">
+        A school has 4 classes. Each class has 28 learners.
+        How many learners are there altogether?
+
+        Ask learners to solve the problem in at least two ways
+        and explain which method they prefer.
+    </div>
+
+    <h4>Practice questions</h4>
+    <ol>
+        <li>Continue the pattern: 4, 8, 12, 16, ___, ___.</li>
+        <li>A box holds 6 pencils. How many pencils are in 9 boxes?</li>
+        <li>Explain one way to check a subtraction answer.</li>
+        <li>There are 36 learners. They form groups of 4. How many groups are made?</li>
+    </ol>
+
+    <div class="teacher-answer">
+        <button onclick="toggleAnswer(this)">Show teacher answers</button>
+        <div class="answer-content">
+            1. 20, 24<br>
+            2. 54 pencils<br>
+            3. Use addition to check the subtraction, or use another valid method.<br>
+            4. 9 groups
+        </div>
+    </div>
+
+    <label class="complete-row">
+        <input type="checkbox" class="lesson-check" onchange="updateProgress()">
+        Mark lesson as completed
+    </label>
+</div>
+</article>
+
+</main>
+</div>
+
+<footer>
+    <h3>Brainy Bugs Math ✿</h3>
+    <p>Making mathematics meaningful, enjoyable and accessible.</p>
+    <p>Year 4 · Cambridge Primary Mathematics · Stage 4</p>
+</footer>
+
+<script>
+/* OPEN AND CLOSE LESSONS */
+
+function toggleLesson(button) {
+    const lesson = button.closest('.lesson');
+    lesson.classList.toggle('open');
+}
+
+/* SHOW TEACHER ANSWERS */
+
+function toggleAnswer(button) {
+    const answer = button.nextElementSibling;
+    answer.classList.toggle('show');
+
+    button.textContent = answer.classList.contains('show')
+        ? 'Hide teacher answers'
+        : 'Show teacher answers';
+}
+
+/* LESSON PROGRESS */
+
+function updateProgress() {
+    const checks = document.querySelectorAll('.lesson-check');
+    const completed = document.querySelectorAll('.lesson-check:checked').length;
+    const total = checks.length;
+
+    const percentage = total === 0
+        ? 0
+        : (completed / total) * 100;
+
+    document.getElementById('progressFill').style.width =
+        percentage + '%';
+
+    document.getElementById('progressText').textContent =
+        completed + ' of ' + total + ' lessons completed';
+}
+
+/* ADD A VIDEO LESSON TO EVERY TOPIC */
+
+function addVideoLessons() {
+    const lessons = document.querySelectorAll('.lesson');
+
+    lessons.forEach(function(lesson) {
+        const lessonContent = lesson.querySelector('.lesson-content');
+        const lessonTitle = lesson.querySelector('.lesson-title h3');
+
+        if (!lessonContent || !lessonTitle) return;
+
+        // Prevent duplicate video sections.
+        if (lessonContent.querySelector('.video-lesson')) return;
+
+        const topic = lessonTitle.textContent.trim();
+        const searchQuery = 'Year 4 mathematics ' + topic + ' explained for kids';
+        const youtubeURL =
+            'https://www.youtube.com/results?search_query=' +
+            encodeURIComponent(searchQuery);
+
+        const videoSection = document.createElement('div');
+        videoSection.className = 'video-lesson';
+
+        videoSection.innerHTML = `
+            <h4>🎥 Watch and Learn</h4>
+            <p>
+                Watch a video lesson about <strong>${topic}</strong>
+                to understand the topic in a different way.
+            </p>
+            <a
+                class="video-link"
+                href="${youtubeURL}"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                ▶ Find video lessons
+            </a>
+        `;
+
+        const completeRow = lessonContent.querySelector('.complete-row');
+
+        if (completeRow) {
+            lessonContent.insertBefore(videoSection, completeRow);
+        } else {
+            lessonContent.appendChild(videoSection);
+        }
+    });
+}
+
+/* OPEN ALL LESSONS BEFORE PRINTING */
+
+window.addEventListener('beforeprint', function() {
+    document.querySelectorAll('.lesson').forEach(function(lesson) {
+        lesson.classList.add('open');
+    });
+});
+
+/* RUN THE VIDEO-SECTION FUNCTION */
+
+document.addEventListener('DOMContentLoaded', function() {
+    addVideoLessons();
+    updateProgress();
+});
+</script>
+
+</body>
+</html>

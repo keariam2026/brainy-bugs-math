@@ -1,0 +1,689 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Post Homework | Brainy Bugs Math</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --cream: #fffaf3;
+    --sage: #a9b99a;
+    --dark-sage: #65775b;
+    --mint: #e5f0e4;
+    --pink: #f5dce0;
+    --yellow: #f8edc9;
+    --ink: #354333;
+    --muted: #899184;
+    --white: #ffffff;
+    --shadow: 0 8px 25px rgba(80,100,70,0.08);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 7%;
+    background: white;
+    border-bottom: 1px solid #edf0e8;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    font-weight: 700;
+    color: var(--dark-sage);
+}
+
+.logo span {
+    color: #d49ba6;
+}
+
+.back-link {
+    color: var(--dark-sage);
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.container {
+    max-width: 850px;
+    margin: auto;
+    padding: 40px 22px 70px;
+}
+
+.intro {
+    margin-bottom: 28px;
+}
+
+.intro small {
+    color: var(--dark-sage);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.intro h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(29px, 5vw, 39px);
+    margin: 10px 0;
+}
+
+.intro p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.form-card {
+    background: white;
+    padding: 32px;
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+}
+
+.form-section {
+    margin-bottom: 25px;
+}
+
+.form-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 21px;
+    margin-bottom: 18px;
+}
+
+label {
+    display: block;
+    font-weight: 700;
+    font-size: 13px;
+    margin-bottom: 9px;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #e4e9df;
+    border-radius: 11px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--ink);
+    background: #fffefa;
+    outline: none;
+    transition: 0.2s;
+}
+
+input:focus, textarea:focus, select:focus {
+    border-color: var(--sage);
+    box-shadow: 0 0 0 3px rgba(169,185,154,0.15);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 110px;
+    line-height: 1.6;
+}
+
+.field {
+    margin-bottom: 19px;
+}
+
+.two-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.question-box {
+    background: var(--mint);
+    padding: 20px;
+    border-radius: 14px;
+    margin-bottom: 15px;
+}
+
+.question-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 13px;
+}
+
+.question-header strong {
+    font-size: 14px;
+}
+
+.remove-btn {
+    border: none;
+    background: transparent;
+    color: #a45f6d;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.add-btn {
+    background: var(--pink);
+    color: #80515c;
+    border: none;
+    padding: 11px 16px;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.upload-area {
+    border: 2px dashed #cbd7c3;
+    border-radius: 14px;
+    padding: 25px 15px;
+    text-align: center;
+    background: #fbfdf9;
+}
+
+.upload-area p {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 7px 0 12px;
+}
+
+.upload-area input {
+    border: none;
+    background: transparent;
+    max-width: 100%;
+}
+
+.file-name {
+    color: var(--dark-sage);
+    font-size: 12px;
+    margin-top: 10px;
+    overflow-wrap: anywhere;
+}
+
+.preview {
+    background: var(--yellow);
+    padding: 20px;
+    border-radius: 14px;
+    margin-top: 25px;
+    display: none;
+}
+
+.preview h3 {
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 12px;
+}
+
+.preview p {
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 5px 0;
+    overflow-wrap: anywhere;
+}
+
+.buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+button.submit-btn {
+    background: var(--dark-sage);
+    color: white;
+    border: none;
+    padding: 14px 23px;
+    border-radius: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    flex: 1;
+}
+
+button.preview-btn {
+    background: var(--pink);
+    color: #80515c;
+    border: none;
+    padding: 14px 23px;
+    border-radius: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.message {
+    margin-top: 15px;
+    font-size: 13px;
+    color: var(--dark-sage);
+    line-height: 1.6;
+    display: none;
+}
+
+footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    padding: 25px;
+}
+
+@media(max-width: 600px) {
+    header {
+        padding: 18px 5%;
+    }
+
+    .form-card {
+        padding: 22px 17px;
+    }
+
+    .two-columns {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .buttons {
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="index.html" class="logo">Brainy Bugs<span>.</span></a>
+    <a href="teacher-dashboard.html" class="back-link">← Dashboard</a>
+</header>
+
+<main class="container">
+
+    <section class="intro">
+        <small>Teacher Portal · Year 1</small>
+        <h1>Create New Homework ✏️</h1>
+        <p>
+            Prepare a fun learning activity for your students.
+            Add instructions, questions, and a deadline.
+        </p>
+    </section>
+
+    <form class="form-card" id="homeworkForm">
+
+        <section class="form-section">
+            <h2>Assignment Details</h2>
+
+            <div class="field">
+                <label for="title">Homework Title *</label>
+                <input type="text" id="title" placeholder="e.g. Counting Numbers 1–20" required>
+            </div>
+
+            <div class="field">
+                <label for="description">Instructions *</label>
+                <textarea id="description" placeholder="Explain what students should do..." required></textarea>
+            </div>
+
+            <div class="two-columns">
+                <div class="field">
+                    <label for="topic">Math Topic *</label>
+                    <select id="topic" required>
+                        <option value="">Choose a topic</option>
+                        <option>Numbers and Counting</option>
+                        <option>Addition and Subtraction</option>
+                        <option>Multiplication and Division</option>
+                        <option>Fractions</option>
+                        <option>Shapes and Geometry</option>
+                        <option>Measurement</option>
+                        <option>Patterns</option>
+                        <option>Data and Statistics</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="deadline">Submission Deadline *</label>
+                    <input type="datetime-local" id="deadline" required>
+                </div>
+            </div>
+        </section>
+
+        <section class="form-section">
+            <h2>Homework Questions</h2>
+            <div id="questionsContainer"></div>
+
+            <button type="button" class="add-btn" id="addQuestion">
+                + Add Question
+            </button>
+        </section>
+
+        <section class="form-section">
+            <h2>Attach Learning Material</h2>
+
+            <div class="upload-area">
+                <div style="font-size:30px;">📎</div>
+                <strong>Upload a PDF or image</strong>
+                <p>Choose a worksheet or helpful learning material.</p>
+                <input type="file" id="attachment" accept=".pdf,.png,.jpg,.jpeg,.webp">
+                <div class="file-name" id="fileName">No file selected</div>
+            </div>
+        </section>
+
+        <div class="preview" id="preview">
+            <h3>Homework Preview 🌷</h3>
+            <p><strong>Title:</strong> <span id="previewTitle"></span></p>
+            <p><strong>Instructions:</strong> <span id="previewDescription"></span></p>
+            <p><strong>Topic:</strong> <span id="previewTopic"></span></p>
+            <p><strong>Deadline:</strong> <span id="previewDeadline"></span></p>
+            <div id="previewQuestions"></div>
+            <p><strong>Attachment:</strong> <span id="previewAttachment"></span></p>
+        </div>
+
+        <div class="buttons">
+            <button type="button" class="preview-btn" id="previewButton">
+                Preview Homework
+            </button>
+
+            <button type="submit" class="submit-btn">
+                Post Homework →
+            </button>
+        </div>
+
+        <div class="message" id="message" role="status"></div>
+
+    </form>
+
+</main>
+
+<footer>
+    Made with ♡ for little learners | Brainy Bugs Math
+</footer>
+
+
+<script type="module">
+import { supabase } from "./supabase.js";
+
+const form = document.getElementById("homeworkForm");
+const questionsContainer = document.getElementById("questionsContainer");
+const addQuestionButton = document.getElementById("addQuestion");
+const attachment = document.getElementById("attachment");
+const fileName = document.getElementById("fileName");
+const preview = document.getElementById("preview");
+const message = document.getElementById("message");
+
+let teacher = null;
+let questionNumber = 0;
+
+function showMessage(text, success = false) {
+    message.style.display = "block";
+    message.textContent = text;
+    message.style.color = success ? "#65775b" : "#a45f6d";
+    message.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+function addQuestion() {
+    questionNumber++;
+
+    const box = document.createElement("div");
+    box.className = "question-box";
+
+    box.innerHTML = `
+        <div class="question-header">
+            <strong>Question ${questionNumber}</strong>
+            <button type="button" class="remove-btn">Remove</button>
+        </div>
+
+        <div class="field">
+            <label>Question</label>
+            <textarea class="question-input"
+                placeholder="Write your question here..." required></textarea>
+        </div>
+
+        <div class="field">
+            <label>Expected Answer (optional)</label>
+            <input type="text" class="answer-input"
+                placeholder="Enter the expected answer">
+        </div>
+    `;
+
+    box.querySelector(".remove-btn").addEventListener("click", () => {
+        box.remove();
+        renumberQuestions();
+    });
+
+    questionsContainer.appendChild(box);
+}
+
+function renumberQuestions() {
+    const boxes = questionsContainer.querySelectorAll(".question-box");
+
+    boxes.forEach((box, index) => {
+        box.querySelector(".question-header strong").textContent =
+            `Question ${index + 1}`;
+    });
+
+    questionNumber = boxes.length;
+}
+
+function getQuestions() {
+    return [...questionsContainer.querySelectorAll(".question-box")].map(box => ({
+        question: box.querySelector(".question-input").value.trim(),
+        answer: box.querySelector(".answer-input").value.trim()
+    }));
+}
+
+function validateForm() {
+    const title = document.getElementById("title").value.trim();
+    const description = document.getElementById("description").value.trim();
+    const topic = document.getElementById("topic").value;
+    const deadline = document.getElementById("deadline").value;
+    const questions = getQuestions();
+
+    if (!title || !description || !topic || !deadline) {
+        showMessage("Please complete all required assignment details.");
+        return false;
+    }
+
+    if (new Date(deadline).getTime() <= Date.now()) {
+        showMessage("Please choose a future submission deadline.");
+        return false;
+    }
+
+    if (!questions.length || questions.some(q => !q.question)) {
+        showMessage("Please add at least one complete homework question.");
+        return false;
+    }
+
+    if (attachment.files.length > 0) {
+        showMessage("File uploads are not connected yet. Please remove the attachment for now. We'll connect file storage next.");
+        return false;
+    }
+
+    return true;
+}
+
+function showPreview() {
+    if (!validateForm()) return false;
+
+    const title = document.getElementById("title").value.trim();
+    const description = document.getElementById("description").value.trim();
+    const topic = document.getElementById("topic").value;
+    const deadline = document.getElementById("deadline").value;
+    const questions = getQuestions();
+
+    document.getElementById("previewTitle").textContent = title;
+    document.getElementById("previewDescription").textContent = description;
+    document.getElementById("previewTopic").textContent = topic;
+    document.getElementById("previewDeadline").textContent =
+        new Date(deadline).toLocaleString();
+
+    document.getElementById("previewAttachment").textContent =
+        "None";
+
+    const previewQuestions = document.getElementById("previewQuestions");
+    previewQuestions.replaceChildren();
+
+    questions.forEach((q, index) => {
+        const p = document.createElement("p");
+        p.textContent = `Question ${index + 1}: ${q.question}`;
+        previewQuestions.appendChild(p);
+    });
+
+    preview.style.display = "block";
+    preview.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+    return true;
+}
+
+async function loadTeacher() {
+    const { data: authData, error: authError } =
+        await supabase.auth.getUser();
+
+    if (authError || !authData.user) {
+        window.location.replace("teacher-login.html");
+        return false;
+    }
+
+    const { data: profile, error } = await supabase
+        .from("profiles")
+        .select("id, full_name, role, approved, assigned_year")
+        .eq("id", authData.user.id)
+        .single();
+
+    if (error || !profile ||
+        profile.role !== "teacher" ||
+        profile.approved !== true ||
+        !profile.assigned_year) {
+
+        await supabase.auth.signOut();
+        window.location.replace("teacher-login.html");
+        return false;
+    }
+
+    teacher = profile;
+
+    document.querySelector(".intro small").textContent =
+        `Teacher Portal · Year ${profile.assigned_year}`;
+
+    return true;
+}
+
+addQuestionButton.addEventListener("click", addQuestion);
+addQuestion();
+
+attachment.addEventListener("change", () => {
+    const file = attachment.files[0];
+
+    if (!file) {
+        fileName.textContent = "No file selected";
+        return;
+    }
+
+    const allowedTypes = [
+        "application/pdf",
+        "image/png",
+        "image/jpeg",
+        "image/webp"
+    ];
+
+    if (!allowedTypes.includes(file.type)) {
+        attachment.value = "";
+        fileName.textContent = "Please choose a PDF or image file.";
+        return;
+    }
+
+    fileName.textContent = "Selected: " + file.name;
+});
+
+document.getElementById("previewButton").addEventListener("click", () => {
+    showPreview();
+});
+
+form.addEventListener("submit", async event => {
+    event.preventDefault();
+
+    if (!teacher) {
+        showMessage("Your teacher account could not be verified. Please sign in again.");
+        return;
+    }
+
+    if (!showPreview()) return;
+
+    const submitButton = form.querySelector(".submit-btn");
+    submitButton.disabled = true;
+    submitButton.textContent = "Publishing...";
+
+    try {
+        const title = document.getElementById("title").value.trim();
+        const description = document.getElementById("description").value.trim();
+        const topic = document.getElementById("topic").value;
+        const deadline = document.getElementById("deadline").value;
+
+        // Only save questions here.
+        // Expected answers will be stored separately with teacher-only access.
+        const questions = getQuestions().map(q => ({
+            question: q.question
+        }));
+
+        const { data, error } = await supabase
+            .from("assignments")
+            .insert({
+                teacher_id: teacher.id,
+                year_level: teacher.assigned_year,
+                title: title,
+                instructions: description,
+                topic: topic,
+                due_at: new Date(deadline).toISOString(),
+                questions: questions
+            })
+            .select()
+            .single();
+
+        if (error) throw error;
+
+        showMessage(
+            "Your homework has been successfully published for Year " +
+            teacher.assigned_year + "! 🌷",
+            true
+        );
+
+        form.reset();
+        questionsContainer.replaceChildren();
+        questionNumber = 0;
+        addQuestion();
+
+        fileName.textContent = "No file selected";
+        preview.style.display = "none";
+
+        console.log("Published assignment:", data);
+
+    } catch (error) {
+        console.error("Homework publishing error:", error);
+
+        showMessage(
+            "Could not publish homework: " + error.message
+        );
+
+    } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = "Post Homework →";
+    }
+});
+
+await loadTeacher();
+
+</script>
+
+</body>
+</html>

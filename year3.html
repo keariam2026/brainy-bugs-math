@@ -1,0 +1,1191 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Year 3 Mathematics | Brainy Bugs</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+
+:root {
+    --cream: #fffdf7;
+    --background: #faf8f0;
+    --peach: #f5e1d5;
+    --sage: #dce9dd;
+    --green: #52745e;
+    --dark: #314b3a;
+    --text: #45574c;
+    --muted: #87948a;
+    --border: #e5e8dc;
+    --yellow: #f8edc9;
+    --white: #ffffff;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    background: var(--background);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    line-height: 1.7;
+}
+
+header {
+    height: 74px;
+    background: rgba(255,253,247,0.97);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 7%;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    color: var(--green);
+    font-size: 23px;
+    font-weight: bold;
+}
+
+header nav { display: flex; gap: 27px; }
+
+header nav a {
+    text-decoration: none;
+    color: var(--dark);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+header nav a:hover { color: #c58c70; }
+
+.hero {
+    margin: 35px auto;
+    width: 86%;
+    background: var(--peach);
+    border-radius: 25px;
+    padding: 55px 7%;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::after {
+    content: "✿";
+    position: absolute;
+    right: 7%;
+    top: 10px;
+    font-size: 120px;
+    color: rgba(255,255,255,0.45);
+}
+
+.eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: #98745f;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    color: var(--dark);
+    font-size: clamp(35px, 5vw, 55px);
+    margin: 12px 0;
+}
+
+.hero p {
+    max-width: 570px;
+    color: #6f756b;
+    font-size: 15px;
+}
+
+.hero-tag {
+    display: inline-block;
+    margin-top: 20px;
+    background: var(--cream);
+    padding: 8px 17px;
+    border-radius: 30px;
+    color: var(--green);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.intro-cards {
+    width: 86%;
+    margin: 30px auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 17px;
+}
+
+.intro-card {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    padding: 20px;
+}
+
+.intro-card span { font-size: 25px; }
+
+.intro-card h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--green);
+    margin: 8px 0 4px;
+}
+
+.intro-card p {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.main-layout {
+    width: 89%;
+    margin: 45px auto;
+    display: grid;
+    grid-template-columns: 245px minmax(0, 1fr);
+    gap: 30px;
+    align-items: start;
+}
+
+.sidebar {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 23px;
+    position: sticky;
+    top: 95px;
+}
+
+.sidebar h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--green);
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+.sidebar nav { display: block; }
+
+.sidebar nav a {
+    display: block;
+    text-decoration: none;
+    color: #718276;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    margin: 4px 0;
+}
+
+.sidebar nav a:hover {
+    background: var(--sage);
+    color: var(--dark);
+}
+
+.progress-area {
+    border-top: 1px solid var(--border);
+    margin-top: 20px;
+    padding-top: 18px;
+}
+
+.progress-area p {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.progress-track {
+    background: #edf0e8;
+    height: 8px;
+    border-radius: 20px;
+    margin: 10px 0;
+    overflow: hidden;
+}
+
+.progress-fill {
+    width: 0%;
+    height: 100%;
+    background: var(--green);
+    transition: 0.3s;
+}
+
+#progressText {
+    font-size: 12px;
+    color: var(--green);
+    font-weight: 700;
+}
+
+.content { min-width: 0; }
+
+.section-heading {
+    background: var(--sage);
+    padding: 24px;
+    border-radius: 18px;
+    margin-bottom: 20px;
+    scroll-margin-top: 95px;
+}
+
+.section-heading h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--dark);
+    font-size: 25px;
+}
+
+.section-heading p {
+    color: #718276;
+    font-size: 13px;
+}
+
+.lesson {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    margin-bottom: 17px;
+    overflow: hidden;
+    scroll-margin-top: 95px;
+}
+
+.lesson summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 19px 21px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.lesson summary::-webkit-details-marker { display: none; }
+
+.lesson-number {
+    background: var(--sage);
+    color: var(--green);
+    min-width: 37px;
+    height: 37px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.lesson-title { flex: 1; }
+
+.lesson-title strong {
+    display: block;
+    color: var(--dark);
+    font-size: 14px;
+}
+
+.lesson-title small {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.arrow {
+    color: var(--green);
+    font-size: 17px;
+}
+
+.lesson[open] .arrow { transform: rotate(180deg); }
+
+.lesson-body {
+    border-top: 1px solid var(--border);
+    padding: 25px;
+}
+
+.lesson-body h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--green);
+    font-size: 18px;
+    margin: 20px 0 8px;
+}
+
+.lesson-body h3:first-child { margin-top: 0; }
+
+.lesson-body p,
+.lesson-body li {
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.lesson-body ul,
+.lesson-body ol {
+    padding-left: 22px;
+    margin: 8px 0 15px;
+}
+
+.example {
+    background: #f0f5ed;
+    border-left: 4px solid #86a58b;
+    border-radius: 10px;
+    padding: 15px 18px;
+    margin: 14px 0;
+    font-size: 13px;
+}
+
+.example strong { color: var(--green); }
+
+.activity {
+    background: #fff4e9;
+    border-radius: 12px;
+    padding: 16px;
+    margin: 15px 0;
+}
+
+.activity h4 {
+    color: #a57459;
+    margin-bottom: 5px;
+    font-size: 13px;
+}
+
+.practice {
+    background: #f9f3d9;
+    border-radius: 12px;
+    padding: 17px;
+    margin: 15px 0;
+}
+
+.practice h4 {
+    color: #887340;
+    margin-bottom: 8px;
+}
+
+.practice h4:not(:first-child) { margin-top: 17px; }
+
+.answer { margin-top: 12px; }
+
+.answer summary {
+    cursor: pointer;
+    color: var(--green);
+    font-size: 12px;
+    font-weight: bold;
+    padding: 7px 0;
+}
+
+.answer p { padding: 8px 0; }
+
+.video-lesson {
+    background: #edf3e9;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 17px;
+    margin: 18px 0;
+}
+
+.video-lesson h4 {
+    color: var(--green);
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+.video-lesson p {
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+.video-lesson a {
+    display: inline-block;
+    background: var(--green);
+    color: var(--cream);
+    text-decoration: none;
+    padding: 9px 15px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    transition: 0.2s;
+}
+
+.video-lesson a:hover { background: var(--dark); }
+
+.complete-label {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--green);
+    font-size: 12px;
+    font-weight: 700;
+    margin-top: 20px;
+}
+
+.complete-label input {
+    accent-color: var(--green);
+    width: 16px;
+    height: 16px;
+}
+
+.teacher-note {
+    background: var(--sage);
+    border-radius: 15px;
+    padding: 20px;
+    margin-top: 25px;
+}
+
+.teacher-note h3 {
+    color: var(--dark);
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 7px;
+}
+
+.teacher-note p { font-size: 13px; }
+
+footer {
+    background: #e7eee4;
+    text-align: center;
+    padding: 35px 15px;
+    margin-top: 65px;
+    color: var(--green);
+}
+
+footer h2 {
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 5px;
+}
+
+footer p { font-size: 12px; }
+
+@media(max-width: 850px) {
+    .main-layout { grid-template-columns: 1fr; }
+    .sidebar { position: static; }
+    .sidebar nav {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 4px;
+    }
+    .intro-cards { grid-template-columns: 1fr; }
+    .hero { width: 90%; }
+}
+
+@media(max-width: 520px) {
+    header { padding: 0 5%; }
+    header nav { gap: 12px; }
+    header nav a { font-size: 10px; }
+    .main-layout, .intro-cards { width: 90%; }
+    .lesson-body { padding: 18px; }
+    .sidebar nav { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Brainy Bugs.</div>
+    <nav>
+        <a href="index.html">HOME</a>
+        <a href="index.html#about">ABOUT</a>
+        <a href="index.html#contact">CONTACT</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="eyebrow">Brainy Bugs Mathematics Library</div>
+    <h1>Welcome to Year 3!</h1>
+    <p>
+        Discover the wonderful world of mathematics.
+        Explore numbers, shapes, measurements and data
+        through clear explanations, examples and activities.
+    </p>
+    <span class="hero-tag">Cambridge Primary Mathematics · Stage 3</span>
+</section>
+
+<section class="intro-cards">
+    <div class="intro-card">
+        <span>🔢</span>
+        <h3>Number</h3>
+        <p>Build confidence with numbers, calculations and fractions.</p>
+    </div>
+    <div class="intro-card">
+        <span>📐</span>
+        <h3>Geometry & Measure</h3>
+        <p>Explore shapes, length, time, money and measurement.</p>
+    </div>
+    <div class="intro-card">
+        <span>📊</span>
+        <h3>Statistics</h3>
+        <p>Collect information, organise data and understand graphs.</p>
+    </div>
+</section>
+
+<div class="main-layout">
+
+<aside class="sidebar">
+    <h2>Year 3 Learning Guide</h2>
+    <nav>
+        <a href="#number">01 · Number</a>
+        <a href="#geometry">02 · Geometry & Measure</a>
+        <a href="#statistics">03 · Statistics</a>
+        <a href="#thinking">04 · Mathematical Thinking</a>
+    </nav>
+    <div class="progress-area">
+        <p>Your lesson progress</p>
+        <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div id="progressText">0 of 12 lessons completed</div>
+    </div>
+</aside>
+
+<main class="content">
+
+<div class="section-heading" id="number">
+    <h2>01. Number</h2>
+    <p>Understand numbers, recognise patterns and become confident with calculations.</p>
+</div>
+
+<!-- LESSON 1 -->
+<details class="lesson">
+<summary>
+    <span class="lesson-number">01</span>
+    <span class="lesson-title">
+        <strong>Numbers to 1,000 and Place Value</strong>
+        <small>Understanding hundreds, tens and units</small>
+    </span>
+    <span class="arrow">⌄</span>
+</summary>
+<div class="lesson-body">
+
+<h3>Learning objectives</h3>
+<ul>
+<li>Read and write numbers to at least 1,000.</li>
+<li>Understand the value of each digit in a three-digit number.</li>
+<li>Partition numbers into hundreds, tens and units.</li>
+<li>Compare and order numbers.</li>
+</ul>
+
+<h3>1. What is place value?</h3>
+<p>Place value tells us what a digit is worth because of its position in a number. A three-digit number has hundreds, tens and units.</p>
+
+<div class="example">
+<strong>Example: 462</strong><br>
+4 is in the hundreds place = 400<br>
+6 is in the tens place = 60<br>
+2 is in the units place = 2<br><br>
+Therefore: 462 = 400 + 60 + 2
+</div>
+
+<h3>2. Reading and writing numbers</h3>
+<p>Numbers can be written using digits or words. For example, 325 is written as three hundred and twenty-five.</p>
+
+<h3>3. Comparing numbers</h3>
+<p>We use these symbols to compare numbers:</p>
+<ul>
+<li>&gt; means greater than.</li>
+<li>&lt; means less than.</li>
+<li>= means equal to.</li>
+</ul>
+
+<div class="example">
+<strong>Example:</strong><br>
+583 &gt; 358 because 5 hundreds is greater than 3 hundreds.<br>
+214 &lt; 241 because 1 ten is less than 4 tens.
+</div>
+
+<h3>4. Ordering numbers</h3>
+<p>Ordering means arranging numbers from smallest to largest or from largest to smallest.</p>
+
+<div class="example">
+<strong>Example:</strong><br>
+Arrange 245, 125, 542 and 321 from smallest to largest.<br>
+Answer: 125, 245, 321, 542.
+</div>
+
+<div class="activity">
+<h4>Classroom activity</h4>
+Ask learners to make three-digit numbers using digit cards. They should identify the hundreds, tens and units in each number.
+</div>
+
+<div class="practice">
+<h4>Practice Questions — 10 Questions</h4>
+<h4>🟢 Low Achievers — Foundation</h4>
+<ol>
+<li>Write 245 in words.</li>
+<li>What is the value of 6 in 364?</li>
+<li>Partition 582 into hundreds, tens and units.</li>
+</ol>
+<h4>🟡 Medium Achievers — Developing</h4>
+<ol start="4">
+<li>Which number is greater: 472 or 427?</li>
+<li>Arrange 315, 153, 531 and 351 from smallest to largest.</li>
+<li>Write the number represented by 7 hundreds, 4 tens and 9 units.</li>
+</ol>
+<h4>🔴 High Achievers — Challenging</h4>
+<ol start="7">
+<li>I am a three-digit number. My hundreds digit is 5, my tens digit is 2 more than my hundreds digit, and my units digit is 3 less than my tens digit. What number am I?</li>
+<li>Use the digits 2, 5 and 8 to make the greatest and smallest possible three-digit numbers. Find their difference.</li>
+<li>A number has 6 hundreds, 3 tens and 4 units. What number must be added to make 700?</li>
+<li>Write three different three-digit numbers that have a value of 4 in the tens place. Put them in descending order.</li>
+</ol>
+<details class="answer">
+<summary>Show teacher answers</summary>
+<p>1. Two hundred and forty-five.</p>
+<p>2. 60.</p>
+<p>3. 500 + 80 + 2.</p>
+<p>4. 472.</p>
+<p>5. 153, 315, 351, 531.</p>
+<p>6. 749.</p>
+<p>7. 574.</p>
+<p>8. 852 − 258 = 594.</p>
+<p>9. 66.</p>
+<p>10. Answers vary. Examples: 140, 240, 340.</p>
+</details>
+</div>
+
+</div>
+</details>
+
+<!-- LESSON 2 -->
+<details class="lesson">
+<summary>
+    <span class="lesson-number">02</span>
+    <span class="lesson-title">
+        <strong>Counting, Number Patterns and Rounding</strong>
+        <small>Counting forwards, backwards and estimating</small>
+    </span>
+    <span class="arrow">⌄</span>
+</summary>
+<div class="lesson-body">
+
+<h3>Learning objectives</h3>
+<ul>
+<li>Count forwards and backwards in ones, tens and hundreds.</li>
+<li>Count in steps of 2, 3, 4 and 5.</li>
+<li>Find 1, 10 or 100 more or less than a number.</li>
+<li>Round two-digit numbers to the nearest 10.</li>
+<li>Round three-digit numbers to the nearest 100.</li>
+</ul>
+
+<h3>1. Counting in steps</h3>
+<p>Counting in steps means adding or subtracting the same amount each time.</p>
+
+<div class="example">
+<strong>Counting in 3s:</strong><br>
+3, 6, 9, 12, 15, 18, 21<br><br>
+<strong>Counting in 5s:</strong><br>
+5, 10, 15, 20, 25, 30
+</div>
+
+<h3>2. Finding more or less</h3>
+<div class="example">
+<strong>Example:</strong><br>
+10 more than 246 = 256<br>
+100 more than 246 = 346<br>
+10 less than 246 = 236<br>
+100 less than 246 = 146
+</div>
+
+<h3>3. Rounding to the nearest 10</h3>
+<p>When rounding a two-digit number to the nearest 10, look at the units digit.</p>
+<ul>
+<li>If the units digit is 0, 1, 2, 3 or 4, round down.</li>
+<li>If the units digit is 5, 6, 7, 8 or 9, round up.</li>
+</ul>
+
+<div class="example">
+<strong>Examples:</strong><br>
+32 rounds to 30.<br>
+47 rounds to 50.<br>
+65 rounds to 70.
+</div>
+
+<h3>4. Rounding to the nearest 100</h3>
+<p>For a three-digit number, look at the tens digit. If it is 0 to 4, round down. If it is 5 to 9, round up.</p>
+
+<div class="example">
+<strong>Examples:</strong><br>
+324 rounds to 300.<br>
+376 rounds to 400.<br>
+850 rounds to 900.
+</div>
+
+<h3>5. Number lines</h3>
+<p>A number line helps us see the position of a number between other numbers. A number can be placed between two multiples of 10 or two multiples of 100.</p>
+
+<div class="example">
+<strong>Example:</strong><br>
+The number 347 lies between 340 and 350.<br>
+It is closer to 350, so it rounds to 350.
+</div>
+
+<div class="practice">
+<h4>Practice Questions — 10 Questions</h4>
+<h4>🟢 Low Achievers — Foundation</h4>
+<ol>
+<li>Count forwards in 5s from 5 to 30.</li>
+<li>What is 10 more than 245?</li>
+<li>Round 42 to the nearest 10.</li>
+</ol>
+<h4>🟡 Medium Achievers — Developing</h4>
+<ol start="4">
+<li>Continue the pattern: 12, 16, 20, 24, __, __.</li>
+<li>What is 100 less than 638?</li>
+<li>Round 376 to the nearest 100.</li>
+</ol>
+<h4>🔴 High Achievers — Challenging</h4>
+<ol start="7">
+<li>A number pattern starts at 7 and increases by 6 each time. Write the first eight numbers.</li>
+<li>Find the missing number: 425, 450, 475, __, 525.</li>
+<li>A number rounds to 600 when rounded to the nearest 100. Give three possible numbers.</li>
+<li>Explain why 349 rounds to 300, but 350 rounds to 400 when rounding to the nearest 100.</li>
+</ol>
+<details class="answer">
+<summary>Show teacher answers</summary>
+<p>1. 5, 10, 15, 20, 25, 30.</p>
+<p>2. 255.</p>
+<p>3. 40.</p>
+<p>4. 28, 32.</p>
+<p>5. 538.</p>
+<p>6. 400.</p>
+<p>7. 7, 13, 19, 25, 31, 37, 43, 49.</p>
+<p>8. 500.</p>
+<p>9. Any three numbers from 550 to 649, such as 560, 600 and 640.</p>
+<p>10. 349 is below 350, so it rounds down. 350 is halfway and rounds up.</p>
+</details>
+</div>
+
+</div>
+</details>
+
+<!-- LESSON 3 -->
+<details class="lesson">
+<summary>
+    <span class="lesson-number">03</span>
+    <span class="lesson-title">
+        <strong>Addition and Subtraction</strong>
+        <small>Calculating with two-digit and three-digit numbers</small>
+    </span>
+    <span class="arrow">⌄</span>
+</summary>
+<div class="lesson-body">
+
+<h3>Learning objectives</h3>
+<ul>
+<li>Add and subtract numbers using suitable strategies.</li>
+<li>Understand the value of digits when calculating.</li>
+<li>Use mental methods and written methods.</li>
+<li>Solve addition and subtraction word problems.</li>
+</ul>
+
+<h3>1. Addition</h3>
+<p>Addition means combining two or more numbers to find a total. The answer is called the sum.</p>
+
+<div class="example">
+<strong>Example: 234 + 125</strong><br>
+234 + 100 = 334<br>
+334 + 20 = 354<br>
+354 + 5 = 359<br><br>
+Answer: 359.
+</div>
+
+<h3>2. Column addition</h3>
+<p>When using column addition, line up the hundreds, tens and units. Start adding from the units column.</p>
+
+<div class="example">
+<strong>Example:</strong><br>
+  246<br>
++ 132<br>
+-----<br>
+  378<br><br>
+Units: 6 + 2 = 8<br>
+Tens: 4 + 3 = 7<br>
+Hundreds: 2 + 1 = 3
+</div>
+
+<h3>3. Subtraction</h3>
+<p>Subtraction means taking one number away from another. The answer is called the difference.</p>
+
+<div class="example">
+<strong>Example: 568 − 234</strong><br>
+568 − 200 = 368<br>
+368 − 30 = 338<br>
+338 − 4 = 334<br><br>
+Answer: 334.
+</div>
+
+<h3>4. Checking answers</h3>
+<p>Addition and subtraction are related. We can check a subtraction answer by adding the difference to the number taken away.</p>
+
+<div class="example">
+<strong>Check:</strong><br>
+568 − 234 = 334<br>
+334 + 234 = 568.
+</div>
+
+<div class="activity">
+<h4>Classroom activity</h4>
+Give learners number cards. Ask them to create addition and subtraction questions and explain how they found their answers.
+</div>
+
+<div class="practice">
+<h4>Practice Questions — 10 Questions</h4>
+<h4>🟢 Low Achievers — Foundation</h4>
+<ol>
+<li>125 + 34 = ?</li>
+<li>268 − 45 = ?</li>
+<li>200 + 150 = ?</li>
+</ol>
+<h4>🟡 Medium Achievers — Developing</h4>
+<ol start="4">
+<li>346 + 237 = ?</li>
+<li>572 − 248 = ?</li>
+<li>A school has 235 books and receives 146 more. How many books does it have now?</li>
+</ol>
+<h4>🔴 High Achievers — Challenging</h4>
+<ol start="7">
+<li>A shop has 650 pencils. It sells 278 pencils. How many remain?</li>
+<li>Find the missing number: 385 + ___ = 720.</li>
+<li>A library has 425 storybooks and 368 information books. How many books does it have altogether?</li>
+<li>Calculate 800 − 356 + 124.</li>
+</ol>
+<details class="answer">
+<summary>Show teacher answers</summary>
+<p>1. 159.</p>
+<p>2. 223.</p>
+<p>3. 350.</p>
+<p>4. 583.</p>
+<p>5. 324.</p>
+<p>6. 381 books.</p>
+<p>7. 372 pencils.</p>
+<p>8. 335.</p>
+<p>9. 793 books.</p>
+<p>10. 568.</p>
+</details>
+</div>
+
+</div>
+</details>
+
+<!-- LESSON 4 -->
+<details class="lesson">
+<summary>
+    <span class="lesson-number">04</span>
+    <span class="lesson-title">
+        <strong>Multiplication and Division</strong>
+        <small>Equal groups, arrays and multiplication facts</small>
+    </span>
+    <span class="arrow">⌄</span>
+</summary>
+<div class="lesson-body">
+
+<h3>Learning objectives</h3>
+<ul>
+<li>Understand multiplication as repeated addition.</li>
+<li>Understand division as sharing and grouping.</li>
+<li>Use multiplication facts and related division facts.</li>
+<li>Multiply two-digit numbers by 10.</li>
+<li>Recognise when division leaves a remainder.</li>
+</ul>
+
+<h3>1. Understanding multiplication</h3>
+<p>Multiplication is a quick way of adding equal groups. The multiplication sign is ×.</p>
+
+<div class="example">
+<strong>Example:</strong><br>
+4 × 3 means 4 groups of 3.<br>
+3 + 3 + 3 + 3 = 12<br>
+Therefore, 4 × 3 = 12.
+</div>
+
+<h3>2. Multiplication facts</h3>
+<p>Multiplication tables help us calculate quickly. Practise the 2, 3, 4, 5 and 10 times tables.</p>
+
+<div class="example">
+<strong>Examples:</strong><br>
+3 × 4 = 12<br>
+5 × 6 = 30<br>
+4 × 7 = 28<br>
+10 × 8 = 80
+</div>
+
+<h3>3. Multiplying by 10</h3>
+<p>When a whole two-digit number is multiplied by 10, each digit moves one place to the left in the place-value chart. The number becomes ten times as large.</p>
+
+<div class="example">
+<strong>Example:</strong><br>
+24 × 10 = 240<br>
+36 × 10 = 360
+</div>
+
+<h3>4. Understanding division</h3>
+<p>Division means sharing into equal groups or finding how many groups of a certain size can be made.</p>
+
+<div class="example">
+<strong>Example:</strong><br>
+12 ÷ 3 = 4<br>
+If 12 pencils are shared equally between 3 learners, each learner receives 4 pencils.
+</div>
+
+<h3>5. Remainders</h3>
+<p>Sometimes a number cannot be shared equally. The amount left over is called the remainder.</p>
+
+<div class="example">
+<strong>Example:</strong><br>
+14 ÷ 3 = 4 remainder 2.<br>
+Three groups of 4 use 12 objects, leaving 2 objects.
+</div>
+
+<h3>6. Related multiplication and division facts</h3>
+<div class="example">
+<strong>Fact family:</strong><br>
+4 × 5 = 20<br>
+5 × 4 = 20<br>
+20 ÷ 5 = 4<br>
+20 ÷ 4 = 5
+</div>
+
+<div class="practice">
+<h4>Practice Questions — 10 Questions</h4>
+<h4>🟢 Low Achievers — Foundation</h4>
+<ol>
+<li>3 × 4 = ?</li>
+<li>5 × 6 = ?</li>
+<li>20 ÷ 4 = ?</li>
+</ol>
+<h4>🟡 Medium Achievers — Developing</h4>
+<ol start="4">
+<li>8 × 7 = ?</li>
+<li>36 ÷ 6 = ?</li>
+<li>24 × 10 = ?</li>
+</ol>
+<h4>🔴 High Achievers — Challenging</h4>
+<ol start="7">
+<li>There are 8 boxes with 9 crayons in each box. How many crayons are there altogether?</li>
+<li>45 sweets are shared equally among 5 children. How many sweets does each child receive?</li>
+<li>Calculate 63 ÷ 7 + 6 × 4.</li>
+<li>There are 38 learners. Each table seats 4 learners. How many full tables can be filled, and how many learners will remain?</li>
+</ol>
+<details class="answer">
+<summary>Show teacher answers</summary>
+<p>1. 12.</p>
+<p>2. 30.</p>
+<p>3. 5.</p>
+<p>4. 56.</p>
+<p>5. 6.</p>
+<p>6. 240.</p>
+<p>7. 72 crayons.</p>
+<p>8. 9 sweets.</p>
+<p>9. 33.</p>
+<p>10. 9 full tables and 2 learners remaining.</p>
+</details>
+</div>
+
+</div>
+</details>
+
+<!-- LESSON 5 -->
+<details class="lesson">
+<summary>
+    <span class="lesson-number">05</span>
+    <span class="lesson-title">
+        <strong>Fractions</strong>
+        <small>Understanding equal parts of a whole</small>
+    </span>
+    <span class="arrow">⌄</span>
+</summary>
+<div class="lesson-body">
+
+<h3>Learning objectives</h3>
+<ul>
+<li>Understand fractions as equal parts of a whole.</li>
+<li>Recognise and use common fractions.</li>
+<li>Find fractions of shapes and quantities.</li>
+<li>Compare simple fractions and recognise equivalent fractions.</li>
+</ul>
+
+<h3>1. What is a fraction?</h3>
+<p>A fraction represents equal parts of a whole. For example, if a pizza is divided into four equal pieces and one piece is taken, the fraction is one quarter.</p>
+
+<div class="example">
+<strong>Parts of a fraction:</strong><br>
+In ¾:<br>
+3 is the numerator. It tells us how many parts we have.<br>
+4 is the denominator. It tells us how many equal parts make the whole.
+</div>
+
+<h3>2. Common fractions</h3>
+<ul>
+<li>½ means one half.</li>
+<li>⅓ means one third.</li>
+<li>¼ means one quarter.</li>
+<li>¾ means three quarters.</li>
+</ul>
+
+<h3>3. Finding a fraction of a quantity</h3>
+<p>To find one half, divide the quantity into two equal groups. To find one quarter, divide the quantity into four equal groups.</p>
+
+<div class="example">
+<strong>Example: Find ½ of 12.</strong><br>
+12 ÷ 2 = 6<br>
+So, ½ of 12 = 6.
+</div>
+
+<div class="example">
+<strong>Example: Find ¼ of 20.</strong><br>
+20 ÷ 4 = 5<br>
+So, ¼ of 20 = 5.
+</div>
+
+<h3>4. Equivalent fractions</h3>
+<p>Equivalent fractions have the same value even though they look different.</p>
+
+<div class="example">
+<strong>Example:</strong><br>
+½ is equivalent to 2/4.<br>
+Imagine a shape divided into two equal parts. One half covers the same area as two quarters.
+</div>
+
+<h3>5. Comparing fractions</h3>
+<p>When fractions have the same denominator, the fraction with the larger numerator is greater.</p>
+
+<div class="example">
+<strong>Example:</strong><br>
+¾ is greater than ¼ because three quarters is more than one quarter.
+</div>
+
+<div class="activity">
+<h4>Classroom activity</h4>
+Draw circles and rectangles on paper. Ask learners to divide them into halves, thirds and quarters. They should colour the requested fraction.
+</div>
+
+<div class="practice">
+<h4>Practice Questions — 10 Questions</h4>
+<h4>🟢 Low Achievers — Foundation</h4>
+<ol>
+<li>What does the numerator tell us?</li>
+<li>How many quarters make one whole?</li>
+<li>Find 1/2 of 10.</li>
+</ol>
+<h4>🟡 Medium Achievers — Developing</h4>
+<ol start="4">
+<li>Find 1/4 of 28.</li>
+<li>Which is greater: 2/4 or 1/4?</li>
+<li>What fraction of a shape is shaded if 3 out of 8 equal parts are shaded?</li>
+</ol>
+<h4>🔴 High Achievers — Challenging</h4>
+<ol start="7">
+<li>A cake is divided into 8 equal pieces. Sara eats 3 pieces. What fraction is left?</li>
+<li>Find 3/4 of 20.</li>
+<li>Explain why 2/4 is equivalent to 1/2.</li>
+<li>A basket contains 24 oranges. One third are given away. How many oranges remain?</li>
+</ol>
+<details class="answer">
+<summary>Show teacher answers</summary>
+<p>1. It tells us how many parts we have.</p>
+<p>2. Four quarters.</p>
+<p>3. 5.</p>
+<p>4. 7.</p>
+<p>5. 2/4.</p>
+<p>6. 3/8.</p>
+<p>7. 5/8.</p>
+<p>8. 15.</p>
+<p>9. Both represent the same amount of a whole.</p>
+<p>10. 16 oranges.</p>
+</details>
+</div>
+
+</div>
+</details>
+
+<!-- LESSON 6 -->
+<details class="lesson">
+<summary>
+    <span class="lesson-number">06</span>
+    <span class="lesson-title">
+        <strong>2D and 3D Shapes</strong>
+        <small>Recognising and describing shapes</small>
+    </span>
+    <span class="arrow">⌄</span>
+</summary>
+<div class="lesson-body">
+
+<h3>Learning objectives</h3>
+<ul>
+<li>Recognise and name common two-dimensional shapes.</li>
+<li>Describe shapes using their properties.</li>
+<li>Recognise common three-dimensional objects.</li>
+<li>Identify faces, edges and vertices on 3D shapes.</li>
+</ul>
+
+<h3>1. Two-dimensional shapes</h3>
+<p>A 2D shape is flat. It has length and width. We can draw it on a piece of paper.</p>
+<ul>
+<li><strong>Triangle:</strong> 3 sides and 3 vertices.</li>
+<li><strong>Square:</strong> 4 equal sides and 4 right angles.</li>
+<li><strong>Rectangle:</strong> 4 sides and 4 right angles.</li>
+<li><strong>Pentagon:</strong> 5 sides.</li>
+<li><strong>Hexagon:</strong> 6 sides.</li>
+<li><strong>Circle:</strong> a curved boundary with no straight sides.</li>
+</ul>
+
+<h3>2. Three-dimensional shapes</h3>
+<p>A 3D shape is solid. It has length, width and height. Many everyday objects have three-dimensional shapes.</p>
+<ul>
+<li><strong>Cube:</strong> 6 square faces.</li>
+<li><strong>Cuboid:</strong> 6 rectangular faces.</li>
+<li><strong>Sphere:</strong> one curved surface.</li>
+<li><strong>Cylinder:</strong> 2 circular flat faces and one curved surface.</li>
+<li><strong>Cone:</strong> one circular flat face and one curved surface.</li>
+</ul>
+
+<h3>3. Faces, edges and vertices</h3>
+<p>A face is a flat surface of a 3D shape. An edge is where two faces meet. A vertex is a corner where edges meet.</p>
+
+<div class="example">
+<strong>Example: A cube</strong><br>
+6 faces<br>
+12 edges<br>
+8 vertices
+</div>
+
+<div class="activity">
+<h4>Classroom activity</h4>
+Ask learners to find objects around the classroom. They can identify a book as a cuboid, a ball as a sphere and a box as a cube or cuboid.
+</div>
+
+<div class="practice">
+<h4>Practice Questions — 10 Questions</h4>
+<h4>🟢 Low Achievers — Foundation</h4>
+<ol>
+<li>How many sides does a triangle have?</li>
+<li>How many faces does a cube have?</li>
+<li>Name a 3D shape that looks like a ball.</li>
+</ol>
+<h4>🟡 Medium Achievers — Developing</h4>
+<ol start="4">
+<li>How many sides does a hexagon have?</li>
+<li>How many vertices does a cube have?</li>
+<li>What is the difference between a square and a rectangle?</li>
+</ol>
+<h4>🔴 High Achievers — Challenging</h4>
+<ol start="7">
+<li>A 3D shape has 6 square faces, 12 edges and 8 vertices. Name the shape.</li>
+<li>How many faces, edges and vertices does a cuboid have?</li>
+<li>Explain why a circle is a 2D shape but a sphere is a 3D shape.</li>
+<li>A shape has 5 faces, 8 edges and 5 vertices. It has one square base and four triangular faces. Name the shape.</li>
+</ol>
+<details class="answer">
+<summary>Show teacher answers</summary>
+<p>1. Three.</p>
+<p>2. Six.</p>
+<p>3. A sphere.</p>
+<p>4. Six.</p>
+<p>5. Eight.</p>
+<p>6. A square has four equal sides; a rectangle has opposite sides equal.</p>
+<p>7. Cube.</p>
+<p>8. 6 faces, 12 edges and 8 vertices.</p>
+<p>9. A circle is flat, while a sphere is solid and has three dimensions.</p>
+<p>10. Square-based pyramid.</p>
+</details>
+</div>
+
+</div>
+</details>
+

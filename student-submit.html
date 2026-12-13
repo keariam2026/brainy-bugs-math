@@ -1,0 +1,533 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Submit Homework | Brainy Bugs Math</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: #f8f7f1;
+    color: #34483d;
+}
+
+header {
+    background: white;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.03);
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: #456b55;
+    text-decoration: none;
+}
+
+.back-link {
+    text-decoration: none;
+    color: #55745e;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.container {
+    max-width: 850px;
+    margin: auto;
+    padding: 40px 25px;
+}
+
+.page-heading {
+    margin-bottom: 28px;
+}
+
+.page-heading h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.page-heading p {
+    color: #89938b;
+    font-size: 14px;
+}
+
+.homework-info,
+.submission-card {
+    background: white;
+    padding: 27px;
+    border-radius: 19px;
+    margin-bottom: 22px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.03);
+}
+
+.homework-info h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+    margin-bottom: 13px;
+}
+
+.info-line {
+    color: #89938b;
+    font-size: 13px;
+    margin: 8px 0;
+}
+
+.instructions {
+    margin-top: 20px;
+    padding: 17px;
+    background: #f4f7f1;
+    border-radius: 13px;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.instructions h3 {
+    margin-bottom: 8px;
+    color: #557c60;
+}
+
+.submission-card h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.submission-card > p {
+    font-size: 13px;
+    color: #89938b;
+    margin-bottom: 22px;
+    line-height: 1.7;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 9px;
+    color: #506456;
+}
+
+textarea {
+    width: 100%;
+    min-height: 120px;
+    resize: vertical;
+    padding: 15px;
+    border: 1px solid #e1e8df;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    color: #34483d;
+    background: #fcfdfb;
+}
+
+textarea:focus {
+    border-color: #85a98b;
+    box-shadow: 0 0 0 3px rgba(133,169,139,0.12);
+}
+
+.question-box {
+    margin-bottom: 22px;
+}
+
+.question-number {
+    font-size: 13px;
+    font-weight: 700;
+    color: #557c60;
+    margin-bottom: 8px;
+}
+
+.question-text {
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 12px;
+}
+
+.submit-btn {
+    width: 100%;
+    margin-top: 25px;
+    padding: 15px;
+    background: #557c60;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.submit-btn:hover {
+    background: #42664c;
+}
+
+.submit-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.message {
+    display: none;
+    margin-top: 20px;
+    padding: 17px;
+    border-radius: 12px;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.success {
+    background: #e6f3e8;
+    color: #426b4d;
+}
+
+.error {
+    background: #fce8e8;
+    color: #a34d4d;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #9aa39b;
+    font-size: 12px;
+}
+
+@media(max-width: 600px) {
+    .page-heading h1 {
+        font-size: 27px;
+    }
+
+    .homework-info,
+    .submission-card {
+        padding: 21px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="index.html" class="logo">Brainy Bugs Math</a>
+    <a href="student-homework.html" class="back-link">← My Homework</a>
+</header>
+
+<div class="container">
+
+    <section class="page-heading">
+        <h1>Submit Your Homework ✨</h1>
+        <p>Take your time, do your best, and send your work to your teacher.</p>
+    </section>
+
+    <section class="homework-info">
+        <h2 id="homeworkTitle">Loading homework...</h2>
+
+        <p class="info-line"><strong>Subject:</strong> Mathematics</p>
+        <p class="info-line" id="yearInfo">Assigned Year: Loading...</p>
+        <p class="info-line" id="teacherInfo">Teacher: Loading...</p>
+        <p class="info-line" id="deadlineInfo">Deadline: Loading...</p>
+
+        <div class="instructions">
+            <h3>📖 Homework Instructions</h3>
+            <p id="instructionsText">Please wait while your homework loads.</p>
+        </div>
+    </section>
+
+    <section class="submission-card">
+
+        <h2>Your Answers 📝</h2>
+
+        <p>Answer each question below and review your work before submitting.</p>
+
+        <form id="submissionForm">
+
+            <div id="questionsContainer">
+                Loading questions...
+            </div>
+
+            <button type="submit" class="submit-btn" id="submitButton">
+                Submit Homework →
+            </button>
+
+            <div class="message" id="message"></div>
+
+        </form>
+
+    </section>
+
+</div>
+
+<footer>
+    © 2026 Brainy Bugs Math · Keep learning, keep growing ✨
+</footer>
+
+<script type="module">
+import { supabase } from "./supabase.js";
+
+const params = new URLSearchParams(window.location.search);
+const assignmentId = params.get("id");
+
+const titleElement = document.getElementById("homeworkTitle");
+const yearElement = document.getElementById("yearInfo");
+const teacherElement = document.getElementById("teacherInfo");
+const deadlineElement = document.getElementById("deadlineInfo");
+const instructionsElement = document.getElementById("instructionsText");
+const questionsContainer = document.getElementById("questionsContainer");
+const form = document.getElementById("submissionForm");
+const submitButton = document.getElementById("submitButton");
+const message = document.getElementById("message");
+
+let currentStudent = null;
+let currentAssignment = null;
+let existingSubmission = null;
+let questionCount = 0;
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[char]);
+}
+
+function formatDate(value) {
+    if (!value) return "Not specified";
+
+    return new Date(value).toLocaleDateString("en-GB", {
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+    });
+}
+
+function showMessage(text, type) {
+    message.textContent = text;
+    message.className = "message " + type;
+    message.style.display = "block";
+}
+
+async function loadHomework() {
+    try {
+        if (!assignmentId) {
+            throw new Error("No homework assignment was selected. Please return to My Homework.");
+        }
+
+        const { data: authData, error: authError } =
+            await supabase.auth.getUser();
+
+        if (authError || !authData.user) {
+            window.location.href = "student-login.html";
+            return;
+        }
+
+        currentStudent = authData.user;
+
+        // Verify student profile
+        const { data: profile, error: profileError } =
+            await supabase
+                .from("profiles")
+                .select("full_name, role, approved, assigned_year")
+                .eq("id", currentStudent.id)
+                .single();
+
+        if (profileError || !profile ||
+            profile.role !== "student" ||
+            !profile.approved) {
+            throw new Error("Your student account could not be verified.");
+        }
+
+        // Load selected assignment
+        const { data: assignment, error: assignmentError } =
+            await supabase
+                .from("assignments")
+                .select("*")
+                .eq("id", assignmentId)
+                .eq("year_level", profile.assigned_year)
+                .single();
+
+        if (assignmentError || !assignment) {
+            throw new Error("This homework could not be found for your year group.");
+        }
+
+        currentAssignment = assignment;
+
+        titleElement.textContent = assignment.title;
+        yearElement.textContent = "Assigned Year: Year " + assignment.year_level;
+        deadlineElement.textContent = "Deadline: " + formatDate(assignment.due_at);
+        instructionsElement.textContent =
+            assignment.instructions || "Follow the questions below.";
+
+        // Load teacher name
+        const { data: teacher } = await supabase
+            .from("profiles")
+            .select("full_name")
+            .eq("id", assignment.teacher_id)
+            .maybeSingle();
+
+        teacherElement.textContent =
+            "Teacher: " + (teacher?.full_name || "Your Mathematics Teacher");
+
+        // Load questions
+        const questions = Array.isArray(assignment.questions)
+            ? assignment.questions
+            : [];
+
+        if (questions.length === 0) {
+            questionsContainer.innerHTML =
+                "<p>Your teacher has not added any questions yet. Please contact your teacher.</p>";
+            submitButton.disabled = true;
+            return;
+        }
+
+        questionCount = questions.length;
+
+        questionsContainer.innerHTML = questions.map((item, index) => {
+            const questionText = typeof item === "string"
+                ? item
+                : item.question || item.text || "";
+
+            return `
+                <div class="question-box">
+                    <p class="question-number">Question ${index + 1}</p>
+                    <p class="question-text">${escapeHTML(questionText)}</p>
+                    <label for="answer${index}">Your answer</label>
+                    <textarea
+                        id="answer${index}"
+                        class="student-answer"
+                        data-question="${index + 1}"
+                        placeholder="Write your answer here..."
+                        required
+                    ></textarea>
+                </div>
+            `;
+        }).join("");
+
+        // Check whether the student has already submitted
+        const { data: submission, error: submissionError } =
+            await supabase
+                .from("submissions")
+                .select("id, answer_text, status, submitted_at")
+                .eq("assignment_id", assignment.id)
+                .eq("student_id", currentStudent.id)
+                .maybeSingle();
+
+        if (submissionError) throw submissionError;
+
+        existingSubmission = submission;
+
+        if (submission?.answer_text) {
+            try {
+                const savedAnswers = JSON.parse(submission.answer_text);
+
+                if (Array.isArray(savedAnswers)) {
+                    savedAnswers.forEach((answer, index) => {
+                        const field = document.getElementById("answer" + index);
+                        if (field) field.value = answer.answer || "";
+                    });
+                }
+            } catch {
+                // Older plain-text submissions are not automatically restored.
+            }
+        }
+
+        if (submission) {
+            submitButton.textContent = "Update My Submission →";
+        }
+
+    } catch (error) {
+        console.error(error);
+        titleElement.textContent = "Unable to load homework";
+        questionsContainer.textContent = error.message;
+        submitButton.disabled = true;
+    }
+}
+
+form.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    if (!currentStudent || !currentAssignment) return;
+
+    const fields = document.querySelectorAll(".student-answer");
+
+    const answers = Array.from(fields).map(field => ({
+        question: Number(field.dataset.question),
+        answer: field.value.trim()
+    }));
+
+    if (answers.length !== questionCount ||
+        answers.some(item => !item.answer)) {
+        showMessage("Please answer every question before submitting.", "error");
+        return;
+    }
+
+    submitButton.disabled = true;
+    submitButton.textContent = "Submitting...";
+
+    try {
+        const submissionData = {
+            assignment_id: currentAssignment.id,
+            student_id: currentStudent.id,
+            answer_text: JSON.stringify(answers),
+            status: "submitted",
+            submitted_at: new Date().toISOString()
+        };
+
+        let result;
+
+        if (existingSubmission) {
+            result = await supabase
+                .from("submissions")
+                .update(submissionData)
+                .eq("id", existingSubmission.id)
+                .eq("student_id", currentStudent.id);
+        } else {
+            result = await supabase
+                .from("submissions")
+                .insert([submissionData]);
+        }
+
+        if (result.error) throw result.error;
+
+        showMessage(
+            "🎉 Your homework has been submitted successfully! Your teacher can now review your work.",
+            "success"
+        );
+
+        submitButton.textContent = "Submission Saved ✓";
+
+    } catch (error) {
+        console.error("Submission error:", error);
+
+        showMessage(
+            "We could not save your submission. Please try again. Error: " + error.message,
+            "error"
+        );
+
+        submitButton.disabled = false;
+        submitButton.textContent = "Try Again →";
+    }
+});
+
+loadHomework();
+</script>
+
+</body>
+</html>

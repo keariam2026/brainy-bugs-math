@@ -1,0 +1,705 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Progress | Brainy Bugs Math</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: #f8f7f1;
+    color: #34483d;
+}
+
+header {
+    background: white;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.03);
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: #456b55;
+    text-decoration: none;
+}
+
+.back-link {
+    text-decoration: none;
+    color: #55745e;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.container {
+    max-width: 1050px;
+    margin: auto;
+    padding: 40px 25px;
+}
+
+.heading {
+    margin-bottom: 30px;
+}
+
+.heading h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+    margin-bottom: 9px;
+}
+
+.heading p {
+    color: #89938b;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.hero-card {
+    background: linear-gradient(120deg, #e5f0e5, #f5e9ee);
+    padding: 28px;
+    border-radius: 22px;
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.hero-card h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.hero-card p {
+    color: #718477;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.hero-icon {
+    font-size: 55px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 17px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background: white;
+    padding: 22px;
+    border-radius: 17px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.03);
+}
+
+.stat-card span {
+    font-size: 25px;
+}
+
+.stat-card h2 {
+    font-size: 27px;
+    margin: 10px 0 5px;
+}
+
+.stat-card p {
+    color: #89938b;
+    font-size: 12px;
+}
+
+.section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+    margin-bottom: 18px;
+}
+
+.panel {
+    background: white;
+    padding: 25px;
+    border-radius: 19px;
+    margin-bottom: 22px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.03);
+}
+
+.progress-item {
+    margin-bottom: 23px;
+}
+
+.progress-item:last-child {
+    margin-bottom: 0;
+}
+
+.progress-label {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.progress-bar {
+    height: 11px;
+    background: #edf0eb;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    border-radius: 20px;
+    background: #8eae91;
+    transition: width 0.4s ease;
+}
+
+.feedback-item {
+    padding: 17px 0;
+    border-bottom: 1px solid #edf0eb;
+}
+
+.feedback-item:last-child {
+    border-bottom: none;
+}
+
+.feedback-item h3 {
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.feedback-item p {
+    font-size: 13px;
+    color: #89938b;
+    line-height: 1.7;
+    white-space: pre-wrap;
+}
+
+.teacher {
+    display: block;
+    font-size: 11px;
+    color: #557c60;
+    margin-top: 8px;
+    font-weight: 700;
+}
+
+.score {
+    display: inline-block;
+    margin-top: 9px;
+    background: #eaf2e9;
+    color: #456b55;
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.achievement-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.achievement {
+    background: #f8f7f1;
+    border-radius: 15px;
+    padding: 20px 12px;
+    text-align: center;
+}
+
+.achievement span {
+    font-size: 31px;
+}
+
+.achievement h3 {
+    font-size: 13px;
+    margin: 10px 0 5px;
+}
+
+.achievement p {
+    font-size: 11px;
+    color: #89938b;
+    line-height: 1.5;
+}
+
+.achievement.locked {
+    opacity: 0.45;
+}
+
+.empty-state {
+    color: #89938b;
+    font-size: 13px;
+    line-height: 1.7;
+    padding: 12px 0;
+}
+
+.message {
+    display: none;
+    padding: 14px 17px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.message.error {
+    display: block;
+    background: #f9e8e8;
+    color: #a34b4b;
+}
+
+.message.info {
+    display: block;
+    background: #eaf2e9;
+    color: #456b55;
+}
+
+.back-dashboard {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 13px 20px;
+    background: #557c60;
+    color: white;
+    text-decoration: none;
+    border-radius: 11px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #9aa39b;
+    font-size: 12px;
+}
+
+@media(max-width: 700px) {
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .achievement-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .heading h1 {
+        font-size: 28px;
+    }
+
+    .hero-card h2 {
+        font-size: 21px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="index.html" class="logo">Brainy Bugs Math</a>
+    <a href="student-dashboard.html" class="back-link">← Dashboard</a>
+</header>
+
+<div class="container">
+
+    <section class="heading">
+        <h1>My Learning Progress 🌱</h1>
+        <p id="welcomeText">Loading your learning journey...</p>
+    </section>
+
+    <div id="message" class="message"></div>
+
+    <section class="hero-card">
+        <div>
+            <h2>Keep Growing, Mathematician!</h2>
+            <p>Your learning journey matters. Keep practicing, asking questions, and trying your best.</p>
+        </div>
+        <div class="hero-icon">🌷</div>
+    </section>
+
+    <section class="stats">
+
+        <div class="stat-card">
+            <span>✅</span>
+            <h2 id="completedCount">—</h2>
+            <p>Submitted Homework</p>
+        </div>
+
+        <div class="stat-card">
+            <span>⏳</span>
+            <h2 id="pendingCount">—</h2>
+            <p>Pending Homework</p>
+        </div>
+
+        <div class="stat-card">
+            <span>📊</span>
+            <h2 id="completionRate">—</h2>
+            <p>Overall Completion</p>
+        </div>
+
+    </section>
+
+    <section class="panel">
+
+        <h2 class="section-title">Topic Progress 📚</h2>
+
+        <div id="topicProgress">
+            <p class="empty-state">Loading topic progress...</p>
+        </div>
+
+    </section>
+
+    <section class="panel">
+
+        <h2 class="section-title">Teacher Feedback 💌</h2>
+
+        <div id="teacherFeedback">
+            <p class="empty-state">Loading teacher feedback...</p>
+        </div>
+
+    </section>
+
+    <section class="panel">
+
+        <h2 class="section-title">My Achievements 🏆</h2>
+
+        <div class="achievement-grid" id="achievements"></div>
+
+    </section>
+
+    <a href="student-dashboard.html" class="back-dashboard">
+        ← Back to My Dashboard
+    </a>
+
+</div>
+
+<footer>
+    © 2026 Brainy Bugs Math · Keep learning, keep growing ✨
+</footer>
+
+<script type="module">
+
+import { supabase } from "./supabase.js";
+
+const message = document.getElementById("message");
+
+function showMessage(text, type = "error") {
+    message.textContent = text;
+    message.className = "message " + type;
+}
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[char]);
+}
+
+function formatDate(dateValue) {
+    if (!dateValue) return "Date unavailable";
+
+    const date = new Date(dateValue);
+
+    if (Number.isNaN(date.getTime())) return "Date unavailable";
+
+    return date.toLocaleDateString(undefined, {
+        day: "numeric",
+        month: "short",
+        year: "numeric"
+    });
+}
+
+function renderAchievements(completed, reviewed) {
+
+    const achievements = [
+        {
+            icon: "🌟",
+            title: "First Steps",
+            description: "Submit your first homework.",
+            unlocked: completed >= 1
+        },
+        {
+            icon: "📚",
+            title: "Learning Star",
+            description: "Submit five assignments.",
+            unlocked: completed >= 5
+        },
+        {
+            icon: "💌",
+            title: "Feedback Friend",
+            description: "Receive your first teacher review.",
+            unlocked: reviewed >= 1
+        }
+    ];
+
+    document.getElementById("achievements").innerHTML =
+        achievements.map(item => `
+            <div class="achievement ${item.unlocked ? "" : "locked"}">
+                <span>${item.icon}</span>
+                <h3>${item.title}</h3>
+                <p>${item.unlocked ? "Achievement unlocked!" : item.description}</p>
+            </div>
+        `).join("");
+}
+
+function renderTopicProgress(assignments, submissions) {
+
+    const container = document.getElementById("topicProgress");
+
+    if (!assignments.length) {
+        container.innerHTML =
+            '<p class="empty-state">No homework topics are available yet. Your progress will appear here when your teacher posts homework.</p>';
+        return;
+    }
+
+    const topics = {};
+
+    assignments.forEach(assignment => {
+        const topic = assignment.topic?.trim() || "General Mathematics";
+
+        if (!topics[topic]) {
+            topics[topic] = {
+                total: 0,
+                submitted: 0
+            };
+        }
+
+        topics[topic].total++;
+
+        if (submissions.has(assignment.id)) {
+            topics[topic].submitted++;
+        }
+    });
+
+    container.innerHTML = Object.entries(topics).map(([topic, data]) => {
+
+        const percentage = data.total
+            ? Math.round((data.submitted / data.total) * 100)
+            : 0;
+
+        return `
+            <div class="progress-item">
+                <div class="progress-label">
+                    <strong>${escapeHTML(topic)}</strong>
+                    <span>${percentage}% · ${data.submitted}/${data.total}</span>
+                </div>
+
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width:${percentage}%"></div>
+                </div>
+            </div>
+        `;
+
+    }).join("");
+}
+
+function renderFeedback(assignments, submissions) {
+
+    const container = document.getElementById("teacherFeedback");
+
+    const assignmentMap = new Map(
+        assignments.map(item => [item.id, item])
+    );
+
+    const reviewed = Array.from(submissions.values())
+        .filter(item =>
+            item.status === "reviewed" &&
+            (item.feedback || item.score !== null)
+        )
+        .sort((a, b) =>
+            new Date(b.reviewed_at || b.submitted_at || 0) -
+            new Date(a.reviewed_at || a.submitted_at || 0)
+        );
+
+    if (!reviewed.length) {
+        container.innerHTML =
+            '<p class="empty-state">Your teacher has not reviewed any homework yet. Once your teacher provides feedback or marks, they will appear here. 🌱</p>';
+        return;
+    }
+
+    container.innerHTML = reviewed.map(submission => {
+
+        const assignment = assignmentMap.get(submission.assignment_id);
+
+        const title = assignment?.title || "Mathematics Homework";
+
+        const feedback = submission.feedback
+            ? escapeHTML(submission.feedback)
+            : "Your teacher has not added written feedback.";
+
+        let scoreHTML = "";
+
+        if (submission.score !== null && submission.score !== undefined) {
+
+            const score = Number(submission.score);
+            const maxScore = Number(submission.max_score);
+
+            const validMax = Number.isFinite(maxScore) && maxScore > 0;
+
+            scoreHTML = `
+                <div class="score">
+                    Mark: ${escapeHTML(score)}${validMax ? " / " + escapeHTML(maxScore) : ""}
+                </div>
+            `;
+        }
+
+        return `
+            <div class="feedback-item">
+                <h3>🌟 ${escapeHTML(title)}</h3>
+                <p>${feedback}</p>
+                ${scoreHTML}
+                <span class="teacher">
+                    Your Mathematics Teacher · Reviewed ${formatDate(submission.reviewed_at)}
+                </span>
+            </div>
+        `;
+
+    }).join("");
+}
+
+async function loadProgress() {
+
+    try {
+
+        showMessage("Loading your progress...", "info");
+
+        // 1. Check logged-in student
+
+        const { data: authData, error: authError } =
+            await supabase.auth.getUser();
+
+        if (authError) throw authError;
+
+        const user = authData.user;
+
+        if (!user) {
+            window.location.href = "student-login.html";
+            return;
+        }
+
+        // 2. Load student profile
+
+        const { data: profile, error: profileError } = await supabase
+            .from("profiles")
+            .select("full_name, role, approved, assigned_year")
+            .eq("id", user.id)
+            .single();
+
+        if (profileError) throw profileError;
+
+        if (
+            profile.role !== "student" ||
+            profile.approved !== true ||
+            !profile.assigned_year
+        ) {
+            throw new Error("Your student account is not approved or does not have an assigned year. Please contact your administrator.");
+        }
+
+        document.getElementById("welcomeText").textContent =
+            `Hello, ${profile.full_name || "Mathematician"}! Here is your learning progress for Year ${profile.assigned_year}.`;
+
+        // 3. Load assignments for student's year
+
+        const { data: assignments, error: assignmentError } = await supabase
+            .from("assignments")
+            .select("id, title, topic, year_level, due_at")
+            .eq("year_level", profile.assigned_year)
+            .order("created_at", { ascending: false });
+
+        if (assignmentError) throw assignmentError;
+
+        const assignmentList = assignments || [];
+
+        // 4. Load this student's submissions
+
+        const { data: submissionRows, error: submissionError } = await supabase
+            .from("submissions")
+            .select("id, assignment_id, status, feedback, score, max_score, reviewed_at, submitted_at")
+            .eq("student_id", user.id);
+
+        if (submissionError) throw submissionError;
+
+        const submissionMap = new Map(
+            (submissionRows || []).map(row => [row.assignment_id, row])
+        );
+
+        // 5. Calculate statistics
+
+        const totalAssignments = assignmentList.length;
+
+        const submittedCount = assignmentList.filter(item =>
+            submissionMap.has(item.id)
+        ).length;
+
+        const pendingCount = totalAssignments - submittedCount;
+
+        const completion = totalAssignments > 0
+            ? Math.round((submittedCount / totalAssignments) * 100)
+            : 0;
+
+        const reviewedCount = assignmentList.filter(item =>
+            submissionMap.get(item.id)?.status === "reviewed"
+        ).length;
+
+        document.getElementById("completedCount").textContent =
+            submittedCount;
+
+        document.getElementById("pendingCount").textContent =
+            pendingCount;
+
+        document.getElementById("completionRate").textContent =
+            completion + "%";
+
+        // 6. Display topic progress
+
+        renderTopicProgress(assignmentList, submissionMap);
+
+        // 7. Display teacher feedback and marks
+
+        renderFeedback(assignmentList, submissionMap);
+
+        // 8. Display achievements
+
+        renderAchievements(submittedCount, reviewedCount);
+
+        if (totalAssignments === 0) {
+            showMessage(
+                "Your account is connected! Your progress will appear here when your teacher publishes homework for your year.",
+                "info"
+            );
+        } else {
+            message.style.display = "none";
+        }
+
+    } catch (error) {
+
+        console.error("Progress loading error:", error);
+
+        showMessage(
+            error.message || "Something went wrong while loading your progress."
+        );
+    }
+}
+
+loadProgress();
+
+</script>
+
+</body>
+</html>
+

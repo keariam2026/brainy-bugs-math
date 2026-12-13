@@ -1,0 +1,1096 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Submissions | Brainy Bugs Math</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --cream: #fffaf3;
+    --sage: #a9b99a;
+    --dark-sage: #65775b;
+    --mint: #e5f0e4;
+    --pink: #f5dce0;
+    --yellow: #f8edc9;
+    --ink: #354333;
+    --muted: #899184;
+    --white: #ffffff;
+    --shadow: 0 8px 25px rgba(80,100,70,0.08);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 7%;
+    background: white;
+    border-bottom: 1px solid #edf0e8;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    font-weight: 700;
+    color: var(--dark-sage);
+}
+
+.logo span {
+    color: #d49ba6;
+}
+
+.back-link {
+    color: var(--dark-sage);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 40px 22px 70px;
+}
+
+.intro {
+    margin-bottom: 30px;
+}
+
+.intro small {
+    color: var(--dark-sage);
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.intro h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 5vw, 40px);
+    margin: 10px 0;
+}
+
+.intro p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background: white;
+    padding: 22px;
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+}
+
+.stat-card:nth-child(2) {
+    background: var(--mint);
+}
+
+.stat-card:nth-child(3) {
+    background: var(--pink);
+}
+
+.stat-card .icon {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.stat-card h2 {
+    font-size: 28px;
+}
+
+.stat-card p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 4px;
+}
+
+.toolbar {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+}
+
+.toolbar input,
+.toolbar select {
+    padding: 13px 14px;
+    border: 1px solid #e4e9df;
+    border-radius: 11px;
+    background: white;
+    color: var(--ink);
+    font-family: inherit;
+    outline: none;
+}
+
+.toolbar input {
+    flex: 1;
+    min-width: 190px;
+}
+
+.toolbar select {
+    min-width: 160px;
+}
+
+.submissions {
+    display: grid;
+    gap: 15px;
+}
+
+.submission-card {
+    background: white;
+    padding: 22px;
+    border-radius: 17px;
+    box-shadow: var(--shadow);
+}
+
+.student-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+.student-info {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.avatar {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--mint);
+    font-size: 21px;
+    flex-shrink: 0;
+}
+
+.student-info h3 {
+    font-size: 15px;
+    margin-bottom: 5px;
+}
+
+.student-info p {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.status {
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.pending {
+    background: var(--yellow);
+    color: #8c7134;
+}
+
+.reviewed {
+    background: var(--mint);
+    color: var(--dark-sage);
+}
+
+.late {
+    background: var(--pink);
+    color: #955d6a;
+}
+
+.submission-details {
+    margin: 17px 0;
+    padding: 15px;
+    background: #fbfcf8;
+    border-radius: 12px;
+}
+
+.submission-details p {
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 5px 0;
+}
+
+.submission-details strong {
+    color: var(--dark-sage);
+}
+
+.submission-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.submission-actions button {
+    border: none;
+    padding: 10px 15px;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.view-btn {
+    background: var(--mint);
+    color: var(--dark-sage);
+}
+
+.feedback-btn {
+    background: var(--pink);
+    color: #80515c;
+}
+
+.empty {
+    display: none;
+    text-align: center;
+    padding: 45px 20px;
+    background: white;
+    border-radius: 17px;
+    color: var(--muted);
+}
+
+.empty div {
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(40,50,40,0.48);
+    z-index: 10;
+    padding: 18px;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content {
+    width: 100%;
+    max-width: 520px;
+    max-height: 85vh;
+    overflow-y: auto;
+    background: white;
+    border-radius: 18px;
+    padding: 26px;
+}
+
+.modal-content h2 {
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 17px;
+}
+
+.modal-content p {
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 10px 0;
+    overflow-wrap: anywhere;
+}
+
+.modal-content label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    margin: 18px 0 8px;
+}
+
+.modal-content textarea {
+    width: 100%;
+    min-height: 100px;
+    padding: 12px;
+    border: 1px solid #e4e9df;
+    border-radius: 10px;
+    font-family: inherit;
+    resize: vertical;
+}
+
+.modal-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.modal-buttons button {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    font-family: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.save-btn {
+    background: var(--dark-sage);
+    color: white;
+}
+
+.close-btn {
+    background: var(--pink);
+    color: #80515c;
+}
+
+#feedbackMessage {
+    color: var(--dark-sage);
+    font-size: 12px;
+    margin-top: 12px;
+}
+
+footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    padding: 25px;
+}
+
+@media(max-width: 700px) {
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .student-top {
+        flex-direction: column;
+    }
+
+    .toolbar {
+        flex-direction: column;
+    }
+
+    .toolbar input,
+    .toolbar select {
+        width: 100%;
+    }
+}
+
+@media(max-width: 430px) {
+    header {
+        padding: 17px 5%;
+    }
+
+    .submission-card {
+        padding: 17px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="index.html" class="logo">Brainy Bugs<span>.</span></a>
+    <a href="teacher-dashboard.html" class="back-link">← Dashboard</a>
+</header>
+
+<main class="container">
+
+    <section class="intro">
+        <small>Teacher Portal · Year 1</small>
+        <h1>Student Submissions 📬</h1>
+        <p>
+            Review your students' work, provide helpful feedback,
+            and celebrate their learning progress.
+        </p>
+    </section>
+
+    <section class="stats">
+
+        <div class="stat-card">
+            <div class="icon">📩</div>
+            <h2 id="totalCount">4</h2>
+            <p>Total Submissions</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="icon">⏳</div>
+            <h2 id="pendingCount">2</h2>
+            <p>Waiting for Review</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="icon">⭐</div>
+            <h2 id="reviewedCount">1</h2>
+            <p>Reviewed</p>
+        </div>
+
+    </section>
+
+    <section class="toolbar">
+        <input
+            type="search"
+            id="searchInput"
+            placeholder="🔍 Search student or homework..."
+        >
+
+        <select id="statusFilter">
+            <option value="all">All Submissions</option>
+            <option value="pending">Pending Review</option>
+            <option value="reviewed">Reviewed</option>
+            <option value="late">Late</option>
+        </select>
+    </section>
+
+    <section class="submissions" id="submissionList">
+
+        <article class="submission-card"
+            data-student="Mia Johnson"
+            data-homework="Counting Numbers 1–20"
+            data-status="pending"
+            data-answer="1, 2, 3, 4, 5, 6, 7, 8, 9, 10">
+
+            <div class="student-top">
+                <div class="student-info">
+                    <div class="avatar">🌸</div>
+                    <div>
+                        <h3>Mia Johnson</h3>
+                        <p>Year 1 · Student</p>
+                    </div>
+                </div>
+                <span class="status pending">Pending Review</span>
+            </div>
+
+            <div class="submission-details">
+                <p><strong>Homework:</strong> Counting Numbers 1–20</p>
+                <p><strong>Submitted:</strong> November 21, 2026</p>
+                <p><strong>Answer:</strong> 1, 2, 3, 4, 5, 6, 7, 8, 9, 10</p>
+            </div>
+
+            <div class="submission-actions">
+                <button class="view-btn">View Submission</button>
+                <button class="feedback-btn">Give Feedback</button>
+            </div>
+        </article>
+
+        <article class="submission-card"
+            data-student="Noah Smith"
+            data-homework="Introduction to Shapes"
+            data-status="reviewed"
+            data-answer="A circle, a square and a triangle.">
+
+            <div class="student-top">
+                <div class="student-info">
+                    <div class="avatar">🌿</div>
+                    <div>
+                        <h3>Noah Smith</h3>
+                        <p>Year 1 · Student</p>
+                    </div>
+                </div>
+                <span class="status reviewed">Reviewed</span>
+            </div>
+
+            <div class="submission-details">
+                <p><strong>Homework:</strong> Introduction to Shapes</p>
+                <p><strong>Submitted:</strong> November 22, 2026</p>
+                <p><strong>Answer:</strong> A circle, a square and a triangle.</p>
+            </div>
+
+            <div class="submission-actions">
+                <button class="view-btn">View Submission</button>
+                <button class="feedback-btn">Give Feedback</button>
+            </div>
+        </article>
+
+        <article class="submission-card"
+            data-student="Emma Brown"
+            data-homework="Addition Practice"
+            data-status="pending"
+            data-answer="2 + 3 = 5; 4 + 1 = 5; 6 + 2 = 8.">
+
+            <div class="student-top">
+                <div class="student-info">
+                    <div class="avatar">🌼</div>
+                    <div>
+                        <h3>Emma Brown</h3>
+                        <p>Year 1 · Student</p>
+                    </div>
+                </div>
+                <span class="status pending">Pending Review</span>
+            </div>
+
+            <div class="submission-details">
+                <p><strong>Homework:</strong> Addition Practice</p>
+                <p><strong>Submitted:</strong> November 22, 2026</p>
+                <p><strong>Answer:</strong> 2 + 3 = 5; 4 + 1 = 5; 6 + 2 = 8.</p>
+            </div>
+
+            <div class="submission-actions">
+                <button class="view-btn">View Submission</button>
+                <button class="feedback-btn">Give Feedback</button>
+            </div>
+        </article>
+
+        <article class="submission-card"
+            data-student="Oliver Davis"
+            data-homework="Counting Numbers 1–20"
+            data-status="late"
+            data-answer="I counted from 1 to 20.">
+
+            <div class="student-top">
+                <div class="student-info">
+                    <div class="avatar">🌻</div>
+                    <div>
+                        <h3>Oliver Davis</h3>
+                        <p>Year 1 · Student</p>
+                    </div>
+                </div>
+                <span class="status late">Late Submission</span>
+            </div>
+
+            <div class="submission-details">
+                <p><strong>Homework:</strong> Counting Numbers 1–20</p>
+                <p><strong>Submitted:</strong> November 22, 2026</p>
+                <p><strong>Answer:</strong> I counted from 1 to 20.</p>
+            </div>
+
+            <div class="submission-actions">
+                <button class="view-btn">View Submission</button>
+                <button class="feedback-btn">Give Feedback</button>
+            </div>
+        </article>
+
+    </section>
+
+    <div class="empty" id="emptyMessage">
+        <div>🔎</div>
+        <h3>No submissions found</h3>
+        <p>Try another search or filter.</p>
+    </div>
+
+</main>
+
+<div class="modal" id="submissionModal">
+    <div class="modal-content">
+        <h2 id="modalTitle">Submission Details</h2>
+        <div id="modalDetails"></div>
+
+        <label for="feedbackInput">Teacher Feedback</label>
+        <textarea
+            id="feedbackInput"
+            placeholder="Write encouraging feedback for your student..."
+        ></textarea>
+
+        <div class="modal-buttons">
+            <button class="save-btn" id="saveFeedback">Save Feedback</button>
+            <button class="close-btn" id="closeModal">Close</button>
+        </div>
+
+        <p id="feedbackMessage" role="status"></p>
+    </div>
+</div>
+
+<footer>
+    Made with ♡ for little learners | Brainy Bugs Math
+</footer>
+
+<script type="module">
+import { supabase } from "./supabase.js";
+
+const submissionList = document.getElementById("submissionList");
+const searchInput = document.getElementById("searchInput");
+const statusFilter = document.getElementById("statusFilter");
+const modal = document.getElementById("submissionModal");
+const modalTitle = document.getElementById("modalTitle");
+const modalDetails = document.getElementById("modalDetails");
+const feedbackInput = document.getElementById("feedbackInput");
+const feedbackMessage = document.getElementById("feedbackMessage");
+
+let teacher = null;
+let submissions = [];
+let currentSubmission = null;
+
+// Create mark inputs in the existing review modal.
+const scoreLabel = document.createElement("label");
+scoreLabel.textContent = "Student's Mark";
+scoreLabel.style.marginTop = "18px";
+
+const scoreInput = document.createElement("input");
+scoreInput.type = "number";
+scoreInput.min = "0";
+scoreInput.step = "0.5";
+scoreInput.placeholder = "e.g. 8";
+
+const maxLabel = document.createElement("label");
+maxLabel.textContent = "Maximum Mark";
+
+const maxScoreInput = document.createElement("input");
+maxScoreInput.type = "number";
+maxScoreInput.min = "0";
+maxScoreInput.step = "0.5";
+maxScoreInput.placeholder = "e.g. 10";
+
+modalDetails.after(scoreLabel, scoreInput, maxLabel, maxScoreInput);
+
+function showMessage(text, success = false) {
+    feedbackMessage.textContent = text;
+    feedbackMessage.style.color = success ? "#65775b" : "#a45f6d";
+}
+
+function formatDate(value) {
+    if (!value) return "Not available";
+
+    return new Date(value).toLocaleString([], {
+        dateStyle: "medium",
+        timeStyle: "short"
+    });
+}
+
+function parseAnswers(value) {
+    if (!value) return [];
+
+    try {
+        const parsed = JSON.parse(value);
+        return Array.isArray(parsed) ? parsed : [
+            { question: 1, answer: String(value) }
+        ];
+    } catch {
+        return [{ question: 1, answer: String(value) }];
+    }
+}
+
+function getQuestionText(assignment, number) {
+    const questions = assignment.questions || [];
+    const item = questions[number - 1];
+
+    if (!item) return `Question ${number}`;
+
+    if (typeof item === "string") return item;
+
+    return item.question || item.text || `Question ${number}`;
+}
+
+function addDetail(label, value) {
+    const p = document.createElement("p");
+    const strong = document.createElement("strong");
+
+    strong.textContent = label + ": ";
+    p.append(strong, document.createTextNode(value || "Not provided"));
+    modalDetails.appendChild(p);
+}
+
+function createCard(submission) {
+    const card = document.createElement("article");
+    card.className = "submission-card";
+
+    const studentTop = document.createElement("div");
+    studentTop.className = "student-top";
+
+    const studentInfo = document.createElement("div");
+    studentInfo.className = "student-info";
+
+    const avatar = document.createElement("div");
+    avatar.className = "avatar";
+    avatar.textContent = "🌸";
+
+    const identity = document.createElement("div");
+    const name = document.createElement("h3");
+    name.textContent = submission.studentName;
+
+    const year = document.createElement("p");
+    year.textContent = `Year ${teacher.assigned_year} · Student`;
+
+    identity.append(name, year);
+    studentInfo.append(avatar, identity);
+
+    const badge = document.createElement("span");
+    badge.className = "status";
+
+    if (submission.status === "reviewed") {
+        badge.classList.add("reviewed");
+        badge.textContent = "Reviewed";
+    } else if (submission.isLate) {
+        badge.classList.add("late");
+        badge.textContent = "Late Submission";
+    } else {
+        badge.classList.add("pending");
+        badge.textContent = "Pending Review";
+    }
+
+    studentTop.append(studentInfo, badge);
+
+    const details = document.createElement("div");
+    details.className = "submission-details";
+
+    const assignment = submission.assignment;
+
+    const rows = [
+        ["Homework", assignment.title],
+        ["Submitted", formatDate(submission.submitted_at)],
+        ["Deadline", formatDate(assignment.due_at)]
+    ];
+
+    rows.forEach(([label, value]) => {
+        const p = document.createElement("p");
+        const strong = document.createElement("strong");
+
+        strong.textContent = label + ": ";
+        p.append(strong, document.createTextNode(value || "Not available"));
+        details.appendChild(p);
+    });
+
+    const actions = document.createElement("div");
+    actions.className = "submission-actions";
+
+    const viewButton = document.createElement("button");
+    viewButton.className = "view-btn";
+    viewButton.textContent = "View Submission";
+
+    const feedbackButton = document.createElement("button");
+    feedbackButton.className = "feedback-btn";
+    feedbackButton.textContent = "Review & Grade";
+
+    viewButton.addEventListener("click", () => openSubmission(submission));
+    feedbackButton.addEventListener("click", () => openSubmission(submission));
+
+    actions.append(viewButton, feedbackButton);
+    card.append(studentTop, details, actions);
+
+    return card;
+}
+
+function updateStats() {
+    const total = submissions.length;
+    const reviewed = submissions.filter(
+        item => item.status === "reviewed"
+    ).length;
+
+    document.getElementById("totalCount").textContent = total;
+    document.getElementById("pendingCount").textContent = total - reviewed;
+    document.getElementById("reviewedCount").textContent = reviewed;
+}
+
+function filterSubmissions() {
+    const search = searchInput.value.toLowerCase().trim();
+    const filter = statusFilter.value;
+
+    const filtered = submissions.filter(item => {
+        const matchesSearch =
+            item.studentName.toLowerCase().includes(search) ||
+            item.assignment.title.toLowerCase().includes(search);
+
+        let matchesStatus = true;
+
+        if (filter === "pending") {
+            matchesStatus = item.status !== "reviewed" && !item.isLate;
+        } else if (filter === "reviewed") {
+            matchesStatus = item.status === "reviewed";
+        } else if (filter === "late") {
+            matchesStatus = item.isLate && item.status !== "reviewed";
+        }
+
+        return matchesSearch && matchesStatus;
+    });
+
+    submissionList.replaceChildren();
+
+    filtered.forEach(item => {
+        submissionList.appendChild(createCard(item));
+    });
+
+    document.getElementById("emptyMessage").style.display =
+        filtered.length ? "none" : "block";
+}
+
+function openSubmission(submission) {
+    currentSubmission = submission;
+
+    modalTitle.textContent = submission.studentName + "'s Submission";
+    modalDetails.replaceChildren();
+
+    addDetail("Student", submission.studentName);
+    addDetail("Homework", submission.assignment.title);
+    addDetail("Submitted", formatDate(submission.submitted_at));
+
+    const answers = parseAnswers(submission.answer_text);
+
+    const heading = document.createElement("h3");
+    heading.textContent = "Student Answers";
+    heading.style.marginTop = "18px";
+    heading.style.fontFamily = "'Playfair Display', serif";
+    modalDetails.appendChild(heading);
+
+    if (!answers.length) {
+        addDetail("Answers", "No answers were submitted.");
+    }
+
+    answers.forEach((item, index) => {
+        const number = Number(item.question) || index + 1;
+
+        const question = document.createElement("p");
+        const strong = document.createElement("strong");
+
+        strong.textContent = `Question ${number}: `;
+        question.append(strong, document.createTextNode(
+            getQuestionText(submission.assignment, number)
+        ));
+
+        const answer = document.createElement("p");
+        answer.style.background = "#e5f0e4";
+        answer.style.padding = "12px";
+        answer.style.borderRadius = "10px";
+        answer.textContent = "Student's answer: " + (item.answer || "No answer");
+
+        modalDetails.append(question, answer);
+    });
+
+    feedbackInput.value = submission.feedback || "";
+    scoreInput.value = submission.score ?? "";
+    maxScoreInput.value = submission.max_score ?? "";
+
+    showMessage("");
+    modal.style.display = "flex";
+}
+
+async function loadTeacher() {
+    const { data: authData, error: authError } =
+        await supabase.auth.getUser();
+
+    if (authError || !authData.user) {
+        window.location.replace("teacher-login.html");
+        return false;
+    }
+
+    const { data: profile, error } = await supabase
+        .from("profiles")
+        .select("id, full_name, role, approved, assigned_year")
+        .eq("id", authData.user.id)
+        .single();
+
+    if (
+        error ||
+        !profile ||
+        profile.role !== "teacher" ||
+        profile.approved !== true ||
+        !profile.assigned_year
+    ) {
+        console.error("Teacher profile error:", error);
+        await supabase.auth.signOut();
+        window.location.replace("teacher-login.html");
+        return false;
+    }
+
+    teacher = profile;
+
+    document.querySelector(".intro small").textContent =
+        `Teacher Portal · Year ${teacher.assigned_year}`;
+
+    return true;
+}
+
+async function loadSubmissions() {
+    submissionList.innerHTML =
+        '<p style="padding:20px;color:#899184;">Loading submissions...</p>';
+
+    // Only load assignments belonging to this teacher.
+    const { data: assignments, error: assignmentError } = await supabase
+        .from("assignments")
+        .select("id, title, year_level, teacher_id, due_at, questions")
+        .eq("teacher_id", teacher.id)
+        .eq("year_level", teacher.assigned_year);
+
+    if (assignmentError) throw assignmentError;
+
+    if (!assignments || assignments.length === 0) {
+        submissions = [];
+        updateStats();
+        filterSubmissions();
+        return;
+    }
+
+    const assignmentIds = assignments.map(item => item.id);
+    const assignmentMap = new Map(
+        assignments.map(item => [item.id, item])
+    );
+
+    const { data: rows, error: submissionError } = await supabase
+        .from("submissions")
+        .select("id, assignment_id, student_id, answer_text, status, submitted_at, feedback, score, max_score")
+        .in("assignment_id", assignmentIds)
+        .order("submitted_at", { ascending: false });
+
+    if (submissionError) throw submissionError;
+
+    const studentIds = [...new Set(
+        (rows || []).map(item => item.student_id)
+    )];
+
+    let studentMap = new Map();
+
+    if (studentIds.length) {
+        const { data: profiles, error: profileError } = await supabase
+            .from("profiles")
+            .select("id, full_name")
+            .in("id", studentIds);
+
+        if (profileError) {
+            console.warn("Could not load student names:", profileError);
+        } else {
+            studentMap = new Map(
+                (profiles || []).map(item => [item.id, item.full_name])
+            );
+        }
+    }
+
+    submissions = (rows || []).map(row => {
+        const assignment = assignmentMap.get(row.assignment_id);
+
+        return {
+            ...row,
+            assignment,
+            studentName: studentMap.get(row.student_id) || "Student",
+            isLate: Boolean(
+                assignment.due_at &&
+                row.submitted_at &&
+                new Date(row.submitted_at) > new Date(assignment.due_at)
+            )
+        };
+    }).filter(item => item.assignment);
+
+    updateStats();
+    filterSubmissions();
+}
+
+document.getElementById("saveFeedback").addEventListener("click", async () => {
+    if (!currentSubmission) return;
+
+    const feedback = feedbackInput.value.trim();
+    const scoreText = scoreInput.value.trim();
+    const maxText = maxScoreInput.value.trim();
+
+    let score = null;
+    let maxScore = null;
+
+    if (scoreText || maxText) {
+        if (!scoreText || !maxText) {
+            showMessage("Please enter both the student's mark and maximum mark.");
+            return;
+        }
+
+        score = Number(scoreText);
+        maxScore = Number(maxText);
+
+        if (
+            !Number.isFinite(score) ||
+            !Number.isFinite(maxScore) ||
+            maxScore <= 0 ||
+            score < 0 ||
+            score > maxScore
+        ) {
+            showMessage("Please enter valid marks. The student's mark cannot exceed the maximum.");
+            return;
+        }
+    }
+
+    if (!feedback && score === null) {
+        showMessage("Please enter feedback or a mark before saving.");
+        return;
+    }
+
+    const button = document.getElementById("saveFeedback");
+    button.disabled = true;
+    button.textContent = "Saving...";
+
+    try {
+        const { data, error } = await supabase
+            .from("submissions")
+            .update({
+                feedback,
+                score,
+                max_score: maxScore,
+                status: "reviewed",
+                reviewed_at: new Date().toISOString()
+            })
+            .eq("id", currentSubmission.id)
+            .select()
+            .single();
+
+        if (error) throw error;
+
+        currentSubmission.feedback = data.feedback;
+        currentSubmission.score = data.score;
+        currentSubmission.max_score = data.max_score;
+        currentSubmission.status = data.status;
+        currentSubmission.reviewed_at = data.reviewed_at;
+
+        showMessage("Review saved successfully! 🌷", true);
+
+        updateStats();
+        filterSubmissions();
+
+    } catch (error) {
+        console.error("Saving review failed:", error);
+        showMessage("Could not save review: " + error.message);
+    } finally {
+        button.disabled = false;
+        button.textContent = "Save Feedback";
+    }
+});
+
+document.getElementById("closeModal").addEventListener("click", () => {
+    modal.style.display = "none";
+    currentSubmission = null;
+});
+
+modal.addEventListener("click", event => {
+    if (event.target === modal) {
+        modal.style.display = "none";
+        currentSubmission = null;
+    }
+});
+
+searchInput.addEventListener("input", filterSubmissions);
+statusFilter.addEventListener("change", filterSubmissions);
+
+async function startPage() {
+    try {
+        const allowed = await loadTeacher();
+        if (!allowed) return;
+
+        await loadSubmissions();
+    } catch (error) {
+        console.error("Loading submissions failed:", error);
+
+        submissionList.replaceChildren();
+
+        const errorText = document.createElement("p");
+        errorText.style.padding = "20px";
+        errorText.style.color = "#a45f6d";
+        errorText.textContent = "Unable to load submissions: " + error.message;
+
+        submissionList.appendChild(errorText);
+    }
+}
+
+startPage();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,394 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Login | Brainy Bugs Math</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: #f8f7f1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    color: #34483d;
+}
+
+header {
+    padding: 22px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    font-weight: 700;
+    color: #456b55;
+    text-decoration: none;
+}
+
+.home-link {
+    text-decoration: none;
+    color: #55745e;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+main {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 35px 20px 60px;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 440px;
+    background: white;
+    padding: 42px 38px;
+    border-radius: 24px;
+    box-shadow: 0 12px 40px rgba(55, 77, 60, 0.08);
+}
+
+.icon {
+    width: 65px;
+    height: 65px;
+    border-radius: 20px;
+    background: #fcebf0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    margin-bottom: 22px;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    margin-bottom: 10px;
+    color: #34483d;
+}
+
+.subtitle {
+    color: #849087;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 9px;
+    color: #506456;
+}
+
+.input-group {
+    margin-bottom: 21px;
+}
+
+input {
+    width: 100%;
+    padding: 14px 15px;
+    border: 1px solid #e1e8df;
+    border-radius: 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    outline: none;
+    background: #fcfdfb;
+    color: #34483d;
+}
+
+input:focus {
+    border-color: #d99caf;
+    box-shadow: 0 0 0 3px rgba(217, 156, 175, 0.13);
+}
+
+.password-wrapper {
+    position: relative;
+}
+
+.password-wrapper input {
+    padding-right: 65px;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: none;
+    color: #718477;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.login-button {
+    width: 100%;
+    padding: 15px;
+    background: #c9879d;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: 0.2s;
+}
+
+.login-button:hover {
+    background: #b8758c;
+    transform: translateY(-1px);
+}
+
+.message {
+    display: none;
+    margin-top: 18px;
+    padding: 13px;
+    border-radius: 10px;
+    background: #fff4e5;
+    color: #91642e;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.help {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 13px;
+    color: #89938b;
+    line-height: 1.8;
+}
+
+.help a {
+    color: #b8758c;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #9aa39b;
+    font-size: 12px;
+}
+
+@media (max-width: 480px) {
+    .login-card {
+        padding: 32px 23px;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+
+    header {
+        padding: 20px 5%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="index.html" class="logo">Brainy Bugs Math</a>
+    <a href="index.html" class="home-link">← Back to Home</a>
+</header>
+
+<main>
+    <div class="login-card">
+
+        <div class="icon">📚</div>
+
+        <h1>Hello, Student!</h1>
+
+        <p class="subtitle">
+            Welcome back! Sign in to see your daily homework,
+            submit your work, and track your learning progress.
+        </p>
+
+        <form id="studentLoginForm">
+
+            <div class="input-group">
+                <label for="email">Student Email</label>
+            <input type="email" id="email" placeholder="Enter your student email" required>
+            </div>
+            <div class="input-group">
+                <label for="password">Password</label>
+
+                <div class="password-wrapper">
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Enter your password"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        class="toggle-password"
+                    >
+                        SHOW
+                    </button>
+                </div>
+            </div>
+
+            <button type="submit" class="login-button">
+                Let's Learn! →
+            </button>
+
+            <div class="message" id="message">
+                Student authentication is not connected yet.
+                Secure login will be enabled when we connect the backend.
+            </div>
+
+        </form>
+
+        <div class="help">
+            Don't have your login details?<br>
+            Please ask your Brainy Bugs administrator.
+        </div>
+
+    </div>
+</main>
+
+<footer>
+    © 2026 Brainy Bugs Math · Keep learning, keep growing ✨
+</footer>
+
+
+<script type="module">
+import { supabase } from './supabase.js';
+
+const form = document.getElementById('studentLoginForm');
+const message = document.getElementById('message');
+const passwordInput = document.getElementById('password');
+const emailInput = document.getElementById('email');
+const toggleButton = document.querySelector('.toggle-password');
+const loginButton = document.querySelector('.login-button');
+
+// Display messages
+function showMessage(text, type = 'error') {
+    message.textContent = text;
+    message.style.display = 'block';
+    message.classList.toggle('success', type === 'success');
+}
+
+// Show or hide password
+toggleButton.addEventListener('click', () => {
+    if (passwordInput.type === 'password') {
+        passwordInput.type = 'text';
+        toggleButton.textContent = 'HIDE';
+    } else {
+        passwordInput.type = 'password';
+        toggleButton.textContent = 'SHOW';
+    }
+});
+
+// Student login
+form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+
+    message.style.display = 'none';
+    loginButton.disabled = true;
+    loginButton.textContent = 'Signing in...';
+
+    const email = emailInput.value.trim();
+    const password = passwordInput.value;
+
+    let authenticated = false;
+
+    try {
+        // STEP 1: Authenticate student
+        const { data, error } = await supabase.auth.signInWithPassword({
+            email,
+            password
+        });
+
+        if (error) throw error;
+
+        authenticated = true;
+
+        // STEP 2: Retrieve student profile
+        const { data: profile, error: profileError } =
+            await supabase
+                .from('profiles')
+                .select('id, full_name, role, assigned_year, approved')
+                .eq('id', data.user.id)
+                .maybeSingle();
+
+        if (profileError) throw profileError;
+
+        // STEP 3: Check student permissions
+        if (
+            !profile ||
+            profile.role !== 'student' ||
+            profile.approved !== true ||
+            profile.assigned_year == null
+        ) {
+            await supabase.auth.signOut();
+            authenticated = false;
+
+            showMessage(
+                'Your account is not approved or properly configured. Please contact your Brainy Bugs administrator.'
+            );
+            return;
+        }
+
+        // STEP 4: Validate assigned year
+        const year = Number(profile.assigned_year);
+
+        if (!Number.isInteger(year) || year < 1 || year > 6) {
+            await supabase.auth.signOut();
+            authenticated = false;
+
+            showMessage(
+                'Your assigned year is invalid. Please contact your administrator.'
+            );
+            return;
+        }
+
+        // STEP 5: Successful login
+        showMessage(
+            `Welcome back, ${profile.full_name || 'Student'}! Redirecting...`,
+            'success'
+        );
+
+        window.location.href = 'student-dashboard.html';
+
+    } catch (error) {
+        console.error('Student login error:', error);
+
+        if (authenticated) {
+            await supabase.auth.signOut();
+        }
+
+        showMessage(
+            'Login failed. Please check your email and password or contact your administrator.'
+        );
+
+    } finally {
+        loginButton.disabled = false;
+        loginButton.textContent = "Let's Learn! →";
+    }
+});
+</script>

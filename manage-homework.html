@@ -1,0 +1,739 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manage Homework | Brainy Bugs Math</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --cream: #fffaf3;
+    --sage: #a9b99a;
+    --dark-sage: #65775b;
+    --mint: #e5f0e4;
+    --pink: #f5dce0;
+    --yellow: #f8edc9;
+    --ink: #354333;
+    --muted: #899184;
+    --white: #ffffff;
+    --shadow: 0 8px 25px rgba(80,100,70,0.08);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 7%;
+    background: white;
+    border-bottom: 1px solid #edf0e8;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    font-weight: 700;
+    color: var(--dark-sage);
+}
+
+.logo span {
+    color: #d49ba6;
+}
+
+.back-link {
+    color: var(--dark-sage);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 40px 22px 70px;
+}
+
+.intro {
+    margin-bottom: 30px;
+}
+
+.intro small {
+    color: var(--dark-sage);
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.intro h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 5vw, 40px);
+    margin: 10px 0;
+}
+
+.intro p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.summary-card {
+    padding: 22px;
+    border-radius: 16px;
+    background: white;
+    box-shadow: var(--shadow);
+}
+
+.summary-card:nth-child(2) {
+    background: var(--mint);
+}
+
+.summary-card:nth-child(3) {
+    background: var(--pink);
+}
+
+.summary-card .icon {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.summary-card h2 {
+    font-size: 28px;
+}
+
+.summary-card p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 4px;
+}
+
+.toolbar {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+}
+
+.search {
+    flex: 1;
+    min-width: 190px;
+}
+
+.search input, .toolbar select {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid #e4e9df;
+    border-radius: 11px;
+    background: white;
+    font-family: inherit;
+    color: var(--ink);
+    outline: none;
+}
+
+.filters {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.filters select {
+    min-width: 150px;
+}
+
+.primary-btn {
+    display: inline-block;
+    background: var(--dark-sage);
+    color: white;
+    padding: 13px 18px;
+    border-radius: 11px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.homework-list {
+    display: grid;
+    gap: 16px;
+}
+
+.homework-card {
+    background: white;
+    padding: 22px;
+    border-radius: 17px;
+    box-shadow: var(--shadow);
+}
+
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.homework-card h3 {
+    font-size: 17px;
+    margin-bottom: 7px;
+}
+
+.homework-card .topic {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.status {
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.active {
+    background: var(--mint);
+    color: var(--dark-sage);
+}
+
+.closed {
+    background: var(--pink);
+    color: #955d6a;
+}
+
+.draft {
+    background: var(--yellow);
+    color: #8c7134;
+}
+
+.details {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin: 16px 0;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.progress-area {
+    margin: 16px 0;
+}
+
+.progress-text {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.progress-track {
+    height: 8px;
+    border-radius: 20px;
+    background: #edf0e8;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: var(--sage);
+    border-radius: 20px;
+}
+
+.actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 17px;
+}
+
+.actions button {
+    border: none;
+    border-radius: 9px;
+    padding: 9px 14px;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.view-btn {
+    background: var(--mint);
+    color: var(--dark-sage);
+}
+
+.edit-btn {
+    background: var(--yellow);
+    color: #8c7134;
+}
+
+.delete-btn {
+    background: var(--pink);
+    color: #955d6a;
+}
+
+.empty {
+    text-align: center;
+    padding: 45px 20px;
+    background: white;
+    border-radius: 17px;
+    color: var(--muted);
+    display: none;
+}
+
+.empty .icon {
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(40,50,40,0.45);
+    z-index: 10;
+    padding: 20px;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content {
+    width: 100%;
+    max-width: 520px;
+    max-height: 85vh;
+    overflow-y: auto;
+    background: white;
+    border-radius: 18px;
+    padding: 25px;
+}
+
+.modal-content h2 {
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 15px;
+}
+
+.modal-content p {
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 8px 0;
+    overflow-wrap: anywhere;
+}
+
+.modal-close {
+    margin-top: 20px;
+    padding: 11px 17px;
+    border: none;
+    border-radius: 9px;
+    background: var(--dark-sage);
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    padding: 25px;
+}
+
+@media(max-width: 700px) {
+    .summary {
+        grid-template-columns: 1fr;
+    }
+
+    .toolbar {
+        flex-direction: column;
+    }
+
+    .filters {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media(max-width: 430px) {
+    header {
+        padding: 17px 5%;
+    }
+
+    .homework-card {
+        padding: 18px;
+    }
+
+    .card-top {
+        flex-direction: column;
+    }
+
+    .filters {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="index.html" class="logo">Brainy Bugs<span>.</span></a>
+    <a href="teacher-dashboard.html" class="back-link">← Dashboard</a>
+</header>
+
+<main class="container">
+
+    <section class="intro">
+        <small>Teacher Portal · Year 1</small>
+        <h1>Manage Homework 📚</h1>
+        <p>Keep track of assignments, deadlines, and student progress.</p>
+    </section>
+
+    <section class="summary">
+        <div class="summary-card">
+            <div class="icon">📝</div>
+            <h2 id="totalCount">4</h2>
+            <p>Total Assignments</p>
+        </div>
+
+        <div class="summary-card">
+            <div class="icon">🌱</div>
+            <h2 id="activeCount">2</h2>
+            <p>Active Assignments</p>
+        </div>
+
+        <div class="summary-card">
+            <div class="icon">⭐</div>
+            <h2 id="closedCount">1</h2>
+            <p>Completed / Closed</p>
+        </div>
+    </section>
+
+    <section class="toolbar">
+        <div class="search">
+            <input type="search" id="searchInput" placeholder="🔍 Search homework...">
+        </div>
+
+        <div class="filters">
+            <select id="topicFilter">
+                <option value="all">All Topics</option>
+                <option value="Numbers and Counting">Numbers and Counting</option>
+                <option value="Addition and Subtraction">Addition and Subtraction</option>
+                <option value="Shapes and Geometry">Shapes and Geometry</option>
+                <option value="Fractions">Fractions</option>
+            </select>
+
+            <select id="statusFilter">
+                <option value="all">All Statuses</option>
+                <option value="active">Active</option>
+                <option value="closed">Closed</option>
+                <option value="draft">Draft</option>
+            </select>
+        </div>
+
+        <a href="post-homework.html" class="primary-btn">+ New Homework</a>
+    </section>
+
+    <section class="homework-list" id="homeworkList">
+
+        <article class="homework-card"
+            data-title="Counting Numbers 1–20"
+            data-topic="Numbers and Counting"
+            data-status="active"
+            data-submitted="12"
+            data-total="20">
+
+            <div class="card-top">
+                <div>
+                    <h3>Counting Numbers 1–20</h3>
+                    <p class="topic">Numbers and Counting</p>
+                </div>
+                <span class="status active">Active</span>
+            </div>
+
+            <div class="details">
+                <span>📅 Due: November 25, 2026</span>
+                <span>📬 12 of 20 submitted</span>
+            </div>
+
+            <div class="progress-area">
+                <div class="progress-text">
+                    <span>Submission Progress</span>
+                    <strong>60%</strong>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-fill" style="width:60%"></div>
+                </div>
+            </div>
+
+            <div class="actions">
+                <button class="view-btn">View Details</button>
+                <button class="edit-btn">Edit</button>
+                <button class="delete-btn">Delete</button>
+            </div>
+        </article>
+
+        <article class="homework-card"
+            data-title="Introduction to Shapes"
+            data-topic="Shapes and Geometry"
+            data-status="closed"
+            data-submitted="20"
+            data-total="20">
+
+            <div class="card-top">
+                <div>
+                    <h3>Introduction to Shapes</h3>
+                    <p class="topic">Shapes and Geometry</p>
+                </div>
+                <span class="status closed">Closed</span>
+            </div>
+
+            <div class="details">
+                <span>📅 Due: November 23, 2026</span>
+                <span>📬 20 of 20 submitted</span>
+            </div>
+
+            <div class="progress-area">
+                <div class="progress-text">
+                    <span>Submission Progress</span>
+                    <strong>100%</strong>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-fill" style="width:100%"></div>
+                </div>
+            </div>
+
+            <div class="actions">
+                <button class="view-btn">View Details</button>
+                <button class="edit-btn">Edit</button>
+                <button class="delete-btn">Delete</button>
+            </div>
+        </article>
+
+        <article class="homework-card"
+            data-title="Addition Practice"
+            data-topic="Addition and Subtraction"
+            data-status="active"
+            data-submitted="8"
+            data-total="20">
+
+            <div class="card-top">
+                <div>
+                    <h3>Addition Practice</h3>
+                    <p class="topic">Addition and Subtraction</p>
+                </div>
+                <span class="status active">Active</span>
+            </div>
+
+            <div class="details">
+                <span>📅 Due: November 28, 2026</span>
+                <span>📬 8 of 20 submitted</span>
+            </div>
+
+            <div class="progress-area">
+                <div class="progress-text">
+                    <span>Submission Progress</span>
+                    <strong>40%</strong>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-fill" style="width:40%"></div>
+                </div>
+            </div>
+
+            <div class="actions">
+                <button class="view-btn">View Details</button>
+                <button class="edit-btn">Edit</button>
+                <button class="delete-btn">Delete</button>
+            </div>
+        </article>
+
+        <article class="homework-card"
+            data-title="Fractions Worksheet"
+            data-topic="Fractions"
+            data-status="draft"
+            data-submitted="0"
+            data-total="20">
+
+            <div class="card-top">
+                <div>
+                    <h3>Fractions Worksheet</h3>
+                    <p class="topic">Fractions</p>
+                </div>
+                <span class="status draft">Draft</span>
+            </div>
+
+            <div class="details">
+                <span>📅 Not published</span>
+                <span>📬 No submissions yet</span>
+            </div>
+
+            <div class="progress-area">
+                <div class="progress-text">
+                    <span>Submission Progress</span>
+                    <strong>0%</strong>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-fill" style="width:0%"></div>
+                </div>
+            </div>
+
+            <div class="actions">
+                <button class="view-btn">View Details</button>
+                <button class="edit-btn">Edit</button>
+                <button class="delete-btn">Delete</button>
+            </div>
+        </article>
+
+    </section>
+
+    <div class="empty" id="emptyMessage">
+        <div class="icon">🔎</div>
+        <h3>No homework found</h3>
+        <p>Try changing your search or filters.</p>
+    </div>
+
+</main>
+
+<div class="modal" id="detailsModal">
+    <div class="modal-content">
+        <h2 id="modalTitle">Homework Details</h2>
+        <div id="modalDetails"></div>
+        <button class="modal-close" id="closeModal">Close</button>
+    </div>
+</div>
+
+<footer>
+    Made with ♡ for little learners | Brainy Bugs Math
+</footer>
+
+<script>
+const cards = [...document.querySelectorAll(".homework-card")];
+const searchInput = document.getElementById("searchInput");
+const topicFilter = document.getElementById("topicFilter");
+const statusFilter = document.getElementById("statusFilter");
+const emptyMessage = document.getElementById("emptyMessage");
+const modal = document.getElementById("detailsModal");
+
+function updateCounts() {
+    const active = cards.filter(card =>
+        card.dataset.status === "active"
+    ).length;
+
+    const closed = cards.filter(card =>
+        card.dataset.status === "closed"
+    ).length;
+
+    document.getElementById("totalCount").textContent = cards.length;
+    document.getElementById("activeCount").textContent = active;
+    document.getElementById("closedCount").textContent = closed;
+}
+
+function filterHomework() {
+    const search = searchInput.value.toLowerCase();
+    const topic = topicFilter.value;
+    const status = statusFilter.value;
+
+    let visible = 0;
+
+    cards.forEach(card => {
+        const matchesSearch =
+            card.dataset.title.toLowerCase().includes(search);
+
+        const matchesTopic =
+            topic === "all" || card.dataset.topic === topic;
+
+        const matchesStatus =
+            status === "all" || card.dataset.status === status;
+
+        const show = matchesSearch && matchesTopic && matchesStatus;
+
+        card.style.display = show ? "block" : "none";
+
+        if (show) visible++;
+    });
+
+    emptyMessage.style.display = visible === 0 ? "block" : "none";
+}
+
+searchInput.addEventListener("input", filterHomework);
+topicFilter.addEventListener("change", filterHomework);
+statusFilter.addEventListener("change", filterHomework);
+
+cards.forEach(card => {
+    card.querySelector(".view-btn").addEventListener("click", () => {
+        document.getElementById("modalTitle").textContent =
+            card.dataset.title;
+
+        const details = document.getElementById("modalDetails");
+        details.replaceChildren();
+
+        const lines = [
+            "Topic: " + card.dataset.topic,
+            "Status: " + card.dataset.status,
+            "Submissions: " + card.dataset.submitted +
+                " of " + card.dataset.total
+        ];
+
+        lines.forEach(line => {
+            const p = document.createElement("p");
+            p.textContent = line;
+            details.appendChild(p);
+        });
+
+        modal.style.display = "flex";
+    });
+
+    card.querySelector(".edit-btn").addEventListener("click", () => {
+        alert("The editing form will be connected in the next development stage.");
+    });
+
+    card.querySelector(".delete-btn").addEventListener("click", () => {
+        const confirmed = confirm(
+            "Are you sure you want to remove this demonstration assignment?"
+        );
+
+        if (confirmed) {
+            card.remove();
+            const index = cards.indexOf(card);
+            if (index !== -1) cards.splice(index, 1);
+            updateCounts();
+            filterHomework();
+        }
+    });
+});
+
+document.getElementById("closeModal").addEventListener("click", () => {
+    modal.style.display = "none";
+});
+
+modal.addEventListener("click", event => {
+    if (event.target === modal) {
+        modal.style.display = "none";
+    }
+});
+
+updateCounts();
+filterHomework();
+</script>
+
+</body>
+</html>

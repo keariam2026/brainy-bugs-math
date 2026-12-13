@@ -1,0 +1,660 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teacher Dashboard | Brainy Bugs Math</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --cream: #fffaf3;
+    --sage: #a9b99a;
+    --dark-sage: #65775b;
+    --mint: #e5f0e4;
+    --pink: #f5dce0;
+    --yellow: #f8edc9;
+    --ink: #354333;
+    --muted: #899184;
+    --white: #ffffff;
+    --shadow: 0 8px 25px rgba(80, 100, 70, 0.08);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 7%;
+    background: var(--white);
+    border-bottom: 1px solid #edf0e8;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    font-weight: 700;
+    color: var(--dark-sage);
+}
+
+.logo span {
+    color: #d49ba6;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.back-link {
+    font-size: 14px;
+    color: var(--dark-sage);
+    font-weight: 600;
+}
+
+.profile {
+    background: var(--mint);
+    padding: 9px 15px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.logout-button {
+    border: none;
+    background: #f5dce0;
+    color: #80545d;
+    padding: 9px 14px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.container {
+    max-width: 1150px;
+    margin: auto;
+    padding: 45px 25px 70px;
+}
+
+.welcome {
+    margin-bottom: 30px;
+}
+
+.welcome .small {
+    color: var(--dark-sage);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.welcome h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 5vw, 43px);
+    margin: 9px 0;
+}
+
+.welcome p {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.year-tag {
+    display: inline-block;
+    background: var(--yellow);
+    padding: 8px 15px;
+    border-radius: 20px;
+    margin-top: 15px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 35px;
+}
+
+.stat-card {
+    padding: 25px;
+    background: white;
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+}
+
+.stat-card .icon {
+    font-size: 25px;
+    margin-bottom: 13px;
+}
+
+.stat-card h2 {
+    font-size: 29px;
+    margin-bottom: 5px;
+}
+
+.stat-card p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.stat-card:nth-child(2) {
+    background: var(--mint);
+}
+
+.stat-card:nth-child(3) {
+    background: var(--pink);
+}
+
+.section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    margin-bottom: 18px;
+}
+
+.actions {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 40px;
+}
+
+.action-card {
+    background: white;
+    border-radius: 18px;
+    padding: 23px;
+    box-shadow: var(--shadow);
+    transition: 0.2s;
+}
+
+.action-card:hover {
+    transform: translateY(-4px);
+}
+
+.action-card .icon {
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.action-card h3 {
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.action-card p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 18px;
+}
+
+.action-card a {
+    color: var(--dark-sage);
+    font-weight: 700;
+    font-size: 13px;
+}
+
+.homework-section {
+    background: white;
+    padding: 25px;
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+}
+
+.homework-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.homework-top h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+}
+
+.view-all {
+    color: var(--dark-sage);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.homework-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 17px 0;
+    border-top: 1px solid #edf0e8;
+}
+
+.homework-item h3 {
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+.homework-item p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.status {
+    background: var(--yellow);
+    color: #8c7134;
+    border-radius: 20px;
+    padding: 7px 12px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.status.completed {
+    background: var(--mint);
+    color: var(--dark-sage);
+}
+
+.notice {
+    display: none;
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 22px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.notice.error {
+    display: block;
+    background: #fff0ed;
+    color: #9b5148;
+}
+
+.notice.info {
+    display: block;
+    background: var(--mint);
+    color: var(--dark-sage);
+}
+
+.loading {
+    color: var(--muted);
+    font-size: 13px;
+    padding: 20px 0;
+}
+
+.empty {
+    color: var(--muted);
+    font-size: 13px;
+    padding: 20px 0;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+@media (max-width: 750px) {
+    .stats, .actions {
+        grid-template-columns: 1fr;
+    }
+
+    header {
+        padding: 17px 5%;
+    }
+
+    .container {
+        padding: 35px 18px 55px;
+    }
+
+    .homework-section {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .profile {
+        display: none;
+    }
+
+    .header-right {
+        gap: 10px;
+    }
+
+    .homework-item {
+        align-items: flex-start;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="index.html" class="logo">Brainy Bugs<span>.</span></a>
+
+    <div class="header-right">
+        <a href="index.html" class="back-link">← Back to Website</a>
+        <div class="profile" id="teacherBadge">👩‍🏫 Teacher</div>
+        <button class="logout-button" id="logoutButton">Sign Out</button>
+    </div>
+</header>
+
+<main class="container">
+
+    <div class="notice" id="notice"></div>
+
+    <section class="welcome">
+        <div class="small">Teacher Portal</div>
+        <h1 id="welcomeName">Welcome, Teacher! 🌷</h1>
+
+        <p>
+            Your little learners are ready to grow.
+            Manage homework, check submissions, and support their learning journey.
+        </p>
+
+        <div class="year-tag" id="yearTag">
+            📚 Loading assigned class...
+        </div>
+    </section>
+
+    <section class="stats">
+
+        <div class="stat-card">
+            <div class="icon">📝</div>
+            <h2 id="homeworkCount">—</h2>
+            <p>Homework Posted</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="icon">📬</div>
+            <h2 id="submissionCount">—</h2>
+            <p>Student Submissions</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="icon">⏳</div>
+            <h2 id="pendingCount">—</h2>
+            <p>Pending Submissions</p>
+        </div>
+
+    </section>
+
+    <h2 class="section-title">Quick Actions ✨</h2>
+
+    <section class="actions">
+
+        <div class="action-card">
+            <div class="icon">✏️</div>
+            <h3>Post New Homework</h3>
+            <p>Create an assignment and give your students a deadline.</p>
+            <a href="post-homework.html">Create Homework →</a>
+        </div>
+
+        <div class="action-card">
+            <div class="icon">📚</div>
+            <h3>Manage Homework</h3>
+            <p>View and organize the assignments you have posted.</p>
+            <a href="manage-homework.html">Manage Assignments →</a>
+        </div>
+
+        <div class="action-card">
+            <div class="icon">📩</div>
+            <h3>Student Submissions</h3>
+            <p>Review student answers and see who has completed their work.</p>
+            <a href="teacher-submissions.html">View Submissions →</a>
+        </div>
+
+    </section>
+
+    <section class="homework-section">
+
+        <div class="homework-top">
+            <h2>Recent Homework</h2>
+            <a href="manage-homework.html" class="view-all">View All →</a>
+        </div>
+
+        <div id="homeworkList">
+            <p class="loading">Loading your homework...</p>
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    Made with ♡ for little learners | Brainy Bugs Math
+</footer>
+
+<script type="module">
+
+import { supabase } from "./supabase.js";
+
+const welcomeName = document.getElementById("welcomeName");
+const teacherBadge = document.getElementById("teacherBadge");
+const yearTag = document.getElementById("yearTag");
+const homeworkCount = document.getElementById("homeworkCount");
+const submissionCount = document.getElementById("submissionCount");
+const pendingCount = document.getElementById("pendingCount");
+const homeworkList = document.getElementById("homeworkList");
+const notice = document.getElementById("notice");
+const logoutButton = document.getElementById("logoutButton");
+
+let currentTeacher = null;
+
+function showNotice(text, type = "error") {
+    notice.textContent = text;
+    notice.className = "notice " + type;
+}
+
+function hideNotice() {
+    notice.textContent = "";
+    notice.className = "notice";
+}
+
+function formatDate(dateValue) {
+    if (!dateValue) {
+        return "No deadline set";
+    }
+
+    const date = new Date(dateValue);
+
+    if (Number.isNaN(date.getTime())) {
+        return "No deadline set";
+    }
+
+    return date.toLocaleDateString(undefined, {
+        year: "numeric",
+        month: "long",
+        day: "numeric"
+    });
+}
+
+// Sign out
+logoutButton.addEventListener("click", async () => {
+    logoutButton.disabled = true;
+
+    const { error } = await supabase.auth.signOut();
+
+    if (error) {
+        showNotice("Could not sign out. Please try again.");
+        logoutButton.disabled = false;
+        return;
+    }
+
+    window.location.replace("teacher-login.html");
+});
+
+// Load dashboard
+async function loadTeacherDashboard() {
+
+    hideNotice();
+
+    // Check logged-in user
+    const { data: authData, error: authError } =
+        await supabase.auth.getUser();
+
+    if (authError || !authData.user) {
+        window.location.replace("teacher-login.html");
+        return;
+    }
+
+    const user = authData.user;
+
+    // Load teacher profile
+    const { data: profile, error: profileError } = await supabase
+        .from("profiles")
+        .select("id, full_name, role, approved, assigned_year")
+        .eq("id", user.id)
+        .single();
+
+    if (profileError || !profile) {
+        showNotice("Your teacher profile could not be found. Please contact the administrator.");
+        homeworkList.innerHTML = "";
+        return;
+    }
+
+    // Verify teacher
+    if (profile.role !== "teacher" || profile.approved !== true) {
+        await supabase.auth.signOut();
+        window.location.replace("teacher-login.html");
+        return;
+    }
+
+    if (!profile.assigned_year) {
+        showNotice("No class has been assigned to your account yet. Please contact the administrator.");
+        return;
+    }
+
+    currentTeacher = profile;
+
+    // Personalize dashboard
+    welcomeName.textContent = "Welcome, " +
+        (profile.full_name || "Teacher") + "! 🌷";
+
+    teacherBadge.textContent = "👩‍🏫 " +
+        (profile.full_name || "Teacher");
+
+    yearTag.textContent = "📚 Assigned Class: Year " +
+        profile.assigned_year;
+
+    // Load assignments for teacher's assigned year
+    const { data: assignments, error: assignmentError } = await supabase
+        .from("assignments")
+        .select("id, title, instructions, topic, due_at, created_at, year_level")
+        .eq("year_level", profile.assigned_year)
+        .order("created_at", { ascending: false });
+
+    if (assignmentError) {
+        console.error("Assignment loading error:", assignmentError);
+        showNotice("We couldn't load assignments. Please check your Supabase table permissions and try again.");
+        homeworkList.innerHTML = "";
+        return;
+    }
+
+    const assignmentRows = assignments || [];
+
+    // Update assignment count
+    homeworkCount.textContent = assignmentRows.length;
+
+    // If there are no assignments
+    if (assignmentRows.length === 0) {
+        submissionCount.textContent = "0";
+        pendingCount.textContent = "0";
+
+        homeworkList.innerHTML =
+            '<p class="empty">No homework has been posted for your assigned class yet.</p>';
+
+        return;
+    }
+
+    // Get assignment IDs
+    const assignmentIds = assignmentRows.map(item => item.id);
+
+    // Load submissions for those assignments
+    const { data: submissions, error: submissionError } = await supabase
+        .from("submissions")
+        .select("assignment_id, status")
+        .in("assignment_id", assignmentIds);
+
+    if (submissionError) {
+        console.error("Submission loading error:", submissionError);
+
+        submissionCount.textContent = "—";
+        pendingCount.textContent = "—";
+
+        showNotice("Assignments loaded, but submissions could not be counted. Check your Supabase submissions permissions.");
+    } else {
+        const submissionRows = submissions || [];
+
+        submissionCount.textContent = submissionRows.length;
+
+        // Count submissions not yet reviewed
+        const pending = submissionRows.filter(item => {
+            return String(item.status || "").toLowerCase() !== "reviewed";
+        });
+
+        pendingCount.textContent = pending.length;
+    }
+
+    // Display latest three assignments
+    homeworkList.innerHTML = "";
+
+    const recentAssignments = assignmentRows.slice(0, 3);
+
+    recentAssignments.forEach(assignment => {
+
+        const item = document.createElement("div");
+        item.className = "homework-item";
+
+        const details = document.createElement("div");
+
+        const title = document.createElement("h3");
+        title.textContent = assignment.title || "Untitled Homework";
+
+        const date = document.createElement("p");
+        date.textContent = "Deadline: " + formatDate(assignment.due_at);
+
+        details.appendChild(title);
+        details.appendChild(date);
+
+        const status = document.createElement("span");
+        status.className = "status completed";
+        status.textContent = "Published";
+
+        item.appendChild(details);
+        item.appendChild(status);
+
+        homeworkList.appendChild(item);
+    });
+
+}
+
+loadTeacherDashboard();
+
+</script>
+
+</body>
+</html>
