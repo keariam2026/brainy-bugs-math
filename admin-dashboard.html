@@ -1,0 +1,959 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard | Brainy Bugs Math</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: #f8f7f1;
+    color: #34483d;
+}
+
+header {
+    background: white;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.04);
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+    font-weight: 700;
+    color: #456b55;
+    text-decoration: none;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.admin-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #557c60;
+}
+
+.logout-btn {
+    border: none;
+    background: #f5e9ee;
+    color: #875d6d;
+    padding: 10px 15px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-weight: 700;
+    font-family: inherit;
+}
+
+.container {
+    max-width: 1150px;
+    margin: auto;
+    padding: 38px 25px;
+}
+
+.heading {
+    margin-bottom: 28px;
+}
+
+.heading h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+    margin-bottom: 8px;
+}
+
+.heading p {
+    color: #89938b;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.welcome {
+    background: linear-gradient(120deg, #e5f0e5, #f5e9ee);
+    padding: 27px;
+    border-radius: 21px;
+    margin-bottom: 28px;
+}
+
+.welcome h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    margin-bottom: 8px;
+}
+
+.welcome p {
+    color: #718477;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 17px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background: white;
+    padding: 22px;
+    border-radius: 17px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.03);
+}
+
+.stat-card span {
+    font-size: 25px;
+}
+
+.stat-card h2 {
+    font-size: 28px;
+    margin: 10px 0 5px;
+}
+
+.stat-card p {
+    color: #89938b;
+    font-size: 12px;
+}
+
+.panel {
+    background: white;
+    padding: 25px;
+    border-radius: 19px;
+    margin-bottom: 24px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.03);
+}
+
+.section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+    margin-bottom: 8px;
+}
+
+.section-description {
+    font-size: 13px;
+    color: #89938b;
+    margin-bottom: 22px;
+    line-height: 1.6;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 17px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group.full {
+    grid-column: 1 / -1;
+}
+
+label {
+    font-size: 12px;
+    font-weight: 700;
+}
+
+input, select {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid #e5e9e2;
+    border-radius: 10px;
+    outline: none;
+    font-family: inherit;
+    font-size: 13px;
+    background: #fff;
+    color: #34483d;
+}
+
+input:focus, select:focus {
+    border-color: #8eae91;
+}
+
+.primary-btn {
+    border: none;
+    background: #557c60;
+    color: white;
+    padding: 14px 20px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 19px;
+}
+
+.primary-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.message {
+    display: none;
+    padding: 13px 15px;
+    border-radius: 10px;
+    margin-top: 17px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.message.success {
+    display: block;
+    background: #eaf2e9;
+    color: #456b55;
+}
+
+.message.error {
+    display: block;
+    background: #f9e8e8;
+    color: #a34b4b;
+}
+
+.toolbar {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.toolbar input {
+    flex: 1;
+    min-width: 180px;
+}
+
+.toolbar select {
+    width: 190px;
+}
+
+.account-list {
+    display: grid;
+    gap: 12px;
+}
+
+.account-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 17px;
+    background: #fafaf6;
+    border: 1px solid #edf0eb;
+    border-radius: 13px;
+}
+
+.account-info h3 {
+    font-size: 14px;
+    margin-bottom: 5px;
+    overflow-wrap: anywhere;
+}
+
+.account-info p {
+    font-size: 11px;
+    color: #89938b;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.account-actions {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+.status {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.status.approved {
+    background: #e6f2e6;
+    color: #527d58;
+}
+
+.status.pending {
+    background: #fff1dc;
+    color: #a67835;
+}
+
+.action-btn {
+    border: none;
+    padding: 9px 12px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.approve-btn {
+    background: #557c60;
+    color: white;
+}
+
+.revoke-btn {
+    background: #f5e9ee;
+    color: #875d6d;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 25px 10px;
+    color: #89938b;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.note {
+    font-size: 11px;
+    color: #89938b;
+    margin-top: 12px;
+    line-height: 1.6;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #9aa39b;
+    font-size: 12px;
+}
+
+@media(max-width: 700px) {
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-group.full {
+        grid-column: auto;
+    }
+
+    .heading h1 {
+        font-size: 28px;
+    }
+
+    .account-card {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .account-actions {
+        justify-content: flex-start;
+    }
+
+    .toolbar select {
+        width: 100%;
+    }
+
+    .header-right {
+        gap: 8px;
+    }
+
+    .admin-label {
+        display: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="index.html" class="logo">Brainy Bugs Math</a>
+
+    <div class="header-right">
+        <span class="admin-label">ADMINISTRATOR</span>
+        <button class="logout-btn" id="logoutBtn">Sign Out</button>
+    </div>
+</header>
+
+<div class="container">
+
+    <section class="heading">
+        <h1>Admin Dashboard 🌷</h1>
+        <p>Manage your school's mathematics learning platform.</p>
+    </section>
+
+    <section class="welcome">
+        <h2 id="welcomeTitle">Welcome, Administrator!</h2>
+        <p>Manage student and teacher accounts, organize year groups, and oversee your Brainy Bugs Math community.</p>
+    </section>
+
+    <div id="pageMessage" class="message"></div>
+
+    <section class="stats">
+
+        <div class="stat-card">
+            <span>👩‍🎓</span>
+            <h2 id="studentCount">—</h2>
+            <p>Registered Students</p>
+        </div>
+
+        <div class="stat-card">
+            <span>👩‍🏫</span>
+            <h2 id="teacherCount">—</h2>
+            <p>Registered Teachers</p>
+        </div>
+
+        <div class="stat-card">
+            <span>⏳</span>
+            <h2 id="pendingCount">—</h2>
+            <p>Teachers Awaiting Approval</p>
+        </div>
+
+    </section>
+
+    <!-- CREATE ACCOUNT -->
+
+    <section class="panel">
+
+        <h2 class="section-title">Create a New Account ✨</h2>
+
+        <p class="section-description">
+            Create a student or teacher account and assign their mathematics year group.
+        </p>
+
+        <form id="accountForm">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="fullName">Full Name</label>
+                    <input
+                        type="text"
+                        id="fullName"
+                        placeholder="Enter full name"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Enter email address"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Temporary Password</label>
+                    <input
+                        type="password"
+                        id="password"
+                        minlength="10"
+                        placeholder="At least 10 characters"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="role">Account Type</label>
+                    <select id="role" required>
+                        <option value="student">Student</option>
+                        <option value="teacher">Teacher</option>
+                    </select>
+                </div>
+
+                <div class="form-group full">
+                    <label for="assignedYear">Assigned Year Group</label>
+                    <select id="assignedYear" required>
+                        <option value="">Select Year Group</option>
+                        <option value="1">Year 1</option>
+                        <option value="2">Year 2</option>
+                        <option value="3">Year 3</option>
+                        <option value="4">Year 4</option>
+                        <option value="5">Year 5</option>
+                        <option value="6">Year 6</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <button type="submit" class="primary-btn" id="createBtn">
+                Create Account
+            </button>
+
+            <div id="formMessage" class="message"></div>
+
+            <p class="note">
+                Student accounts are approved automatically. Teacher accounts remain pending until an administrator approves them.
+            </p>
+
+        </form>
+
+    </section>
+
+    <!-- ACCOUNT MANAGEMENT -->
+
+    <section class="panel">
+
+        <h2 class="section-title">Manage Accounts 👥</h2>
+
+        <p class="section-description">
+            View registered students and teachers. Approve or revoke teacher access.
+        </p>
+
+        <div class="toolbar">
+
+            <input
+                type="search"
+                id="searchAccounts"
+                placeholder="Search by name..."
+            >
+
+            <select id="filterRole">
+                <option value="all">All Accounts</option>
+                <option value="student">Students</option>
+                <option value="teacher">Teachers</option>
+            </select>
+
+            <select id="filterStatus">
+                <option value="all">All Statuses</option>
+                <option value="approved">Approved</option>
+                <option value="pending">Pending</option>
+            </select>
+
+        </div>
+
+        <div id="accountList" class="account-list">
+            <p class="empty-state">Loading accounts...</p>
+        </div>
+
+    </section>
+
+</div>
+
+<footer>
+    © 2026 Brainy Bugs Math · Administrator Portal 🌷
+</footer>
+
+
+<script type="module">
+
+import { supabase } from "./supabase.js";
+
+const accountList = document.getElementById("accountList");
+const pageMessage = document.getElementById("pageMessage");
+const formMessage = document.getElementById("formMessage");
+const accountForm = document.getElementById("accountForm");
+const createButton = document.getElementById("createBtn");
+
+let accounts = [];
+
+function showMessage(element, text, type = "error") {
+    element.textContent = text;
+    element.className = "message " + type;
+    element.style.display = "block";
+}
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[char]);
+}
+
+// CHECK ADMIN LOGIN
+
+async function checkAdmin() {
+
+    const {
+        data: { user },
+        error: authError
+    } = await supabase.auth.getUser();
+
+    if (authError || !user) {
+        window.location.href = "admin-login.html";
+        return false;
+    }
+
+    const { data: profile, error } = await supabase
+        .from("profiles")
+        .select("full_name, role, approved")
+        .eq("id", user.id)
+        .single();
+
+    if (
+        error ||
+        profile?.role !== "admin" ||
+        profile?.approved !== true
+    ) {
+        await supabase.auth.signOut();
+
+        window.location.href = "admin-login.html";
+        return false;
+    }
+
+    document.getElementById("welcomeTitle").textContent =
+        `Welcome, ${profile.full_name || "Administrator"}!`;
+
+    return true;
+}
+
+// CREATE STUDENT OR TEACHER ACCOUNT
+
+accountForm.addEventListener("submit", async (event) => {
+
+    event.preventDefault();
+
+    const full_name = document.getElementById("fullName").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+    const role = document.getElementById("role").value;
+    const assigned_year = Number(
+        document.getElementById("assignedYear").value
+    );
+
+    createButton.disabled = true;
+    createButton.textContent = "Creating Account...";
+
+    formMessage.style.display = "none";
+
+    try {
+
+        // Confirm the administrator session.
+
+        const {
+            data: { session },
+            error: sessionError
+        } = await supabase.auth.getSession();
+
+        if (sessionError || !session) {
+            throw new Error(
+                "Your admin session has expired. Please sign in again."
+            );
+        }
+
+        // Call the secure Edge Function.
+
+        const { data, error } = await supabase.functions.invoke(
+            "create-school-user",
+            {
+                body: {
+                    full_name,
+                    email,
+                    password,
+                    role,
+                    assigned_year
+                }
+            }
+        );
+
+        // Read the actual server error.
+
+        if (error) {
+
+            console.error("Edge Function error:", error);
+
+            let details = null;
+
+            if (error.context) {
+                try {
+                    details = await error.context.json();
+                } catch (parseError) {
+                    console.error(
+                        "Could not read server response:",
+                        parseError
+                    );
+                }
+            }
+
+            console.error("Edge Function response:", details);
+
+            throw new Error(
+                details?.error ||
+                details?.message ||
+                error.message ||
+                "Account creation failed."
+            );
+        }
+
+        if (!data?.success) {
+            throw new Error(
+                data?.error || "Account creation failed."
+            );
+        }
+
+        // Success message.
+
+        showMessage(
+            formMessage,
+            data.message,
+            "success"
+        );
+
+        accountForm.reset();
+
+        await loadAccounts();
+
+    } catch (error) {
+
+        console.error("Account creation error:", error);
+
+        showMessage(
+            formMessage,
+            error.message || "Could not create account."
+        );
+
+    } finally {
+
+        createButton.disabled = false;
+        createButton.textContent = "Create Account";
+    }
+
+});
+
+// LOAD ACCOUNTS
+
+async function loadAccounts() {
+
+    accountList.innerHTML =
+        '<p class="empty-state">Loading accounts...</p>';
+
+    const { data, error } = await supabase
+        .from("profiles")
+        .select("id, full_name, role, approved, assigned_year")
+        .in("role", ["student", "teacher"])
+        .order("full_name", { ascending: true });
+
+    if (error) {
+
+        console.error("Account loading error:", error);
+
+        accountList.innerHTML =
+            '<p class="empty-state">Could not load accounts: ' +
+            escapeHTML(error.message) + '</p>';
+
+        return;
+    }
+
+    accounts = data || [];
+
+    updateStats();
+    renderAccounts();
+}
+
+// UPDATE STATISTICS
+
+function updateStats() {
+
+    const students = accounts.filter(a => a.role === "student");
+    const teachers = accounts.filter(a => a.role === "teacher");
+
+    const pending = teachers.filter(a => a.approved !== true);
+
+    document.getElementById("studentCount").textContent =
+        students.length;
+
+    document.getElementById("teacherCount").textContent =
+        teachers.length;
+
+    document.getElementById("pendingCount").textContent =
+        pending.length;
+}
+
+// RENDER ACCOUNT CARDS
+
+function renderAccounts() {
+
+    const search = document.getElementById("searchAccounts")
+        .value.toLowerCase().trim();
+
+    const roleFilter = document.getElementById("filterRole").value;
+    const statusFilter = document.getElementById("filterStatus").value;
+
+    const filtered = accounts.filter(account => {
+
+        const matchesSearch =
+            (account.full_name || "").toLowerCase().includes(search);
+
+        const matchesRole =
+            roleFilter === "all" || account.role === roleFilter;
+
+        const matchesStatus =
+            statusFilter === "all" ||
+            (statusFilter === "approved" && account.approved === true) ||
+            (statusFilter === "pending" && account.approved !== true);
+
+        return matchesSearch && matchesRole && matchesStatus;
+    });
+
+    if (!filtered.length) {
+
+        accountList.innerHTML =
+            '<p class="empty-state">No accounts found. Create an account or change your filters.</p>';
+
+        return;
+    }
+
+    accountList.innerHTML = filtered.map(account => {
+
+        const isTeacher = account.role === "teacher";
+        const approved = account.approved === true;
+
+        const statusHTML = approved
+            ? '<span class="status approved">Approved</span>'
+            : '<span class="status pending">Pending Approval</span>';
+
+        let actionHTML = "";
+
+        if (isTeacher) {
+
+            actionHTML = approved
+                ? `<button class="action-btn revoke-btn" data-id="${escapeHTML(account.id)}" data-approved="false">Revoke Approval</button>`
+                : `<button class="action-btn approve-btn" data-id="${escapeHTML(account.id)}" data-approved="true">Approve Teacher</button>`;
+        }
+
+        return `
+            <div class="account-card">
+
+                <div class="account-info">
+                    <h3>${escapeHTML(account.full_name)}</h3>
+
+                    <p>
+                        ${isTeacher ? "Teacher" : "Student"}
+                        · Year ${escapeHTML(account.assigned_year)}
+                    </p>
+                </div>
+
+                <div class="account-actions">
+                    ${statusHTML}
+                    ${actionHTML}
+                </div>
+
+            </div>
+        `;
+
+    }).join("");
+
+}
+
+// APPROVE OR REVOKE TEACHER
+
+accountList.addEventListener("click", async (event) => {
+
+    const button = event.target.closest("button[data-id]");
+
+    if (!button) return;
+
+    const id = button.dataset.id;
+    const approved = button.dataset.approved === "true";
+
+    button.disabled = true;
+    button.textContent = "Updating...";
+
+    try {
+
+        const { data, error } = await supabase
+            .from("profiles")
+            .update({ approved })
+            .eq("id", id)
+            .eq("role", "teacher")
+            .select("id")
+            .maybeSingle();
+
+        if (error) throw error;
+
+        if (!data) {
+            throw new Error(
+                "No teacher account was updated. Check the admin approval policy."
+            );
+        }
+
+        await loadAccounts();
+
+        showMessage(
+            pageMessage,
+            approved
+                ? "Teacher approved successfully!"
+                : "Teacher approval revoked successfully.",
+            "success"
+        );
+
+    } catch (error) {
+
+        console.error("Teacher approval error:", error);
+
+        showMessage(
+            pageMessage,
+            error.message || "Could not update teacher approval."
+        );
+
+        button.disabled = false;
+    }
+
+});
+
+// SEARCH AND FILTERS
+
+document.getElementById("searchAccounts")
+    .addEventListener("input", renderAccounts);
+
+document.getElementById("filterRole")
+    .addEventListener("change", renderAccounts);
+
+document.getElementById("filterStatus")
+    .addEventListener("change", renderAccounts);
+
+// SIGN OUT
+
+document.getElementById("logoutBtn").addEventListener("click", async () => {
+
+    const { error } = await supabase.auth.signOut();
+
+    if (error) {
+        showMessage(pageMessage, error.message);
+        return;
+    }
+
+    window.location.href = "admin-login.html";
+});
+
+// INITIALIZE
+
+async function initializeDashboard() {
+
+    const isAdmin = await checkAdmin();
+
+    if (!isAdmin) return;
+
+    await loadAccounts();
+}
+
+initializeDashboard();
+
+</script>
+
+
+</body>
+</html>
